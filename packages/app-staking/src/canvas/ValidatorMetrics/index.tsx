@@ -24,7 +24,6 @@ import { Tooltip } from 'ui-core/base'
 import {
 	AccountTitle,
 	GraphContainer,
-	Head,
 	Main,
 	StatCard,
 	StatGrid,
@@ -80,18 +79,8 @@ export const ValidatorMetrics = () => {
 	return (
 		<Main style={{ paddingTop: 0 }}>
 			<header className={classes.header}>
-				<Head>
-					<CloseCanvas />
-				</Head>
-				<AccountTitle
-					style={{
-						margin: '0',
-						paddingBottom: '1.25rem',
-						// The card clips the divider at its edges.
-						borderImage:
-							'linear-gradient(var(--gray-500), var(--gray-500)) 1 / 1 / 0 100vw',
-					}}
-				>
+				<CloseCanvas />
+				<AccountTitle style={{ margin: 0, paddingBottom: 0, borderBottom: 0 }}>
 					<div>
 						<div>
 							<Polkicon

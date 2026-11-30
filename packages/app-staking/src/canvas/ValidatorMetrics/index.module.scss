@@ -2,16 +2,20 @@
 // SPDX-License-Identifier: GPL-3.0-only
 
 .header {
-	--header-background: color-mix(in srgb, var(--bg-primary), var(--gray-500) 12%);
+	--header-inset: 0.5rem;
 
-	// Paint to the card edges while the header content stays centered.
-	border-image: linear-gradient(var(--header-background) 0 0) 0 fill / 0 / 0 100vw;
-	margin-bottom: 1rem;
-	padding-top: 1.75rem;
+	// Extend the header to the card inset while keeping the title aligned with the content.
+	--header-side-padding: calc((100cqi - 100%) / 2 - var(--header-inset));
 
-	@media (width <= 600px) {
-		padding-top: 2.5rem;
-	}
+	background: color-mix(in srgb, var(--bg-primary), var(--gray-500) 15%);
+	border-radius: 1rem;
+	margin-block: var(--header-inset);
+	margin-inline: calc(-1 * var(--header-side-padding));
+	padding-block: 1.25rem;
+	padding-left: var(--header-side-padding);
+
+	// Leave room for the close button beside long names.
+	padding-right: max(var(--header-side-padding), 4rem);
 }
 
 .identity {
