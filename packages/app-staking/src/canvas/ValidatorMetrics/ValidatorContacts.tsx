@@ -20,11 +20,10 @@ const emailContact = (value: string | null) => {
 }
 
 const xContact = (value: string | null) => {
-	const handle = value
+	const profile = value
 		?.trim()
-		.match(
-			/^(?:(?:https?:\/\/)?(?:www\.)?(?:x|twitter)\.com\/)?@?([a-z0-9_]+)\/?(?:[?#].*)?$/i,
-		)?.[1]
+		.replace(/^(?:https?:\/\/)?(?:www\.)?(?:x|twitter)\.com\//i, '')
+	const handle = profile?.match(/^@?([a-z0-9_]+)\/?(?:[?#].*)?$/i)?.[1]
 	return handle
 		? { href: `https://x.com/${handle}`, label: `@${handle}`, icon: faXTwitter }
 		: null

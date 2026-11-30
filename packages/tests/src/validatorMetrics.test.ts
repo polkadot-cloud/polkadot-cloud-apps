@@ -2,13 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 
 import { Tooltip } from 'radix-ui'
-import {
-	act,
-	createElement,
-	Fragment,
-	type ReactNode,
-	useSyncExternalStore,
-} from 'react'
+import { act, createElement, type ReactNode, useSyncExternalStore } from 'react'
 import { createRoot } from 'react-dom/client'
 import type { ValidatorOverviews } from 'types'
 import { afterAll, afterEach, beforeEach, expect, test, vi } from 'vitest'
@@ -16,6 +10,7 @@ import { ValidatorMetrics } from '../../app-staking/src/canvas/ValidatorMetrics'
 import { Metrics } from '../../app-staking/src/library/ListItem/Buttons/Metrics'
 import { RowActionsMenu } from '../../app-staking/src/library/ValidatorList/RowActionsMenu'
 import { formatFiatCurrency } from '../../locales/src/util/currency'
+import type { IdentityContacts } from '../../plugin-staking-api/src/types'
 import { Menu } from '../../ui-app/src/Menu'
 
 const {
@@ -235,15 +230,11 @@ const setApiEnabled = async (enabled: boolean) => {
 	})
 }
 
-const metricsCanvas = () =>
-	createElement(
-		Fragment,
-		{ key: 'canvas' },
-		createElement(Tooltip.Provider, null, createElement(ValidatorMetrics)),
-	)
+const MetricsCanvas = () =>
+	createElement(Tooltip.Provider, null, createElement(ValidatorMetrics))
 
 const renderMetrics = async () => {
-	await act(async () => root.render(metricsCanvas()))
+	await act(async () => root.render(createElement(MetricsCanvas)))
 	const overview = Array.from(container.querySelectorAll('h3')).find(
 		(heading) => heading.textContent === 'backingOverview',
 	)!.parentElement!
@@ -323,21 +314,19 @@ test('omits the address subtitle when there is no address', async () => {
 	expect(contactQuery).not.toHaveBeenCalled()
 })
 
-test('shows validator and parent contact badges in the bottom Contact section', async () => {
+const mockContacts = (contacts: IdentityContacts) =>
 	contactQuery.mockReturnValue({
-		data: {
-			identityCache: [
-				{
-					address: 'validator',
-					email: ' validator+staking@example.org ',
-					twitter: null,
-					website: 'example.org/contact',
-					superEmail: 'parent@example.org',
-					superTwitter: 'https://twitter.com/parent/',
-					superWebsite: 'https://parent.example.org',
-				},
-			],
-		},
+		data: { identityCache: [{ address: state.validator, ...contacts }] },
+	})
+
+test('shows validator and parent contact badges in the bottom Contact section', async () => {
+	mockContacts({
+		email: ' validator+staking@example.org ',
+		twitter: null,
+		website: 'example.org/contact',
+		superEmail: 'parent@example.org',
+		superTwitter: 'https://twitter.com/parent/',
+		superWebsite: 'https://parent.example.org',
 	})
 	await renderMetrics()
 	expect(contactQuery).toHaveBeenCalledWith({
@@ -368,20 +357,13 @@ test('shows validator and parent contact badges in the bottom Contact section', 
 })
 
 test('omits the Contact section for missing or invalid contacts', async () => {
-	contactQuery.mockReturnValue({
-		data: {
-			identityCache: [
-				{
-					address: 'validator',
-					email: '   ',
-					twitter: 'https://example.org/validator',
-					website: 'javascript://example.org/',
-					superEmail: null,
-					superTwitter: null,
-					superWebsite: null,
-				},
-			],
-		},
+	mockContacts({
+		email: '   ',
+		twitter: 'https://example.org/validator',
+		website: 'javascript://example.org/',
+		superEmail: null,
+		superTwitter: null,
+		superWebsite: null,
 	})
 	await renderMetrics()
 	expect(
@@ -593,7 +575,7 @@ test('disabling the API hides the metrics button while the canvas stays open', a
 				display: 'Alice',
 				wide: true,
 			}),
-			metricsCanvas(),
+			createElement(MetricsCanvas, { key: 'canvas' }),
 		])
 	})
 	const button = container.querySelector('button')!

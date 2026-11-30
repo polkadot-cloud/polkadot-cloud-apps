@@ -29,7 +29,7 @@ export interface TokenPrice {
 }
 
 export interface IdentityCacheData {
-	identityCache: IdentityCacheEntry[]
+	identityCache: (IdentityCache & IdentityContacts)[]
 }
 
 export interface ValidatorDiscovery {
@@ -49,7 +49,7 @@ export interface IdentityCache {
 	superValue: string | null
 }
 
-interface IdentityCacheEntry extends IdentityCache {
+export interface IdentityContacts {
 	email: string | null
 	twitter: string | null
 	website: string | null
