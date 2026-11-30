@@ -4,7 +4,10 @@
 import type { ValidatorListFilters } from 'plugin-staking-api/types'
 
 export interface BrowserFilters
-	extends Pick<ValidatorListFilters, 'active' | 'matchAny'> {
+	extends Pick<
+		ValidatorListFilters,
+		'active' | 'matchAny' | 'excludeMissingContactInfo'
+	> {
 	excludeBlocked: boolean
 	excludeMissingIdentity: boolean
 }
@@ -37,16 +40,24 @@ const blockedNominations = {
 	group: 'BLOCKED_NOMINATIONS',
 	label: 'blockedNominations',
 } as const
-export const exclusionSwitches = [blockedNominations, missingIdentity]
+const missingContactInfo = {
+	key: 'excludeMissingContactInfo',
+	group: 'MISSING_CONTACT_INFO',
+	label: 'missingContactInfo',
+} as const
+export const nodeExclusionSwitches = [blockedNominations, missingIdentity]
+export const exclusionSwitches = [...nodeExclusionSwitches, missingContactInfo]
 
 export const getGroupOptions = ({
 	active,
 	excludeBlocked,
 	excludeMissingIdentity,
+	excludeMissingContactInfo = false,
 }: BrowserFilters) =>
 	[
 		{ ...missingIdentity, disabled: excludeMissingIdentity },
 		{ ...blockedNominations, disabled: excludeBlocked },
+		{ ...missingContactInfo, disabled: excludeMissingContactInfo },
 		{ group: 'ACTIVE', label: 'active', disabled: active !== undefined },
 		{ group: 'INACTIVE', label: 'inactive', disabled: active !== undefined },
 	] as const
@@ -57,7 +68,7 @@ export const filtersChanged = (
 ) =>
 	draft.active !== applied.active ||
 	draft.matchAny?.join() !== applied.matchAny?.join() ||
-	exclusionSwitches.some(({ key }) => draft[key] !== applied[key])
+	exclusionSwitches.some(({ key }) => !!draft[key] !== !!applied[key])
 
 // Keep selections in display order and clear groups disabled by a high-level filter.
 export const updateFilters = (

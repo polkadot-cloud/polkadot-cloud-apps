@@ -262,6 +262,7 @@
 		"migrationRequired": "Controller Taşıması Gerekli",
 		"millionUnit": "M",
 		"minimumBond": "En az {{minBondUnit}} {{unit}} bağlama gereklidir",
+		"missingContactInfo": "İletişim bilgisi eksik",
 		"missingIdentity": "Kimlik Eksik",
 		"monthRetainment": "{{count}} Aylık Elde Tutma",
 		"moreThanBalance": "Bağlama miktarı serbest bakiyenizden fazla.",

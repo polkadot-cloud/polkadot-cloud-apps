@@ -262,6 +262,7 @@
 		"migrationRequired": "Controller Migration Required",
 		"millionUnit": "M",
 		"minimumBond": "A minimum bond of {{minBondUnit}} {{unit}} is required",
+		"missingContactInfo": "Missing Contact Info",
 		"missingIdentity": "Missing Identity",
 		"monthRetainment": "{{count}} Month Retainment",
 		"moreThanBalance": "Bond amount is more than your free balance.",

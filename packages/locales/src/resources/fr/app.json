@@ -263,6 +263,7 @@
 		"migrationRequired": "Migration du contrôleur requise",
 		"millionUnit": "M",
 		"minimumBond": "Un engagement minimum de {{minBondUnit}} {{unit}} est requis",
+		"missingContactInfo": "Coordonnées manquantes",
 		"missingIdentity": "Identité manquante",
 		"monthRetainment": "Rétention sur {{count}} mois",
 		"moreThanBalance": "Le montant à engager est supérieur à votre solde disponible.",

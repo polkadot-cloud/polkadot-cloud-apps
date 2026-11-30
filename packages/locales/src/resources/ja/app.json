@@ -262,6 +262,7 @@
 		"migrationRequired": "コントローラーの移行が必要です",
 		"millionUnit": "M",
 		"minimumBond": "最小ボンド額{{minBondUnit}} {{unit}}が必要です",
+		"missingContactInfo": "連絡先情報なし",
 		"missingIdentity": "アイデンティティがありません",
 		"monthRetainment": "{{count}}か月の維持",
 		"moreThanBalance": "ボンド額が利用可能残高を超えています。",

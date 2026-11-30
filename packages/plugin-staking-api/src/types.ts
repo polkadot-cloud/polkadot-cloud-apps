@@ -69,11 +69,13 @@ export type ValidatorListGroup =
 	| 'ACTIVE'
 	| 'INACTIVE'
 	| 'MISSING_IDENTITY'
+	| 'MISSING_CONTACT_INFO'
 	| 'BLOCKED_NOMINATIONS'
 
 export interface ValidatorListFilters {
 	excludeBlocked?: boolean
 	excludeMissingIdentity?: boolean
+	excludeMissingContactInfo?: boolean
 	activeOnly?: boolean
 	active?: boolean
 	matchAny?: ValidatorListGroup[]

@@ -263,6 +263,7 @@
 		"migrationRequired": "Migração de Controlador Necessária",
 		"millionUnit": "M",
 		"minimumBond": "É necessário um vínculo mínimo de {{minBondUnit}} {{unit}}",
+		"missingContactInfo": "Informações de contato ausentes",
 		"missingIdentity": "Identidade Ausente",
 		"monthRetainment": "Retenção de {{count}} meses",
 		"moreThanBalance": "O valor do vínculo é maior do que seu saldo livre.",

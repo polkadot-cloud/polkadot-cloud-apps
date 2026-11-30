@@ -262,6 +262,7 @@
 		"migrationRequired": "컨트롤러 마이그레이션 필수",
 		"millionUnit": "M",
 		"minimumBond": "최소 {{minBondUnit}} {{unit}}의 본드가 필요합니다",
+		"missingContactInfo": "연락처 정보 없음",
 		"missingIdentity": "신원 정보 없음",
 		"monthRetainment": "{{count}}개월 유지",
 		"moreThanBalance": "본드 금액이 사용 가능한 잔액보다 많습니다.",
