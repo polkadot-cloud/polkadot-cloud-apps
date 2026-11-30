@@ -2,10 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 
 import { beforeEach, expect, test, vi } from 'vitest'
-import {
-	createElement,
-	type ReactNode,
-} from '../../app-staking/node_modules/react/index.js'
+import { createElement } from '../../app-staking/node_modules/react/index.js'
 import { renderToStaticMarkup } from '../../app-staking/node_modules/react-dom/server.node.js'
 import { MenuControls } from '../../app-staking/src/library/GenerateNominations/Controls/MenuControls'
 import { NominationsView } from '../../app-staking/src/library/GenerateNominations/NominationsView'
@@ -13,7 +10,11 @@ import type {
 	FilterHandler,
 	NominationsViewProps,
 } from '../../app-staking/src/library/GenerateNominations/types'
+import { getValidatorItemWarnings } from '../../app-staking/src/library/GenerateNominations/utils'
 import { MenuAction } from '../../app-staking/src/library/ManageNominations/MenuAction'
+import type { ValidatorListProps } from '../../app-staking/src/library/ValidatorList/types'
+import { ValidatorWarnings } from '../../app-staking/src/library/ValidatorList/ValidatorWarnings'
+import statusClasses from '../../ui-core/src/base/StatusCard/index.module.scss'
 
 const { state } = vi.hoisted(() => ({
 	state: {
@@ -21,6 +22,7 @@ const { state } = vi.hoisted(() => ({
 		method: 'Optimal Selection' as string | null,
 		healthActive: false,
 		hasDangerWarnings: false,
+		hasContactInfo: undefined as boolean | undefined,
 	},
 }))
 vi.mock('contexts/ManageNominations', () => ({
@@ -31,6 +33,11 @@ vi.mock('contexts/ManageNominations', () => ({
 	}),
 }))
 vi.mock('contexts/List', () => import('../../app-staking/src/contexts/List'))
+vi.mock('contexts/Validators/ValidatorEntries', () => ({
+	useValidators: () => ({
+		contactInfoByAddress: { validator: state.hasContactInfo },
+	}),
+}))
 vi.mock(
 	'library/Prompt/Confirm',
 	() => import('../../app-staking/src/library/Prompt/Confirm'),
@@ -66,6 +73,7 @@ vi.mock('hooks/useNominationHealth', () => ({
 		active: state.healthActive,
 		hasDangerWarnings: state.hasDangerWarnings,
 		validatorsWithIssues: [],
+		setNominationHealth: vi.fn(),
 	}),
 }))
 vi.mock(
@@ -85,19 +93,42 @@ vi.mock('../../hooks/src/useValidatorWarnings', () => ({
 	useValidatorWarnings: () => ({ warnings: {} }),
 }))
 vi.mock('library/ValidatorList/useValidatorDetails', () => ({
-	useValidatorDetails: () => ({ isLoading: false }),
+	useValidatorDetails: () => ({
+		isLoading: false,
+		retainmentByAddress: new Map(),
+	}),
 }))
 vi.mock('library/ValidatorList', () => ({
-	ValidatorListInner: ({ BeforeListNode }: { BeforeListNode: ReactNode }) =>
-		createElement('section', { 'data-validator-list': true }, BeforeListNode),
+	ValidatorListInner: ({
+		BeforeListNode,
+		validators,
+		validatorWarnings,
+	}: Pick<
+		ValidatorListProps,
+		'BeforeListNode' | 'validators' | 'validatorWarnings'
+	>) =>
+		createElement(
+			'section',
+			{ 'data-validator-list': true },
+			BeforeListNode,
+			validators.map(({ address }) =>
+				createElement(
+					'article',
+					{ key: address, 'data-validator-item': address },
+					createElement(ValidatorWarnings, {
+						format: 'row',
+						warnings: getValidatorItemWarnings(validatorWarnings?.[address]),
+					}),
+				),
+			),
+		),
 }))
 vi.mock('../../app-staking/src/library/GenerateNominations/Methods', () => ({
 	Methods: () => 'method-selection',
 }))
-vi.mock(
-	'../../app-staking/src/library/GenerateNominations/NominationHealth',
-	() => ({ NominationHealth: () => null }),
-)
+vi.mock('library/NominationWarnings', () => ({
+	RetainmentThresholdDanger: () => null,
+}))
 vi.mock(
 	'../../app-staking/node_modules/react-i18next/dist/es/index.js',
 	() => ({
@@ -148,6 +179,7 @@ beforeEach(() => {
 	state.method = 'Optimal Selection'
 	state.healthActive = false
 	state.hasDangerWarnings = false
+	state.hasContactInfo = undefined
 })
 
 test.each([
@@ -189,6 +221,36 @@ test('regeneration keeps the unified bar visible and disables every validator ac
 	expect(bar.match(/disabled=""/g)).toHaveLength(4)
 	expect(markup).toContain('fetchingValidators')
 })
+
+test.each([
+	[false, true, true, true],
+	[true, true, true, false],
+	[undefined, true, true, false],
+	[false, true, false, false],
+	[false, false, true, false],
+] as const)(
+	'contact info=%s standalone=%s health=%s shows the summary and item warning=%s',
+	(hasContactInfo, standaloneCards, healthActive, showWarning) => {
+		Object.assign(state, { hasContactInfo, healthActive })
+		const markup = renderToStaticMarkup(
+			createElement(NominationsView, {
+				...props,
+				displayFor: 'default',
+				standaloneCards,
+			}),
+		)
+		const itemStart = markup.indexOf('<article data-validator-item=')
+		expect(itemStart).toBeGreaterThan(-1)
+		const summary = markup.slice(0, itemStart)
+		const item = markup.slice(itemStart)
+		expect(summary.includes('missingContactInfoWarning')).toBe(showWarning)
+		expect(summary.includes(statusClasses.warning)).toBe(showWarning)
+		expect(item.includes('missingContactInfo')).toBe(showWarning)
+		expect(item.includes('data-severity="warning"')).toBe(showWarning)
+		expect(markup).not.toContain(statusClasses.danger)
+		expect(markup).not.toContain('data-severity="danger"')
+	},
+)
 
 test.each([{ canManageNominations: false }, { eligibilityLoading: true }])(
 	'ineligible or loading accounts cannot see validator additions',

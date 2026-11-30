@@ -20,6 +20,7 @@ export interface ValidatorsContextInterface {
 	getValidators: () => Validator[]
 	validatorIdentities: Record<string, IdentityOf>
 	validatorSupers: Record<string, AnyJson>
+	contactInfoByAddress?: Readonly<Record<string, boolean | undefined>>
 	validatorsFetched: Sync
 	avgRewardRate: number
 	averageEraValidatorReward: AverageEraValidatorReward

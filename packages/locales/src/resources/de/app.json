@@ -263,6 +263,8 @@
 		"millionUnit": "M",
 		"minimumBond": "Mindestens {{minBondUnit}} {{unit}} Staking erforderlich",
 		"missingContactInfo": "Kontaktinformationen fehlen",
+		"missingContactInfoWarning_one": "In deiner Nominierungsliste ist {{count}} Validator ohne Kontaktdaten.",
+		"missingContactInfoWarning_other": "In deiner Nominierungsliste sind {{count}} Validatoren ohne Kontaktdaten.",
 		"missingIdentity": "Identität fehlt",
 		"monthRetainment": "{{count}}-Monats-Bindung",
 		"moreThanBalance": "Der Stakegebührenbetrag ist größer als dein verfügbares Guthaben.",

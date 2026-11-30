@@ -3,13 +3,15 @@
 
 import type { ListFormat } from 'contexts/List/types'
 import type { ValidatorListEntry } from 'contexts/Validators/types'
+import type {
+	NominationValidatorWarnings,
+	NominationValidatorWarningType,
+} from 'library/GenerateNominations/types'
 import type { ValidatorListConfig } from 'library/StakingApiValidatorList/filtersConfig'
 import type {
 	ValidatorAvgRewardRateBatch,
 	ValidatorEraPoints,
 	ValidatorRetainmentResult,
-	ValidatorWarnings,
-	ValidatorWarningType,
 } from 'plugin-staking-api/types'
 import type { ReactNode } from 'react'
 import type { DisplayFor, Validator } from 'types'
@@ -35,7 +37,7 @@ export interface ValidatorListProps {
 	defaultConfig?: ValidatorListConfig
 	BeforeListNode?: ReactNode
 	validatorDetails?: ValidatorDetailsData
-	validatorWarnings?: ValidatorWarnings
+	validatorWarnings?: NominationValidatorWarnings
 	onRemove?: (params: {
 		selected: Validator[]
 		resetSelection?: () => void
@@ -52,7 +54,7 @@ export interface ItemProps {
 	eraPoints: ValidatorEraPoints[]
 	rate?: number
 	retainment?: ValidatorRetainmentResult | null
-	warnings?: ValidatorWarningType[]
+	warnings?: NominationValidatorWarningType[]
 	isPreloading?: boolean
 	onRemove?: (params: {
 		selected: Validator[]

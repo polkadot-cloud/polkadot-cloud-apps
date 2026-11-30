@@ -263,6 +263,8 @@
 		"millionUnit": "M",
 		"minimumBond": "A minimum bond of {{minBondUnit}} {{unit}} is required",
 		"missingContactInfo": "Missing Contact Info",
+		"missingContactInfoWarning_one": "Your nomination list includes {{count}} validator with no contact details.",
+		"missingContactInfoWarning_other": "Your nomination list includes {{count}} validators with no contact details.",
 		"missingIdentity": "Missing Identity",
 		"monthRetainment": "{{count}} Month Retainment",
 		"moreThanBalance": "Bond amount is more than your free balance.",

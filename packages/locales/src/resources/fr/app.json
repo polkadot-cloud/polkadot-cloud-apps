@@ -264,6 +264,8 @@
 		"millionUnit": "M",
 		"minimumBond": "Un engagement minimum de {{minBondUnit}} {{unit}} est requis",
 		"missingContactInfo": "Coordonnées manquantes",
+		"missingContactInfoWarning_one": "Votre liste de nominations comprend {{count}} validateur sans coordonnées.",
+		"missingContactInfoWarning_other": "Votre liste de nominations comprend {{count}} validateurs sans coordonnées.",
 		"missingIdentity": "Identité manquante",
 		"monthRetainment": "Rétention sur {{count}} mois",
 		"moreThanBalance": "Le montant à engager est supérieur à votre solde disponible.",

@@ -2,21 +2,27 @@
 // SPDX-License-Identifier: GPL-3.0-only
 
 import { gql } from '@apollo/client'
-import type { IdentityCache } from '../types'
+import type { IdentityCache, IdentityContacts } from '../types'
 import { fetchQuery } from './generic'
 
 export interface ValidatorRecord {
 	address: string
 	registered: boolean
 	prefs: { commission: number; blocked: boolean } | null
-	identity: Omit<IdentityCache, 'address'> | null
+	identity:
+		| (Omit<IdentityCache, 'address'> &
+				Pick<
+					IdentityContacts,
+					'email' | 'twitter' | 'superEmail' | 'superTwitter'
+				>)
+		| null
 }
 
 const QUERY = gql`
  query ValidatorRecords($network: String!, $addresses: [String!]!) {
   validatorRecords(network: $network, addresses: $addresses) {
    address registered prefs { commission blocked }
-   identity { display superDisplay superValue }
+   identity { display superDisplay superValue email twitter superEmail superTwitter }
   }
  }
 `
