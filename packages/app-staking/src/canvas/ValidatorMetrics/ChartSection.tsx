@@ -5,8 +5,6 @@ import type { PropsWithChildren } from 'react'
 import { GraphInner, Subheading } from 'ui-core/canvas'
 import classes from './index.module.scss'
 
-export const graphSize = { width: '100%', height: 250 }
-
 export const ChartSection = ({
 	title,
 	children,
@@ -16,7 +14,7 @@ export const ChartSection = ({
 			<h3>{title}</h3>
 		</Subheading>
 		<div className={classes.graphPanel}>
-			<GraphInner {...graphSize} noSpacing>
+			<GraphInner width="100%" height={250} noSpacing>
 				{children}
 			</GraphInner>
 		</div>

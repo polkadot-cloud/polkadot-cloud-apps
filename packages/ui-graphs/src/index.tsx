@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 
 export * from './graphs/AveragePayoutLine'
+export * from './graphs/DualAxisLine'
 export * from './graphs/EraPointsLine'
 export * from './graphs/HalvingLine'
 export * from './graphs/PayoutBar'

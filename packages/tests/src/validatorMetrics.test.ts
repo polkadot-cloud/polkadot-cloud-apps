@@ -18,7 +18,10 @@ const {
 	selfStakeQuery,
 	totalBackingQuery,
 	backingHistoryQuery,
+	rewardsQuery,
+	eraPointsQuery,
 	drawBackingChart,
+	drawPerformanceChart,
 	state,
 	listeners,
 	openCanvas,
@@ -35,7 +38,10 @@ const {
 		selfStakeQuery: vi.fn(),
 		totalBackingQuery: vi.fn(),
 		backingHistoryQuery: vi.fn(),
+		rewardsQuery: vi.fn(),
+		eraPointsQuery: vi.fn(),
 		drawBackingChart: vi.fn((_props: unknown) => 'BackingHistoryChart'),
+		drawPerformanceChart: vi.fn((_props: unknown) => 'PerformanceChart'),
 		state: {
 			api: true,
 			network: 'polkadot',
@@ -129,29 +135,20 @@ vi.mock(
 )
 vi.mock('../../plugin-staking-api/src/index', () => ({
 	useValidatorBackingHistory: backingHistoryQuery,
+	useValidatorRewards: rewardsQuery,
+	useValidatorEraPoints: eraPointsQuery,
 }))
 vi.mock('../../ui-graphs/src/index', () => ({
 	ValidatorBackingLine: drawBackingChart,
+	DualAxisLine: drawPerformanceChart,
 }))
 vi.mock('../../hooks/src/useThemeValues', () => ({
 	useThemeValues: () => ({ getThemeValue: (key: string) => key }),
 }))
-vi.mock(
-	'../../app-staking/src/canvas/ValidatorMetrics/EraPoints/ActiveGraph',
-	() => ({ ActiveGraph: () => 'EraPointsActiveGraph' }),
-)
-vi.mock(
-	'../../app-staking/src/canvas/ValidatorMetrics/EraPoints/InactiveGraph',
-	() => ({ InactiveGraph: () => 'EraPointsInactiveGraph' }),
-)
-vi.mock(
-	'../../app-staking/src/canvas/ValidatorMetrics/Rewards/ActiveGraph',
-	() => ({ ActiveGraph: () => 'RewardsActiveGraph' }),
-)
-vi.mock(
-	'../../app-staking/src/canvas/ValidatorMetrics/Rewards/InactiveGraph',
-	() => ({ InactiveGraph: () => 'RewardsInactiveGraph' }),
-)
+vi.mock('hooks/useDateFormat', async () => {
+	const { enUS } = await import('date-fns/locale/en-US')
+	return { useDateFormat: () => enUS }
+})
 vi.mock(
 	'../../app-staking/src/canvas/ValidatorMetrics/ValidatorDiscovery',
 	() => ({ ValidatorDiscovery: () => null }),
@@ -169,6 +166,8 @@ vi.mock(
 let root: ReturnType<typeof createRoot>
 let container: HTMLDivElement
 
+const eraStart = (day: number) => new Date(2026, 10, day).getTime() / 1000
+
 beforeEach(() => {
 	vi.clearAllMocks()
 	backingHistoryQuery.mockReturnValue({
@@ -178,6 +177,20 @@ beforeEach(() => {
 				{ era: 98, totalBacking: '0', nominatorCount: 0 },
 				{ era: 99, totalBacking: '25000000000', nominatorCount: 12 },
 			],
+		},
+		loading: false,
+	})
+	rewardsQuery.mockReturnValue({
+		data: {
+			validatorRewards: [
+				{ era: 99, reward: '25000000000', start: eraStart(3) },
+			],
+		},
+		loading: false,
+	})
+	eraPointsQuery.mockReturnValue({
+		data: {
+			validatorEraPoints: [{ era: 99, points: '83000', start: eraStart(3) }],
 		},
 		loading: false,
 	})
@@ -406,13 +419,43 @@ test('the chart uses the last completed era and preserves gaps and zero backing'
 	})
 })
 
+test('recent performance aligns rewards and era points with gaps and zero values', async () => {
+	rewardsQuery.mockReturnValue({
+		data: {
+			validatorRewards: [
+				{ era: 99, reward: '0', start: eraStart(3) },
+				{ era: 97, reward: '25000000000', start: eraStart(1) },
+			],
+		},
+		loading: false,
+	})
+	eraPointsQuery.mockReturnValue({
+		data: {
+			validatorEraPoints: [
+				{ era: 99, points: '0', start: eraStart(3) },
+				{ era: 98, points: '83000', start: eraStart(2) },
+			],
+		},
+		loading: false,
+	})
+	await renderMetrics()
+	const params = { network: 'polkadot', validator: 'validator', fromEra: 99 }
+	expect(rewardsQuery).toHaveBeenCalledWith(params)
+	expect(eraPointsQuery).toHaveBeenCalledWith(params)
+	expect(drawPerformanceChart.mock.lastCall?.[0]).toMatchObject({
+		xLabels: ['01 Nov', '02 Nov', '03 Nov'],
+		solid: { label: 'rewards (DOT)', values: [2.5, null, 0] },
+		dashed: { label: 'eraPoints', values: [null, 83000, 0] },
+	})
+})
+
 test('Kusama skips the backing history chart and query', async () => {
 	state.network = 'kusama'
 	await renderMetrics()
 	expect(backingHistoryQuery).not.toHaveBeenCalled()
 	expect(container.textContent).not.toContain('backingHistory')
 	expect(container.textContent).not.toContain('totalNominators')
-	expect(container.textContent).toContain('RewardsActiveGraph')
+	expect(container.textContent).toContain('PerformanceChart')
 })
 
 test.each([
@@ -483,9 +526,11 @@ test('disabling the API hides the metrics button while the canvas stays open', a
 		variant: 'card',
 	})
 	const sections = container.querySelectorAll('section')
-	expect(sections[0].textContent).toContain('EraPointsActiveGraph')
-	expect(sections[1].textContent).toContain('RewardsActiveGraph')
-	expect(sections[2].textContent).toContain('BackingHistoryChart')
+	expect(sections[0].textContent).toContain('PerformanceChart')
+	expect(sections[1].textContent).toContain('BackingHistoryChart')
+	expect(container.textContent).not.toContain('rewardHistory')
+	rewardsQuery.mockClear()
+	eraPointsQuery.mockClear()
 	await setApiEnabled(false)
 	expect(
 		container.querySelector('button[aria-label="copyAddress"]'),
@@ -493,9 +538,11 @@ test('disabling the API hides the metrics button while the canvas stays open', a
 	expect(container.textContent).not.toContain('metrics')
 	expect(container.textContent).toContain('selfStake')
 	expect(container.textContent).toContain('stakingApiDisabled')
-	expect(sections[0].textContent).toContain('EraPointsInactiveGraph')
-	expect(sections[1].textContent).toContain('RewardsInactiveGraph')
+	expect(sections[0].textContent).toContain('stakingApiDisabled')
+	expect(container.textContent).not.toContain('PerformanceChart')
 	expect(container.textContent).not.toContain('BackingHistoryChart')
+	expect(rewardsQuery).not.toHaveBeenCalled()
+	expect(eraPointsQuery).not.toHaveBeenCalled()
 })
 
 test('an open row menu hides the metrics action when the API is disabled', async () => {

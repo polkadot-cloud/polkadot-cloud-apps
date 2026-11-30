@@ -33,26 +33,10 @@ import {
 import { CloseCanvas, useOverlay } from 'ui-overlay'
 import { planckToUnitBn } from 'utils'
 import { BackingHistory } from './BackingHistory'
-import { ChartSection, graphSize } from './ChartSection'
-import { ActiveGraph as ActiveGraphEraPoints } from './EraPoints/ActiveGraph'
-import { InactiveGraph as InactiveGraphEraPoints } from './EraPoints/InactiveGraph'
+import { ChartSection } from './ChartSection'
 import classes from './index.module.scss'
-import { ActiveGraph as ActiveGraphRewards } from './Rewards/ActiveGraph'
-import { InactiveGraph as InactiveGraphRewards } from './Rewards/InactiveGraph'
+import { RecentPerformance } from './RecentPerformance'
 import { ValidatorDiscovery } from './ValidatorDiscovery'
-
-const charts = [
-	{
-		title: 'recentPerformance',
-		ActiveGraph: ActiveGraphEraPoints,
-		InactiveGraph: InactiveGraphEraPoints,
-	},
-	{
-		title: 'rewardHistory',
-		ActiveGraph: ActiveGraphRewards,
-		InactiveGraph: InactiveGraphRewards,
-	},
-] as const
 
 export const ValidatorMetrics = () => {
 	const { t } = useTranslation()
@@ -158,28 +142,22 @@ export const ValidatorMetrics = () => {
 				</Subheading>
 			</GraphContainer>
 			<div className={classes.sections}>
-				{charts.map(({ title, ActiveGraph, InactiveGraph }) => (
-					<ChartSection key={title} title={t(title, { ns: 'app' })}>
-						{stakingApiEnabled ? (
-							<ActiveGraph
-								network={network}
-								validator={validator}
-								fromEra={Math.max(lastCompletedEra, 0)}
-								{...graphSize}
-							/>
-						) : (
-							<>
-								<StatusLabel
-									status="active_service"
-									statusFor="staking_api"
-									title={t('stakingApiDisabled', { ns: 'pages' })}
-									topOffset="37%"
-								/>
-								<InactiveGraph {...graphSize} />
-							</>
-						)}
-					</ChartSection>
-				))}
+				<ChartSection title={t('recentPerformance', { ns: 'app' })}>
+					{stakingApiEnabled ? (
+						<RecentPerformance
+							network={network}
+							validator={validator}
+							fromEra={Math.max(lastCompletedEra, 0)}
+						/>
+					) : (
+						<StatusLabel
+							status="active_service"
+							statusFor="staking_api"
+							title={t('stakingApiDisabled', { ns: 'pages' })}
+							topOffset="37%"
+						/>
+					)}
+				</ChartSection>
 				{stakingApiEnabled && network === 'polkadot' && (
 					<BackingHistory
 						network={network}
