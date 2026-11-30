@@ -87,33 +87,38 @@ it('keeps unavailable groups visible and applies only enabled selections', async
 	expect(labels()).toEqual([
 		'missingIdentity',
 		'blockedNominations',
+		'missingContactInfo',
 		'active',
 		'inactive',
 	])
 	expect(labels(':disabled')).toEqual(['missingIdentity', 'blockedNominations'])
 	await click(checkbox('missingIdentity'))
 	expect(button('showOnly (1)')).toBeUndefined()
-	expect(document.activeElement).toBe(checkbox('active'))
+	expect(document.activeElement).toBe(checkbox('missingContactInfo'))
+	expect(button('missingContactInfo')?.getAttribute('aria-pressed')).toBe(
+		'false',
+	)
 	await click(checkbox('active'))
-	await clickButton('showOnly (1)')
+	await click(checkbox('missingContactInfo'))
+	await clickButton('showOnly (2)')
 	await clickButton('missingIdentity')
 	await clickButton('blockedNominations')
-	await clickButton('showOnly (1)')
+	await clickButton('showOnly (2)')
 	expect(labels(':disabled')).toEqual([])
 	await click(checkbox('missingIdentity'))
 	await click(checkbox('blockedNominations'))
-	await clickButton('showOnly (3)')
+	await clickButton('showOnly (4)')
 	await clickButton('inactive')
 	await clickButton('blockedNominations')
-	await clickButton('showOnly (1)')
-	expect(labels(':enabled')).toEqual(['missingIdentity'])
+	await clickButton('showOnly (2)')
+	expect(labels(':enabled')).toEqual(['missingIdentity', 'missingContactInfo'])
 	expect(labels(':disabled')).toEqual([
 		'blockedNominations',
 		'active',
 		'inactive',
 	])
-	expect(labels(':checked')).toEqual(['missingIdentity'])
-	await clickButton('showOnly (1)')
+	expect(labels(':checked')).toEqual(['missingIdentity', 'missingContactInfo'])
+	await clickButton('showOnly (2)')
 	expect(onApply).not.toHaveBeenCalled()
 	await clickButton('apply')
 	expect(onApply).toHaveBeenCalledExactlyOnceWith({
@@ -122,14 +127,24 @@ it('keeps unavailable groups visible and applies only enabled selections', async
 			active: false,
 			excludeBlocked: true,
 			excludeMissingIdentity: false,
-			matchAny: ['MISSING_IDENTITY'],
+			matchAny: ['MISSING_IDENTITY', 'MISSING_CONTACT_INFO'],
 		},
+	})
+	await clickButton('missingContactInfo')
+	await clickButton('showOnly (1)')
+	expect(labels(':disabled')).toContain('missingContactInfo')
+	expect(labels(':checked')).toEqual(['missingIdentity'])
+	await clickButton('showOnly (1)')
+	await clickButton('apply')
+	expect(onApply.mock.lastCall?.[0].filters).toMatchObject({
+		excludeMissingContactInfo: true,
+		matchAny: ['MISSING_IDENTITY'],
 	})
 	await clickButton('missingIdentity')
 	expect(button('showOnly')?.disabled).toBe(true)
 	await clickButton('clear')
 	await clickButton('showOnly')
-	expect(labels(':enabled')).toHaveLength(4)
+	expect(labels(':enabled')).toHaveLength(5)
 	expect(labels(':checked')).toEqual([])
 })
 
@@ -138,6 +153,7 @@ it('keeps the node browser active-only toggle', async () => {
 		{ key: 'ACTIVITY', label: 'activity' },
 	])
 	expect(button('showOnly')).toBeUndefined()
+	expect(button('missingContactInfo')).toBeUndefined()
 	await clickButton('activeValidators')
 	await clickButton('apply')
 	expect(onApply.mock.lastCall?.[0].filters).toMatchObject({ active: true })

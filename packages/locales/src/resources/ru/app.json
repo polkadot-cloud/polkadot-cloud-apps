@@ -267,6 +267,7 @@
 		"migrationRequired": "Требуется миграция контроллера",
 		"millionUnit": "M",
 		"minimumBond": "Требуется минимальная сумма блокировки {{minBondUnit}} {{unit}}",
+		"missingContactInfo": "Нет контактных данных",
 		"missingIdentity": "Отсутствует идентификация",
 		"monthRetainment": "Удержание за {{count}} мес.",
 		"moreThanBalance": "Сумма блокировки превышает ваш доступный баланс.",

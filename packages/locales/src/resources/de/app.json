@@ -262,6 +262,7 @@
 		"migrationRequired": "Controller-Migration erforderlich",
 		"millionUnit": "M",
 		"minimumBond": "Mindestens {{minBondUnit}} {{unit}} Staking erforderlich",
+		"missingContactInfo": "Kontaktinformationen fehlen",
 		"missingIdentity": "Identität fehlt",
 		"monthRetainment": "{{count}}-Monats-Bindung",
 		"moreThanBalance": "Der Stakegebührenbetrag ist größer als dein verfügbares Guthaben.",

@@ -10,6 +10,7 @@ import {
 	type BrowserFilters,
 	exclusionSwitches,
 	getGroupOptions,
+	nodeExclusionSwitches,
 } from './filtersConfig'
 import {
 	ApiFilterRow,
@@ -35,7 +36,7 @@ interface FilterProps {
 
 const nodeSwitches = [
 	{ key: 'active', label: 'activeValidators' } as const,
-	...exclusionSwitches,
+	...nodeExclusionSwitches,
 ]
 
 export const FilterSwitches = ({
