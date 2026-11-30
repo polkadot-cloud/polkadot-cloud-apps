@@ -2,8 +2,8 @@
 // SPDX-License-Identifier: GPL-3.0-only
 
 import { gql } from '@apollo/client'
-import type { IdentityCacheData } from '../types'
-import { fetchQuery } from './generic'
+import type { IdentityCacheData, QueryReturn } from '../types'
+import { fetchQuery, useApiQuery } from './generic'
 
 const QUERY = gql`
   query IdentityCache($network: String!, $addresses: [String!]!) {
@@ -12,12 +12,26 @@ const QUERY = gql`
       display
       superDisplay
       superValue
+      email
+      twitter
+      website
+      superEmail
+      superTwitter
+      superWebsite
     }
   }
 `
 
 const BATCH_SIZE = 500
 const EMPTY: IdentityCacheData = { identityCache: [] }
+
+export const useIdentityCache = (variables: {
+	network: string
+	addresses: string[]
+}): QueryReturn<IdentityCacheData> =>
+	useApiQuery(QUERY, variables, EMPTY, {
+		skip: variables.addresses.length === 0,
+	})
 
 export const fetchIdentityCache = async (
 	network: string,

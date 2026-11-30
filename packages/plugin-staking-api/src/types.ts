@@ -29,7 +29,7 @@ export interface TokenPrice {
 }
 
 export interface IdentityCacheData {
-	identityCache: IdentityCache[]
+	identityCache: (IdentityCache & IdentityContacts)[]
 }
 
 export interface ValidatorDiscovery {
@@ -47,6 +47,15 @@ export interface IdentityCache {
 	display: string | null
 	superDisplay: string | null
 	superValue: string | null
+}
+
+export interface IdentityContacts {
+	email: string | null
+	twitter: string | null
+	website: string | null
+	superEmail: string | null
+	superTwitter: string | null
+	superWebsite: string | null
 }
 
 export type RetainmentRankWindow = 'ONE_MONTH' | 'THREE_MONTHS'
