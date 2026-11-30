@@ -14,6 +14,7 @@ import { Menu } from '../../ui-app/src/Menu'
 
 const {
 	dom,
+	contactQuery,
 	query,
 	selfStakeQuery,
 	totalBackingQuery,
@@ -34,6 +35,7 @@ const {
 	vi.stubGlobal('document', dom.window.document)
 	return {
 		dom,
+		contactQuery: vi.fn(),
 		query: vi.fn(),
 		selfStakeQuery: vi.fn(),
 		totalBackingQuery: vi.fn(),
@@ -134,6 +136,7 @@ vi.mock(
 	() => import('../../app-staking/src/library/ListItem/Buttons/CopyAddress'),
 )
 vi.mock('../../plugin-staking-api/src/index', () => ({
+	useIdentityCache: contactQuery,
 	useValidatorBackingHistory: backingHistoryQuery,
 	useValidatorRewards: rewardsQuery,
 	useValidatorEraPoints: eraPointsQuery,
@@ -170,6 +173,7 @@ const eraStart = (day: number) => new Date(2026, 10, day).getTime() / 1000
 
 beforeEach(() => {
 	vi.clearAllMocks()
+	contactQuery.mockReturnValue({ data: { identityCache: [] } })
 	backingHistoryQuery.mockReturnValue({
 		data: {
 			validatorBackingHistory: [
@@ -310,6 +314,76 @@ test('omits the address subtitle when there is no address', async () => {
 	await renderMetrics()
 	expect(container.querySelector('h1')?.textContent).toBe('Alice')
 	expect(container.querySelector('header h2')).toBeNull()
+	expect(contactQuery).not.toHaveBeenCalled()
+})
+
+test('shows validator and parent contact badges in the bottom Contact section', async () => {
+	contactQuery.mockReturnValue({
+		data: {
+			identityCache: [
+				{
+					address: 'validator',
+					email: ' validator+staking@example.org ',
+					twitter: null,
+					website: 'example.org/contact',
+					superEmail: 'parent@example.org',
+					superTwitter: 'https://twitter.com/parent/',
+					superWebsite: 'https://parent.example.org',
+				},
+			],
+		},
+	})
+	await renderMetrics()
+	expect(contactQuery).toHaveBeenCalledWith({
+		network: 'polkadot',
+		addresses: ['validator'],
+	})
+	const contactSection = [...container.querySelectorAll('section')].at(-1)!
+	expect(contactSection.querySelector('h3')?.textContent).toBe('contact')
+	expect(
+		contactSection.previousElementSibling?.querySelector('h3')?.textContent,
+	).toBe('operatorDetails')
+	const links = contactSection.querySelectorAll('a')
+	expect(
+		Array.from(links, (link) => [
+			link.textContent,
+			link.getAttribute('href'),
+			link.querySelector('svg')?.getAttribute('data-icon'),
+		]),
+	).toEqual([
+		[
+			'validator+staking@example.org',
+			'mailto:validator%2Bstaking@example.org',
+			'envelope',
+		],
+		['@parent', 'https://x.com/parent', 'x-twitter'],
+		['example.org', 'https://example.org/contact', 'globe'],
+	])
+})
+
+test('omits the Contact section for missing or invalid contacts', async () => {
+	contactQuery.mockReturnValue({
+		data: {
+			identityCache: [
+				{
+					address: 'validator',
+					email: '   ',
+					twitter: 'https://example.org/validator',
+					website: 'javascript://example.org/',
+					superEmail: null,
+					superTwitter: null,
+					superWebsite: null,
+				},
+			],
+		},
+	})
+	await renderMetrics()
+	expect(
+		Array.from(
+			container.querySelectorAll('h3'),
+			(heading) => heading.textContent,
+		),
+	).not.toContain('contact')
 })
 
 test.each([
@@ -529,6 +603,7 @@ test('disabling the API hides the metrics button while the canvas stays open', a
 	expect(sections[0].textContent).toContain('PerformanceChart')
 	expect(sections[1].textContent).toContain('BackingHistoryChart')
 	expect(container.textContent).not.toContain('rewardHistory')
+	contactQuery.mockClear()
 	rewardsQuery.mockClear()
 	eraPointsQuery.mockClear()
 	await setApiEnabled(false)
@@ -541,6 +616,7 @@ test('disabling the API hides the metrics button while the canvas stays open', a
 	expect(sections[0].textContent).toContain('stakingApiDisabled')
 	expect(container.textContent).not.toContain('PerformanceChart')
 	expect(container.textContent).not.toContain('BackingHistoryChart')
+	expect(contactQuery).not.toHaveBeenCalled()
 	expect(rewardsQuery).not.toHaveBeenCalled()
 	expect(eraPointsQuery).not.toHaveBeenCalled()
 })

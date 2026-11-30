@@ -35,6 +35,7 @@ import { BackingHistory } from './BackingHistory'
 import { ChartSection } from './ChartSection'
 import classes from './index.module.scss'
 import { RecentPerformance } from './RecentPerformance'
+import { ValidatorContacts } from './ValidatorContacts'
 import { ValidatorDiscovery } from './ValidatorDiscovery'
 
 export const ValidatorMetrics = () => {
@@ -162,6 +163,9 @@ export const ValidatorMetrics = () => {
 						</Subheading>
 						<ValidatorDiscovery network={network} address={validator} />
 					</section>
+				)}
+				{stakingApiEnabled && validator && (
+					<ValidatorContacts network={network} address={validator} />
 				)}
 			</div>
 		</Main>
