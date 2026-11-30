@@ -2,7 +2,13 @@
 // SPDX-License-Identifier: GPL-3.0-only
 
 import { Tooltip } from 'radix-ui'
-import { act, createElement, type ReactNode, useSyncExternalStore } from 'react'
+import {
+	act,
+	createElement,
+	Fragment,
+	type ReactNode,
+	useSyncExternalStore,
+} from 'react'
 import { createRoot } from 'react-dom/client'
 import type { ValidatorOverviews } from 'types'
 import { afterAll, afterEach, beforeEach, expect, test, vi } from 'vitest'
@@ -231,9 +237,9 @@ const setApiEnabled = async (enabled: boolean) => {
 
 const metricsCanvas = () =>
 	createElement(
-		Tooltip.Provider,
+		Fragment,
 		{ key: 'canvas' },
-		createElement(ValidatorMetrics),
+		createElement(Tooltip.Provider, null, createElement(ValidatorMetrics)),
 	)
 
 const renderMetrics = async () => {
