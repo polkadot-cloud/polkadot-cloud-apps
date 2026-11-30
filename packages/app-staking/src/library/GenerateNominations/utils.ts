@@ -4,11 +4,17 @@
 import type {
 	ValidatorRetainmentResult,
 	ValidatorWarnings,
-	ValidatorWarningType,
 } from 'plugin-staking-api/types'
 import type { Validator } from 'types'
 import { clampRate, getRetainmentStatus } from 'utils'
-import { ValidatorWarningDefinitions } from './consts'
+import {
+	MissingContactInfoWarning,
+	ValidatorWarningDefinitions,
+} from './consts'
+import type {
+	NominationValidatorWarnings,
+	NominationValidatorWarningType,
+} from './types'
 
 // Nomination edits are changes to addresses, independent of order or fetched metadata.
 export const nominationsAreEqual = (
@@ -21,14 +27,32 @@ export const nominationsAreEqual = (
 }
 
 export interface ValidatorItemWarning {
-	type: ValidatorWarningType | 'LOW_RETAINMENT'
+	type: NominationValidatorWarningType | 'LOW_RETAINMENT'
 	labelKey: string
 	severity: 'danger' | 'warning'
 }
 
+export const addMissingContactWarnings = (
+	validators: Validator[],
+	apiWarnings: ValidatorWarnings,
+	missingContactAddresses: ReadonlySet<string>,
+): NominationValidatorWarnings => {
+	if (missingContactAddresses.size === 0) return apiWarnings
+	const warnings: NominationValidatorWarnings = { ...apiWarnings }
+	for (const { address } of validators) {
+		if (missingContactAddresses.has(address)) {
+			warnings[address] = [
+				...(apiWarnings[address] ?? []),
+				MissingContactInfoWarning.type,
+			]
+		}
+	}
+	return warnings
+}
+
 // Match the health summary's three-month window, independently of the metric toggle.
 export const getValidatorItemWarnings = (
-	warnings: ValidatorWarningType[] = [],
+	warnings: readonly NominationValidatorWarningType[] = [],
 	retainment?: ValidatorRetainmentResult | null,
 ): ValidatorItemWarning[] => {
 	const items: ValidatorItemWarning[] = ValidatorWarningDefinitions.filter(
@@ -67,7 +91,7 @@ export const getValidatorsWithRetainment = (
 
 export const getValidatorWarningGroups = (
 	validators: Validator[],
-	warnings: ValidatorWarnings,
+	warnings: NominationValidatorWarnings,
 	severity?: 'danger' | 'warning',
 ) =>
 	ValidatorWarningDefinitions.filter(
@@ -83,13 +107,13 @@ export const getValidatorWarningGroups = (
 
 export const getPageValidatorWarningGroups = (
 	validators: Validator[],
-	warnings: ValidatorWarnings,
+	warnings: NominationValidatorWarnings,
 ) => getValidatorWarningGroups(validators, warnings, 'danger')
 
 export const getValidatorsWithHealthIssues = (
 	validators: Validator[],
 	lowRetainmentValidators: Validator[],
-	warnings: ValidatorWarnings,
+	warnings: NominationValidatorWarnings,
 ) => {
 	const validatorWarningGroups = getValidatorWarningGroups(validators, warnings)
 	const flaggedAddresses = new Set(

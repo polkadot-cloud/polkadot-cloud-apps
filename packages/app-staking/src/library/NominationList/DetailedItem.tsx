@@ -5,6 +5,7 @@ import { getStakingChainData } from 'consts/util'
 import { useValidators } from 'contexts/Validators/ValidatorEntries'
 import { useNetwork } from 'hooks/useNetwork'
 import { useRetainmentStatsEnabled } from 'hooks/useRetainmentStatsEnabled'
+import { MissingContactInfoWarning } from 'library/GenerateNominations/consts'
 import { getValidatorItemWarnings } from 'library/GenerateNominations/utils'
 import { getIdentityDisplay } from 'library/List/Utils'
 import { CopyAddress } from 'library/ListItem/Buttons/CopyAddress'
@@ -50,8 +51,12 @@ export const DetailedItem = ({
 	const { t } = useTranslation('app')
 	const { network } = useNetwork()
 	const retainmentEnabled = useRetainmentStatsEnabled()
-	const { validatorIdentities, validatorSupers, getValidatorPrefs } =
-		useValidators([validator.address])
+	const {
+		missingContactAddresses,
+		validatorIdentities,
+		validatorSupers,
+		getValidatorPrefs,
+	} = useValidators([validator.address])
 
 	const { address, validatorStatus, overview } = validator
 	const resolvedPrefs = getValidatorPrefs(address)
@@ -80,13 +85,16 @@ export const DetailedItem = ({
 		window: retainmentWindow,
 		setWindow: setRetainmentWindow,
 	} = useRetainmentWindow(retainment?.retainment)
-	const itemWarnings = retainmentEnabled
+	const statusWarnings = retainmentEnabled
 		? getValidatorItemWarnings(warnings, retainment)
 		: []
+	const itemWarnings = missingContactAddresses.has(address)
+		? [...statusWarnings, MissingContactInfoWarning]
+		: statusWarnings
 	const retainmentStats = useRetainmentStatsData({
 		period,
 		selfStakeMax,
-		statusAccent: itemWarnings[0]?.severity,
+		statusAccent: statusWarnings[0]?.severity,
 		unit,
 		units,
 	})
@@ -164,13 +172,12 @@ export const DetailedItem = ({
 				</ListItem.Action>
 			)}
 			{displayFor !== 'canvas' && (
-				<ListItem.Action wide>
-					<Metrics
-						address={address}
-						display={validatorDisplay}
-						outline={outline}
-					/>
-				</ListItem.Action>
+				<Metrics
+					address={address}
+					display={validatorDisplay}
+					outline={outline}
+					wide
+				/>
 			)}
 			{showRetainmentHistory && (
 				<ListItem.Action wide>

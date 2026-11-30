@@ -1,0 +1,81 @@
+// Copyright 2026 @polkadot-cloud/polkadot-cloud-apps authors & contributors
+// SPDX-License-Identifier: GPL-3.0-only
+
+.header {
+	--header-inset: 0.5rem;
+
+	// Extend the header to the card inset while keeping the title aligned with the content.
+	--header-side-padding: calc((100cqi - 100%) / 2 - var(--header-inset));
+
+	background: color-mix(in srgb, var(--bg-primary), var(--gray-500) 15%);
+	border-radius: 1rem;
+	margin-block: var(--header-inset);
+	margin-inline: calc(-1 * var(--header-side-padding));
+	padding-block: 1.25rem;
+	padding-left: var(--header-side-padding);
+
+	// Leave room for the close button beside long names.
+	padding-right: max(var(--header-side-padding), 4rem);
+}
+
+.identity {
+	min-width: 0;
+
+	> h1 {
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+}
+
+.address {
+	display: flex;
+	align-items: center;
+	column-gap: 0.2rem;
+	margin-top: 0.75rem;
+	color: var(--text-tertiary);
+	font-family: var(--font-family-mono);
+	font-size: 1.05rem;
+	line-height: 1.4rem;
+}
+
+.contacts {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.6rem;
+	margin-top: 1rem;
+
+	> a {
+		max-width: 100%;
+		padding: 0.65rem 1rem;
+		border-radius: 0.75rem;
+		background-color: var(--gray-300);
+		overflow-wrap: anywhere;
+
+		&:is(:hover, :focus-visible) {
+			background-color: var(--gray-500);
+		}
+
+		svg {
+			flex-shrink: 0;
+		}
+	}
+}
+
+.sections {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 1.5rem;
+	margin: 1.5rem 0 3rem;
+}
+
+.graphPanel {
+	background-color: color-mix(in srgb, var(--bg-primary), var(--gray-500) 20%);
+	border-radius: 1.5rem;
+	padding: 2rem 1.5rem 0.5rem 0.8rem;
+	margin-top: 1rem;
+
+	@media (width <= 600px) {
+		padding: 0.75rem;
+	}
+}

@@ -6,6 +6,7 @@ import { useActiveAccount, useImportedAccounts } from '@polkadot-cloud/connect'
 import { MaxNominations } from 'consts'
 import { ListProvider } from 'contexts/List'
 import { useManageNominations } from 'contexts/ManageNominations'
+import { useValidators } from 'contexts/Validators/ValidatorEntries'
 import { useApi } from 'hooks/useApi'
 import { useNetwork } from 'hooks/useNetwork'
 import { useNominationHealth } from 'hooks/useNominationHealth'
@@ -14,6 +15,7 @@ import { useValidatorWarnings } from 'hooks/useValidatorWarnings'
 import { ValidatorListInner } from 'library/ValidatorList'
 import { useValidatorDetails } from 'library/ValidatorList/useValidatorDetails'
 import { Subheading } from 'pages/Nominate/Wrappers'
+import { useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 import { CardWrapper } from 'ui-app/Card'
 import { Main } from 'ui-core/canvas'
@@ -25,6 +27,7 @@ import { Methods } from './Methods'
 import { NominationHealth } from './NominationHealth'
 import type { NominationsViewProps } from './types'
 import { useAllValidatorsWaiting } from './useAllValidatorsWaiting'
+import { addMissingContactWarnings } from './utils'
 import {
 	CloudStartButton,
 	EmptyNominations,
@@ -58,6 +61,7 @@ export const NominationsView = ({
 	} = useManageNominations()
 	const { isReady, activeEra } = useApi()
 	const { network } = useNetwork()
+	const { missingContactAddresses } = useValidators()
 	const validatorDetailsEnabled = useValidatorDetailsEnabled()
 	const { active: healthCheckActive } = useNominationHealth()
 	const { activeAddress } = useActiveAccount()
@@ -80,12 +84,25 @@ export const NominationsView = ({
 		validatorAddresses,
 		validatorDetailsEnabled && listReady && !fetching,
 	)
-	const validatorWarnings = useValidatorWarnings(
-		network,
-		validatorAddresses,
-		healthCheckActive && listReady && !fetching,
-		nominator === undefined ? activeAddress : nominator,
-		activeEra.index,
+	const { warnings: apiWarnings, isLoading: warningsLoading } =
+		useValidatorWarnings(
+			network,
+			validatorAddresses,
+			healthCheckActive && listReady && !fetching,
+			nominator === undefined ? activeAddress : nominator,
+			activeEra.index,
+		)
+	const includeContactWarnings = standaloneCards && healthCheckActive
+	const warningsByAddress = useMemo(
+		() =>
+			includeContactWarnings
+				? addMissingContactWarnings(
+						nominations,
+						apiWarnings,
+						missingContactAddresses,
+					)
+				: apiWarnings,
+		[apiWarnings, includeContactWarnings, missingContactAddresses, nominations],
 	)
 	const allValidatorsWaiting = useAllValidatorsWaiting(nominations)
 
@@ -118,11 +135,11 @@ export const NominationsView = ({
 	const nominationHealth = healthCheckActive ? (
 		<NominationHealth
 			allValidatorsWaiting={allValidatorsWaiting}
-			isLoading={validatorDetails.isLoading || validatorWarnings.isLoading}
+			isLoading={validatorDetails.isLoading || warningsLoading}
 			retainmentByAddress={validatorDetails.retainmentByAddress}
 			standalone={standaloneCards}
 			validators={nominations}
-			warnings={validatorWarnings.warnings}
+			warnings={warningsByAddress}
 		/>
 	) : null
 
@@ -155,7 +172,7 @@ export const NominationsView = ({
 					BeforeListNode={nominationHealth}
 					onRemove={selectHandler.popover.callback}
 					validatorDetails={validatorDetails}
-					validatorWarnings={validatorWarnings.warnings}
+					validatorWarnings={warningsByAddress}
 				/>
 			)}
 		</div>
