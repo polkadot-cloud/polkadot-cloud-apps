@@ -32,6 +32,18 @@ export const validatorRecordsApiSource = (
 			),
 			identities: formatIdentitiesFromCache(targets, identities),
 			supers: formatSuperIdentitiesFromCache(identities),
+			contactInfoByAddress: Object.fromEntries(
+				records.map(({ address, identity }) => {
+					const { email, twitter, superEmail, superTwitter } = identity ?? {}
+					const hasContactInfo = [
+						email,
+						twitter,
+						superEmail,
+						superTwitter,
+					].some((value) => value?.trim())
+					return [address, hasContactInfo]
+				}),
+			),
 		}
 	},
 })

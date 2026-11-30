@@ -264,6 +264,8 @@
 		"millionUnit": "M",
 		"minimumBond": "Se requiere un vínculo mínimo de {{minBondUnit}} {{unit}}",
 		"missingContactInfo": "Sin datos de contacto",
+		"missingContactInfoWarning_one": "Tu lista de nominaciones incluye {{count}} validador sin datos de contacto.",
+		"missingContactInfoWarning_other": "Tu lista de nominaciones incluye {{count}} validadores sin datos de contacto.",
 		"missingIdentity": "Identidad faltante",
 		"monthRetainment": "Retención de {{count}} meses",
 		"moreThanBalance": "El monto vinculado supera tu saldo libre.",

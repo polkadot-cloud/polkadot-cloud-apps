@@ -932,6 +932,7 @@ test.each(['polkadot', 'kusama'] as const)(
 				),
 			)
 		render()
+		expect(result.data?.contactInfoByAddress).toBeUndefined()
 		apiQuery.mockResolvedValue({
 			data: {
 				validatorRecords: [
@@ -949,6 +950,10 @@ test.each(['polkadot', 'kusama'] as const)(
 							display: 'Alice',
 							superDisplay: null,
 							superValue: null,
+							email: '',
+							twitter: null,
+							superEmail: null,
+							superTwitter: '@alice',
 						},
 					},
 				],
@@ -965,6 +970,10 @@ test.each(['polkadot', 'kusama'] as const)(
 		render()
 		expect(result.entries).toBeUndefined()
 		expect(result.data?.identities.validator?.info.display.value).toBe('Alice')
+		expect(result.data?.contactInfoByAddress).toEqual({
+			missing: false,
+			validator: true,
+		})
 		apiQuery.mockRejectedValue(new Error('offline'))
 		expect((await result.refetch()).error?.message).toBe('offline')
 		expectNoNodeQueries(input.node)

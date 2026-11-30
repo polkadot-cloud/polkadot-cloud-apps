@@ -263,6 +263,8 @@
 		"millionUnit": "M",
 		"minimumBond": "最小ボンド額{{minBondUnit}} {{unit}}が必要です",
 		"missingContactInfo": "連絡先情報なし",
+		"missingContactInfoWarning_one": "推薦リストには、連絡先情報がないバリデーターが{{count}}件含まれています。",
+		"missingContactInfoWarning_other": "推薦リストには、連絡先情報がないバリデーターが{{count}}件含まれています。",
 		"missingIdentity": "アイデンティティがありません",
 		"monthRetainment": "{{count}}か月の維持",
 		"moreThanBalance": "ボンド額が利用可能残高を超えています。",

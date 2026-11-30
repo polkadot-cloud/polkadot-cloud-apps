@@ -13,6 +13,7 @@ export interface ValidatorRecords {
 	prefs: Record<string, { commission: number; blocked: boolean } | null>
 	identities: Record<string, IdentityOf>
 	supers: Record<string, SuperIdentity>
+	contactInfoByAddress?: Readonly<Record<string, boolean | undefined>>
 }
 
 // Node consumers share the raw scan. API consumers fetch only their requested addresses.

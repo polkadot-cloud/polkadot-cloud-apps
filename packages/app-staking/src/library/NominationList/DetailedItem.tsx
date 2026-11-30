@@ -5,6 +5,7 @@ import { getStakingChainData } from 'consts/util'
 import { useValidators } from 'contexts/Validators/ValidatorEntries'
 import { useNetwork } from 'hooks/useNetwork'
 import { useRetainmentStatsEnabled } from 'hooks/useRetainmentStatsEnabled'
+import { MissingContactInfoWarning } from 'library/GenerateNominations/consts'
 import { getValidatorItemWarnings } from 'library/GenerateNominations/utils'
 import { getIdentityDisplay } from 'library/List/Utils'
 import { CopyAddress } from 'library/ListItem/Buttons/CopyAddress'
@@ -50,8 +51,12 @@ export const DetailedItem = ({
 	const { t } = useTranslation('app')
 	const { network } = useNetwork()
 	const retainmentEnabled = useRetainmentStatsEnabled()
-	const { validatorIdentities, validatorSupers, getValidatorPrefs } =
-		useValidators([validator.address])
+	const {
+		contactInfoByAddress,
+		validatorIdentities,
+		validatorSupers,
+		getValidatorPrefs,
+	} = useValidators([validator.address])
 
 	const { address, validatorStatus, overview } = validator
 	const resolvedPrefs = getValidatorPrefs(address)
@@ -91,7 +96,14 @@ export const DetailedItem = ({
 		units,
 	})
 	const warningBadges = (
-		<ValidatorWarnings warnings={itemWarnings} format={format} />
+		<ValidatorWarnings
+			warnings={
+				contactInfoByAddress?.[address] === false
+					? [...itemWarnings, MissingContactInfoWarning]
+					: itemWarnings
+			}
+			format={format}
+		/>
 	)
 	const outline = displayFor === 'canvas'
 	const rateAfterCommission = getRateAfterCommission(rate, prefs?.commission)

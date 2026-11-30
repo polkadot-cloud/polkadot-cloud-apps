@@ -4,7 +4,7 @@
 import type { IconDefinition } from '@fortawesome/free-solid-svg-icons'
 import type {
 	ValidatorRetainmentResult,
-	ValidatorWarnings,
+	ValidatorWarningType,
 } from 'plugin-staking-api/types'
 import type { Dispatch, ReactNode, SetStateAction } from 'react'
 import type {
@@ -62,13 +62,22 @@ export interface MethodsProps {
 	setFetching: Dispatch<SetStateAction<boolean>>
 }
 
+export type NominationValidatorWarningType =
+	| ValidatorWarningType
+	| 'MISSING_CONTACT_INFO'
+
+export type NominationValidatorWarnings = Record<
+	string,
+	NominationValidatorWarningType[]
+>
+
 export interface NominationHealthProps {
 	allValidatorsWaiting: boolean
 	isLoading: boolean
 	retainmentByAddress: ReadonlyMap<string, ValidatorRetainmentResult | null>
 	standalone?: boolean
 	validators: Validator[]
-	warnings: ValidatorWarnings
+	warnings: NominationValidatorWarnings
 }
 
 export interface RevertProps {

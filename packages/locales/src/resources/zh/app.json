@@ -260,6 +260,8 @@
 		"millionUnit": "百万",
 		"minimumBond": "最低质押为 {{minBondUnit}} {{unit}}",
 		"missingContactInfo": "缺少联系信息",
+		"missingContactInfoWarning_one": "您的提名列表中有 {{count}} 个验证者未提供联系信息。",
+		"missingContactInfoWarning_other": "您的提名列表中有 {{count}} 个验证者未提供联系信息。",
 		"missingIdentity": "无ID",
 		"monthRetainment": "{{count}} 个月留存",
 		"moreThanBalance": "质押金额超过余额",

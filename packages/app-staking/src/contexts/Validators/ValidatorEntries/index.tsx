@@ -195,6 +195,7 @@ export const ValidatorsProvider = ({ children }: { children: ReactNode }) => {
 				getValidators,
 				validatorIdentities,
 				validatorSupers,
+				contactInfoByAddress: records.data?.contactInfoByAddress,
 				validatorsFetched: records.loading
 					? 'syncing'
 					: records.error
