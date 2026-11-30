@@ -52,7 +52,7 @@ export const DetailedItem = ({
 	const { network } = useNetwork()
 	const retainmentEnabled = useRetainmentStatsEnabled()
 	const {
-		contactInfoByAddress,
+		missingContactAddresses,
 		validatorIdentities,
 		validatorSupers,
 		getValidatorPrefs,
@@ -85,25 +85,21 @@ export const DetailedItem = ({
 		window: retainmentWindow,
 		setWindow: setRetainmentWindow,
 	} = useRetainmentWindow(retainment?.retainment)
-	const itemWarnings = retainmentEnabled
+	const statusWarnings = retainmentEnabled
 		? getValidatorItemWarnings(warnings, retainment)
 		: []
+	const itemWarnings = missingContactAddresses.has(address)
+		? [...statusWarnings, MissingContactInfoWarning]
+		: statusWarnings
 	const retainmentStats = useRetainmentStatsData({
 		period,
 		selfStakeMax,
-		statusAccent: itemWarnings[0]?.severity,
+		statusAccent: statusWarnings[0]?.severity,
 		unit,
 		units,
 	})
 	const warningBadges = (
-		<ValidatorWarnings
-			warnings={
-				contactInfoByAddress?.[address] === false
-					? [...itemWarnings, MissingContactInfoWarning]
-					: itemWarnings
-			}
-			format={format}
-		/>
+		<ValidatorWarnings warnings={itemWarnings} format={format} />
 	)
 	const outline = displayFor === 'canvas'
 	const rateAfterCommission = getRateAfterCommission(rate, prefs?.commission)

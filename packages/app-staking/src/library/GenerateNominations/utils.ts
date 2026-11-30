@@ -1,10 +1,16 @@
 // Copyright 2026 @polkadot-cloud/polkadot-cloud-apps authors & contributors
 // SPDX-License-Identifier: GPL-3.0-only
 
-import type { ValidatorRetainmentResult } from 'plugin-staking-api/types'
+import type {
+	ValidatorRetainmentResult,
+	ValidatorWarnings,
+} from 'plugin-staking-api/types'
 import type { Validator } from 'types'
 import { clampRate, getRetainmentStatus } from 'utils'
-import { ValidatorWarningDefinitions } from './consts'
+import {
+	MissingContactInfoWarning,
+	ValidatorWarningDefinitions,
+} from './consts'
 import type {
 	NominationValidatorWarnings,
 	NominationValidatorWarningType,
@@ -24,6 +30,24 @@ export interface ValidatorItemWarning {
 	type: NominationValidatorWarningType | 'LOW_RETAINMENT'
 	labelKey: string
 	severity: 'danger' | 'warning'
+}
+
+export const addMissingContactWarnings = (
+	validators: Validator[],
+	apiWarnings: ValidatorWarnings,
+	missingContactAddresses: ReadonlySet<string>,
+): NominationValidatorWarnings => {
+	if (missingContactAddresses.size === 0) return apiWarnings
+	const warnings: NominationValidatorWarnings = { ...apiWarnings }
+	for (const { address } of validators) {
+		if (missingContactAddresses.has(address)) {
+			warnings[address] = [
+				...(apiWarnings[address] ?? []),
+				MissingContactInfoWarning.type,
+			]
+		}
+	}
+	return warnings
 }
 
 // Match the health summary's three-month window, independently of the metric toggle.

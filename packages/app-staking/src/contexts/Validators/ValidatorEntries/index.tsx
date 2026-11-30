@@ -87,6 +87,10 @@ export const ValidatorsProvider = ({ children }: { children: ReactNode }) => {
 		(subscription) => subscription.all,
 	)
 	const records = useValidatorRecords(requested, all)
+	const missingContactAddresses = useMemo(
+		() => new Set(records.data?.missingContactAddresses),
+		[records.data?.missingContactAddresses],
+	)
 	const getValidators = () => records.entries ?? []
 	const validatorIdentities = records.data?.identities ?? {}
 	const validatorSupers = records.data?.supers ?? {}
@@ -195,7 +199,7 @@ export const ValidatorsProvider = ({ children }: { children: ReactNode }) => {
 				getValidators,
 				validatorIdentities,
 				validatorSupers,
-				contactInfoByAddress: records.data?.contactInfoByAddress,
+				missingContactAddresses,
 				validatorsFetched: records.loading
 					? 'syncing'
 					: records.error

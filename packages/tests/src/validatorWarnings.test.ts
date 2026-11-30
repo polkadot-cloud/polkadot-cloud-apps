@@ -3,6 +3,7 @@
 
 import { afterEach, expect, test, vi } from 'vitest'
 import {
+	addMissingContactWarnings,
 	getPageValidatorWarningGroups,
 	getValidatorsWithHealthIssues,
 	getValidatorWarningGroups,
@@ -21,6 +22,28 @@ const validator = (address: string) => ({
 })
 
 afterEach(() => vi.resetAllMocks())
+
+test('missing contact details add one advisory alongside existing warnings for selected validators', () => {
+	const selected = [
+		validator('both'),
+		validator('contactOnly'),
+		validator('healthy'),
+	]
+	const apiWarnings: ValidatorWarnings = { both: ['ZUG_VALIDATOR'] }
+	const warnings = addMissingContactWarnings(
+		selected,
+		apiWarnings,
+		new Set(['both', 'contactOnly', 'unselected']),
+	)
+	expect(warnings).toEqual({
+		both: ['ZUG_VALIDATOR', 'MISSING_CONTACT_INFO'],
+		contactOnly: ['MISSING_CONTACT_INFO'],
+	})
+	expect(apiWarnings.both).toEqual(['ZUG_VALIDATOR'])
+	expect(
+		getValidatorsWithHealthIssues(selected, [], warnings).validatorsWithIssues,
+	).toEqual([validator('both')])
+})
 
 test('overlapping health issues remove each selected validator once in selection order', () => {
 	const both = validator('both')

@@ -22,7 +22,7 @@ const { state } = vi.hoisted(() => ({
 		method: 'Optimal Selection' as string | null,
 		healthActive: false,
 		hasDangerWarnings: false,
-		hasContactInfo: undefined as boolean | undefined,
+		missingContactAddresses: new Set<string>(),
 	},
 }))
 vi.mock('contexts/ManageNominations', () => ({
@@ -35,7 +35,7 @@ vi.mock('contexts/ManageNominations', () => ({
 vi.mock('contexts/List', () => import('../../app-staking/src/contexts/List'))
 vi.mock('contexts/Validators/ValidatorEntries', () => ({
 	useValidators: () => ({
-		contactInfoByAddress: { validator: state.hasContactInfo },
+		missingContactAddresses: state.missingContactAddresses,
 	}),
 }))
 vi.mock(
@@ -179,7 +179,7 @@ beforeEach(() => {
 	state.method = 'Optimal Selection'
 	state.healthActive = false
 	state.hasDangerWarnings = false
-	state.hasContactInfo = undefined
+	state.missingContactAddresses.clear()
 })
 
 test.each([
@@ -223,15 +223,24 @@ test('regeneration keeps the unified bar visible and disables every validator ac
 })
 
 test.each([
-	[false, true, true, true],
-	[true, true, true, false],
-	[undefined, true, true, false],
-	[false, true, false, false],
-	[false, false, true, false],
-] as const)(
-	'contact info=%s standalone=%s health=%s shows the summary and item warning=%s',
-	(hasContactInfo, standaloneCards, healthActive, showWarning) => {
-		Object.assign(state, { hasContactInfo, healthActive })
+	{ scenario: 'selected validator lacks contact details', showWarning: true },
+	{ scenario: 'no confirmed missing contact details', missing: [] },
+	{
+		scenario: 'only an unselected validator lacks contact details',
+		missing: ['other'],
+	},
+	{ scenario: 'health check is disabled', healthActive: false },
+	{ scenario: 'editor is embedded', standaloneCards: false },
+])(
+	'contact warning above the list and on the item when $scenario',
+	({
+		missing = ['validator'],
+		standaloneCards = true,
+		healthActive = true,
+		showWarning = false,
+	}) => {
+		state.healthActive = healthActive
+		state.missingContactAddresses = new Set(missing)
 		const markup = renderToStaticMarkup(
 			createElement(NominationsView, {
 				...props,
