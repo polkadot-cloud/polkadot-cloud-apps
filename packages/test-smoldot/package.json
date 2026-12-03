@@ -12,7 +12,7 @@
 	},
 	"dependencies": {
 		"@dedot/chain-specs": "^0.10.0",
-		"@dedot/chaintypes": "^0.280.0",
+		"@dedot/chaintypes": "^0.339.0",
 		"@polkadot/keyring": "^14.0.3",
 		"@polkadot/util-crypto": "^14.0.3",
 		"dedot": "^1.4.0",
