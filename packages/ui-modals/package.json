@@ -37,7 +37,7 @@
 		"react": "^19.3.1",
 		"react-dom": "^19.3.1",
 		"react-i18next": "^18.0.3",
-		"styled-components": "^6.6.0",
+		"styled-components": "^6.7.0",
 		"types": "workspace:*",
 		"ui-app": "workspace:*",
 		"ui-buttons": "workspace:*",
