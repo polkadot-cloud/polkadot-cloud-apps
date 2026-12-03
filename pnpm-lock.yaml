@@ -1422,11 +1422,11 @@ importers:
         specifier: ^11.1.5
         version: 11.1.5
       chart.js:
-        specifier: ^4.6.1
-        version: 4.6.1
+        specifier: ^4.6.2
+        version: 4.6.2
       chartjs-plugin-annotation:
         specifier: ^3.1.0
-        version: 3.1.0(chart.js@4.6.1)
+        version: 3.1.0(chart.js@4.6.2)
       chroma-js:
         specifier: ^3.3.0
         version: 3.3.0
@@ -1447,7 +1447,7 @@ importers:
         version: 19.3.1
       react-chartjs-2:
         specifier: ^5.3.1
-        version: 5.3.1(chart.js@4.6.1)(react@19.3.1)
+        version: 5.3.1(chart.js@4.6.2)(react@19.3.1)
       styled-components:
         specifier: ^6.7.0
         version: 6.7.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -2250,8 +2250,8 @@ packages:
     resolution: {integrity: sha512-FZoO7wx8JRjFKc3ssjuHCSmpfYADTnL5FAmzGzN6a9qy9SnaEvYKI+eLWie3f4R7jPm/vD6Hay2bQlStQbfALA==}
     hasBin: true
 
-  '@kurkle/color@0.3.4':
-    resolution: {integrity: sha512-M5UknZPHRu3DEDWoipU6sE8PdkZ6Z/S+v4dD+Ke8IaNlpdSQah50lz1KtcFBa2vsdOnwbbnxJwVM4wty6udA5w==}
+  '@kurkle/color@0.6.6':
+    resolution: {integrity: sha512-Bd1NjGyoe27ExXRIBu13YymFP6k/wFxpUkX97Z3RlofLFV43nECB2G8vETZzcZzz2Ct2oRzwYElX65lxyi5UNg==}
 
   '@ledgerhq/device-management-kit@1.10.0':
     resolution: {integrity: sha512-WOJbAXI54a4wgegb10RzQD4eJVwWcVkvnVsAh3KH45EkI1/N4Z7pjbab75OOF7AhtwjDwN5JGdOCqjxPXptY4g==}
@@ -3800,9 +3800,9 @@ packages:
     resolution: {integrity: sha512-7NzBL0rN6fMUW+f7A6Io4h40qQlG+xGmtMxfbnH/K7TAtt8JQWVQK+6g0UXKMeVJoyV5EkkNsErQ8pVD3bLHbA==}
     engines: {node: ^12.17.0 || ^14.13 || >=16.0.0}
 
-  chart.js@4.6.1:
-    resolution: {integrity: sha512-hJyniucsFmq//EvXYvJ6c6mahPoI3kaxdjVH8awTaJ/fDNWeSqqqArixMJWkWNN6fcYvPU3HneSANFNYtRi61g==}
-    engines: {pnpm: '>=8'}
+  chart.js@4.6.2:
+    resolution: {integrity: sha512-xachB+pPHjp0syJi7llUBA1w3kMYl6NF3o7eVrvjnWCT+IB2zMaF2pX5UYDiwbbfsioFEIRnAjreNOMsGj5TIA==}
+    engines: {pnpm: '>=12'}
 
   chartjs-plugin-annotation@3.1.0:
     resolution: {integrity: sha512-EkAed6/ycXD/7n0ShrlT1T2Hm3acnbFhgkIEJLa0X+M6S16x0zwj1Fv4suv/2bwayCT3jGPdAtI9uLcAMToaQQ==}
@@ -5850,7 +5850,7 @@ snapshots:
       '@deno/shim-deno': 0.1.2
       undici: 4.16.0
 
-  '@kurkle/color@0.3.4': {}
+  '@kurkle/color@0.6.6': {}
 
   '@ledgerhq/device-management-kit@1.10.0(rxjs@7.8.2)':
     dependencies:
@@ -7371,13 +7371,13 @@ snapshots:
 
   chalk@5.6.2: {}
 
-  chart.js@4.6.1:
+  chart.js@4.6.2:
     dependencies:
-      '@kurkle/color': 0.3.4
+      '@kurkle/color': 0.6.6
 
-  chartjs-plugin-annotation@3.1.0(chart.js@4.6.1):
+  chartjs-plugin-annotation@3.1.0(chart.js@4.6.2):
     dependencies:
-      chart.js: 4.6.1
+      chart.js: 4.6.2
 
   chokidar@5.0.0:
     dependencies:
@@ -8155,9 +8155,9 @@ snapshots:
       react-dom: 19.3.1(react@19.3.1)
       react-is: 18.3.1
 
-  react-chartjs-2@5.3.1(chart.js@4.6.1)(react@19.3.1):
+  react-chartjs-2@5.3.1(chart.js@4.6.2)(react@19.3.1):
     dependencies:
-      chart.js: 4.6.1
+      chart.js: 4.6.2
       react: 19.3.1
 
   react-dom@19.3.1(react@19.3.1):
