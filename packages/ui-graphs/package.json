@@ -25,7 +25,7 @@
 		"plugin-staking-api": "workspace:*",
 		"react": "^19.3.1",
 		"react-chartjs-2": "^5.3.1",
-		"styled-components": "^6.6.0",
+		"styled-components": "^6.7.0",
 		"ui-core": "workspace:*",
 		"utils": "workspace:*"
 	},
