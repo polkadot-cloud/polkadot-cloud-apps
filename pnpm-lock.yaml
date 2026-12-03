@@ -860,8 +860,8 @@ importers:
         specifier: ^0.339.0
         version: 0.339.0(dedot@1.4.0(typescript@7.0.2))
       '@paraspell/sdk-dedot':
-        specifier: 14.5.3
-        version: 14.5.3(@polkadot/keyring@14.0.3(@polkadot/util-crypto@14.0.3(@polkadot/util@14.0.3))(@polkadot/util@14.0.3))(dedot@1.4.0(typescript@7.0.2))(typescript@7.0.2)
+        specifier: 14.6.0
+        version: 14.6.0(@polkadot/keyring@14.0.3(@polkadot/util-crypto@14.0.3(@polkadot/util@14.0.3))(@polkadot/util@14.0.3))(dedot@1.4.0(typescript@7.0.2))(typescript@7.0.2)
       '@polkadot-cloud/connect-core':
         specifier: ^2.0.0
         version: 2.0.0(dedot@1.4.0(typescript@7.0.2))(rxjs@7.8.2)
@@ -1100,8 +1100,8 @@ importers:
         version: link:../utils
     devDependencies:
       '@paraspell/sdk-dedot':
-        specifier: 14.5.3
-        version: 14.5.3(@polkadot/keyring@14.0.3(@polkadot/util-crypto@14.0.3(@polkadot/util@14.0.3))(@polkadot/util@14.0.3))(dedot@1.4.0(typescript@7.0.2))(typescript@7.0.2)
+        specifier: 14.6.0
+        version: 14.6.0(@polkadot/keyring@14.0.3(@polkadot/util-crypto@14.0.3(@polkadot/util@14.0.3))(@polkadot/util@14.0.3))(dedot@1.4.0(typescript@7.0.2))(typescript@7.0.2)
       '@tanstack/react-query':
         specifier: ^5.108.4
         version: 5.108.4(@types/react@19.3.0)(react@19.3.1)
@@ -2300,20 +2300,20 @@ packages:
   '@oxc-project/types@0.160.0':
     resolution: {integrity: sha512-gw4k9syEmnckbOgw2A2FU1TBDdX9hfwV9jEn/uio65pguPzwWiXQS3OIJDMEhv9m06tj9XiEe6RoD0YA+LgreA==}
 
-  '@paraspell/assets@14.5.3':
-    resolution: {integrity: sha512-lR6pCBuDSVSLuAItuK8I0mk8IHAvIcKgXmbqSOlBhsr5ZlviYfiaY7Di+9c4HBiZaSv/EPYkjLIK2jtlZjxvmQ==}
+  '@paraspell/assets@14.6.0':
+    resolution: {integrity: sha512-IEPLkt8Nr9xKKtgFLLsDCXvf0swmt+uT0gSZfnF36WUUZmPRXufjvPhUPpI8RQUiMiQeeaXloVoeXSxrrHKEiA==}
 
-  '@paraspell/pallets@14.5.3':
-    resolution: {integrity: sha512-oIzp1ypaO0qUJvVdABOB1IV9PK3Ifya4sloThsTKFDLVKbQ/7VwRcArW8rkzuXJHuwb66TMKBi1g3O1Q2J200A==}
+  '@paraspell/pallets@14.6.0':
+    resolution: {integrity: sha512-xSgpTiXb5dzhi7bTZhOPVBHfgTGbs2p9thY69jnrtXCpc7ThUQvvkdiZI2w2LCtTa/doZ0PRJmaIDSWBxoJkvw==}
 
-  '@paraspell/sdk-common@14.5.3':
-    resolution: {integrity: sha512-DwXQz/erYs3ydVqd1rYwhQI+crenebk8PtvLkaoewN+soejySSGxJg7YZbM4lWCGde7oX1C1L1VONgQdu28WWw==}
+  '@paraspell/sdk-common@14.6.0':
+    resolution: {integrity: sha512-zxJhU0qB7Dki7ylbuTXzLKDwVuv7hKSBLWYu7/Z2Xv9kGRLpQmUBGcjjrGpvXt1DR18LSodATU18RYaG8rtEEA==}
 
-  '@paraspell/sdk-core@14.5.3':
-    resolution: {integrity: sha512-wWCCPlOmrxvKrJE4ihARa4UZg08pNUQz4l95jf404yodZVfCOpI1Dr/V/2r7n6ZgOiYrCzA3tXr0ne8rhxycrA==}
+  '@paraspell/sdk-core@14.6.0':
+    resolution: {integrity: sha512-xvNU/5MsdfNjF+q91tIVbugr5veJI6A7Z11pempKOcPXVcs+v1cjrih/mZq8LGcG5hg3QDewNxMdFAKwGJktcQ==}
 
-  '@paraspell/sdk-dedot@14.5.3':
-    resolution: {integrity: sha512-aD17WmE5VBhpjmCNZIjtugBBF1wXpB6+NILGNJ6YZZ6aIw8byqOVW23Q1hbKPsthOFpBa+xSmuUVxCui98m+mQ==}
+  '@paraspell/sdk-dedot@14.6.0':
+    resolution: {integrity: sha512-ViPbH3tnDKgbTYX317BT+sTM66+nwhoGH+Pbh62xOQw+hRAaV2Z5mOxWB2tuxx4ZzBdgwIs5Og6gy42xrq8MFw==}
     peerDependencies:
       '@polkadot/keyring': '>= 14'
       dedot: '>= 1.4.0'
@@ -4509,6 +4509,14 @@ packages:
       typescript:
         optional: true
 
+  ox@0.14.67:
+    resolution: {integrity: sha512-6v6UlwgsmiyTujZp0aVDuN8uIBAtl/QZadBADFRZ2zp1+CM9TqDzd+rPKJ5PYvWPlCvz8JvoO9dTr42+1PhBhA==}
+    peerDependencies:
+      typescript: '>=5.4.0'
+    peerDependenciesMeta:
+      typescript:
+        optional: true
+
   parent-module@1.0.1:
     resolution: {integrity: sha512-GQ2EWRpQV8/o+Aw8YqtfZZPfNRWZYkbidE9k5rpl/hC3vtHHBfGm2Ifi6qWV+coDGkrUKZAxE3Lot5kcsRlh+g==}
     engines: {node: '>=6'}
@@ -5074,6 +5082,17 @@ packages:
     peerDependencies:
       typescript: '>=5.0.4'
     peerDependenciesMeta:
+      typescript:
+        optional: true
+
+  viem@2.58.8:
+    resolution: {integrity: sha512-kQBP9j2gkL1j+eCIV3qs+cfS2NvltlNX2BcJ2C1qKlCIjP6ibqvIlZSJN8OJ+CR8j/pJpUUoG97179upObcw3g==}
+    peerDependencies:
+      mppx: '>=0.17.0'
+      typescript: '>=5.0.4'
+    peerDependenciesMeta:
+      mppx:
+        optional: true
       typescript:
         optional: true
 
@@ -5900,38 +5919,40 @@ snapshots:
 
   '@oxc-project/types@0.160.0': {}
 
-  '@paraspell/assets@14.5.3':
+  '@paraspell/assets@14.6.0':
     dependencies:
-      '@paraspell/sdk-common': 14.5.3
+      '@paraspell/sdk-common': 14.6.0
 
-  '@paraspell/pallets@14.5.3':
+  '@paraspell/pallets@14.6.0':
     dependencies:
-      '@paraspell/sdk-common': 14.5.3
+      '@paraspell/sdk-common': 14.6.0
 
-  '@paraspell/sdk-common@14.5.3': {}
+  '@paraspell/sdk-common@14.6.0': {}
 
-  '@paraspell/sdk-core@14.5.3(typescript@7.0.2)':
+  '@paraspell/sdk-core@14.6.0(typescript@7.0.2)':
     dependencies:
       '@noble/hashes': 2.4.0
-      '@paraspell/assets': 14.5.3
-      '@paraspell/pallets': 14.5.3
-      '@paraspell/sdk-common': 14.5.3
+      '@paraspell/assets': 14.6.0
+      '@paraspell/pallets': 14.6.0
+      '@paraspell/sdk-common': 14.6.0
       '@scure/base': 2.4.0
-      viem: 2.57.14(typescript@7.0.2)
+      viem: 2.58.8(typescript@7.0.2)
     transitivePeerDependencies:
       - bufferutil
+      - mppx
       - typescript
       - utf-8-validate
       - zod
 
-  '@paraspell/sdk-dedot@14.5.3(@polkadot/keyring@14.0.3(@polkadot/util-crypto@14.0.3(@polkadot/util@14.0.3))(@polkadot/util@14.0.3))(dedot@1.4.0(typescript@7.0.2))(typescript@7.0.2)':
+  '@paraspell/sdk-dedot@14.6.0(@polkadot/keyring@14.0.3(@polkadot/util-crypto@14.0.3(@polkadot/util@14.0.3))(@polkadot/util@14.0.3))(dedot@1.4.0(typescript@7.0.2))(typescript@7.0.2)':
     dependencies:
-      '@paraspell/sdk-common': 14.5.3
-      '@paraspell/sdk-core': 14.5.3(typescript@7.0.2)
+      '@paraspell/sdk-common': 14.6.0
+      '@paraspell/sdk-core': 14.6.0(typescript@7.0.2)
       '@polkadot/keyring': 14.0.3(@polkadot/util-crypto@14.0.3(@polkadot/util@14.0.3))(@polkadot/util@14.0.3)
       dedot: 1.4.0(typescript@7.0.2)
     transitivePeerDependencies:
       - bufferutil
+      - mppx
       - typescript
       - utf-8-validate
       - zod
@@ -7971,6 +7992,21 @@ snapshots:
     transitivePeerDependencies:
       - zod
 
+  ox@0.14.67(typescript@7.0.2):
+    dependencies:
+      '@adraffy/ens-normalize': 1.11.1
+      '@noble/ciphers': 1.3.0
+      '@noble/curves': 1.9.1
+      '@noble/hashes': 1.8.0
+      '@scure/bip32': 1.7.0
+      '@scure/bip39': 1.6.0
+      abitype: 1.2.3(typescript@7.0.2)
+      eventemitter3: 5.0.1
+    optionalDependencies:
+      typescript: 7.0.2
+    transitivePeerDependencies:
+      - zod
+
   parent-module@1.0.1:
     dependencies:
       callsites: 3.1.0
@@ -8589,6 +8625,23 @@ snapshots:
       abitype: 1.2.3(typescript@7.0.2)
       isows: 1.0.7(ws@8.21.0)
       ox: 0.14.59(typescript@7.0.2)
+      ws: 8.21.0
+    optionalDependencies:
+      typescript: 7.0.2
+    transitivePeerDependencies:
+      - bufferutil
+      - utf-8-validate
+      - zod
+
+  viem@2.58.8(typescript@7.0.2):
+    dependencies:
+      '@noble/curves': 1.9.1
+      '@noble/hashes': 1.8.0
+      '@scure/bip32': 1.7.0
+      '@scure/bip39': 1.6.0
+      abitype: 1.2.3(typescript@7.0.2)
+      isows: 1.0.7(ws@8.21.0)
+      ox: 0.14.67(typescript@7.0.2)
       ws: 8.21.0
     optionalDependencies:
       typescript: 7.0.2
