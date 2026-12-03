@@ -1,5 +1,18 @@
 # Changelog
 
+## [1.9.0](https://github.com/polkadot-cloud/polkadot-cloud-apps/compare/locales-v1.8.0...locales-v1.9.0) (2026-11-30)
+
+
+### Features
+
+* Add missing contact info filter ([#3960](https://github.com/polkadot-cloud/polkadot-cloud-apps/issues/3960)) ([89c77d0](https://github.com/polkadot-cloud/polkadot-cloud-apps/commit/89c77d07b8fdc0a2b111672aa837a87f67157325))
+* Add missing contact info validator warning ([#3961](https://github.com/polkadot-cloud/polkadot-cloud-apps/issues/3961)) ([9403929](https://github.com/polkadot-cloud/polkadot-cloud-apps/commit/9403929e2c3a3d4eaa726d17168ff663b9ec6231))
+* Enhance validator list filters ([#3958](https://github.com/polkadot-cloud/polkadot-cloud-apps/issues/3958)) ([4ea8166](https://github.com/polkadot-cloud/polkadot-cloud-apps/commit/4ea81662e904aac3676cc1ca293589dd8e8e6e87))
+* **ux:** Explore Polkadot Cloud modal  ([#3902](https://github.com/polkadot-cloud/polkadot-cloud-apps/issues/3902)) ([b8a65dc](https://github.com/polkadot-cloud/polkadot-cloud-apps/commit/b8a65dc3da24c1e3754c88b737e6217a6d92e433))
+* validator backing history ([eb7adbb](https://github.com/polkadot-cloud/polkadot-cloud-apps/commit/eb7adbb5067aa5e751819e54dbce8dd7f88d46b6))
+* Validator contact details in `ValidatorMetrics` ([#3959](https://github.com/polkadot-cloud/polkadot-cloud-apps/issues/3959)) ([40974fb](https://github.com/polkadot-cloud/polkadot-cloud-apps/commit/40974fb52b32ff332675192d218689c3668d92c3))
+* Validator metrics enhancements ([#3957](https://github.com/polkadot-cloud/polkadot-cloud-apps/issues/3957)) ([6671fdd](https://github.com/polkadot-cloud/polkadot-cloud-apps/commit/6671fdd2f645a4a05ef3e9cb342ecd6e803b75f0))
+
 ## [1.8.0](https://github.com/polkadot-cloud/polkadot-cloud-apps/compare/locales-v1.7.0...locales-v1.8.0) (2026-10-28)
 
 ### Features
