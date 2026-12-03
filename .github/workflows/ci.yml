@@ -14,8 +14,12 @@ jobs:
       - uses: pnpm/action-setup@v6.1.1
         with:
           version: 12.23.0
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24.x
+      - run: pnpm --filter polkadot-cloud-apps install --frozen-lockfile
       - name: Check License Lines
-        uses: kt3k/license_checker@v1.0.6
+        run: pnpm license:headers
 
   verify:
     runs-on: ubuntu-latest
@@ -43,7 +47,6 @@ jobs:
 
       - run: pnpm install
       - run: pnpm check
-      - run: pnpm license:headers
       - run: pnpm build:verify
         working-directory: packages/app-staking
       - run: pnpm build:verify

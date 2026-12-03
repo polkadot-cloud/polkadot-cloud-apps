@@ -12,7 +12,7 @@
 		"check": "biome check packages && stylelint '**/*.{css,scss}' --allow-empty-input",
 		"lint": "biome check --write packages && stylelint '**/*.{css,scss}' --fix --allow-empty-input",
 		"test": "pnpm -r --if-present test",
-		"license:headers": "npx @kt3k/license-checker -q"
+		"license:headers": "license_checker -q"
 	},
 	"devDependencies": {
 		"@biomejs/biome": "2.6.9",
