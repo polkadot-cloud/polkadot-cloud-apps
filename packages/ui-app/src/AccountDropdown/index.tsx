@@ -20,8 +20,6 @@ import { getTransferableBalance } from 'utils'
 import type { AccountDropdownProps } from './types'
 import { getAccountSourceIcon } from './util'
 
-export { getAccountSourceIcon } from './util'
-
 export const AccountSourceIcon = ({
 	source,
 	className,

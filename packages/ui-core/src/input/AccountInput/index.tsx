@@ -90,19 +90,16 @@ const Address = ({ address, style }: ComponentBase & { address: string }) => {
 const SourceIcon = ({
 	SvgIcon,
 	faIcon,
-	size,
 	className,
 }: {
 	SvgIcon?: FunctionComponent<SVGProps<SVGSVGElement>>
 	faIcon?: IconDefinition
-	size?: string
 	className?: string
 }) => {
-	const style = size ? { width: size, height: size } : undefined
 	const icon = SvgIcon ? (
-		<SvgIcon style={style} />
+		<SvgIcon />
 	) : faIcon ? (
-		<FontAwesomeIcon icon={faIcon} style={style} />
+		<FontAwesomeIcon icon={faIcon} />
 	) : null
 	return (
 		icon && (

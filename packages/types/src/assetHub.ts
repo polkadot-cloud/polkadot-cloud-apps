@@ -3,35 +3,19 @@
 
 import type { SubmittableExtrinsic } from 'dedot'
 import type { HexString } from 'dedot/utils'
-import type { SwapMode } from './swap'
+import type { SwapPool } from './swap'
 
-export type AssetHubToken = 'DOT' | 'dotUSD' | 'USDT' | 'USDC'
-export type AssetHubPoolToken = Exclude<AssetHubToken, 'DOT'>
-
-export type AssetHubPool = {
-	asset: AssetHubPoolToken
+export type AssetHubPool = SwapPool & {
 	lpToken: number
-	reserveDot: bigint
-	reserveAsset: bigint
 	lpSupply: bigint
 	lpBalance: bigint
 	lpFrozen: boolean
 	lpMinBalance: bigint
-	fee: number
+	dotMinBalance: bigint
+	assetMinBalance: bigint
 	withdrawalFee: number
 	minLiquidity: bigint
 	fetchedAt: number
-}
-
-export type AssetHubPsm = {
-	status: 'AllEnabled' | 'MintingDisabled' | 'AllDisabled'
-	maxDebt: bigint
-	debt: bigint
-	minSwapAmount: bigint
-	reserve: bigint
-	mintFee: number
-	redeemFee: number
-	weight: number
 }
 
 export type AssetHubMarket = {
@@ -39,25 +23,6 @@ export type AssetHubMarket = {
 	block: number
 	fetchedAt: number
 	pools: AssetHubPool[]
-	psm: AssetHubPsm | null
-}
-
-export type AssetHubSwapRequest = {
-	assetIn: AssetHubToken
-	assetOut: AssetHubToken
-	amount: bigint
-	mode: SwapMode
-}
-
-export type AssetHubSwapQuote = AssetHubSwapRequest & {
-	kind: 'amm' | 'psm'
-	path: AssetHubToken[]
-	amountIn: bigint
-	amountOut: bigint
-	fee: number
-	priceImpactBps: number
-	hash: HexString
-	fetchedAt: number
 }
 
 export type AssetHubExchange = {
@@ -67,16 +32,6 @@ export type AssetHubExchange = {
 		onUpdate: (market: AssetHubMarket) => void,
 		onError: (error: unknown) => void,
 	) => () => void
-	quotes: (
-		market: AssetHubMarket,
-		request: AssetHubSwapRequest,
-	) => Promise<AssetHubSwapQuote[]>
-	swap: (
-		quote: AssetHubSwapQuote,
-		address: string,
-		recipient: string,
-		slippageBps: number,
-	) => SubmittableExtrinsic
 	addLiquidity: (
 		pool: AssetHubPool,
 		dot: bigint,

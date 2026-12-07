@@ -218,7 +218,7 @@ let root: Root
 let container: HTMLDivElement
 const render = (useCategories?: UseAccountListCategories) =>
 	act(async () =>
-		root.render(createElement(AccountBalances, { useCategories })),
+		root.render(<AccountBalances useCategories={useCategories} />),
 	)
 const accountRows = () => [
 	...container.querySelectorAll<HTMLElement>('[role="option"]'),
@@ -495,7 +495,7 @@ test('navigation changes the header account context and preserves the browsed ac
 	await act(async () => openModal.mock.calls.at(-1)![0].options.onSelect(alice))
 	const navigate = (path: string) =>
 		act(async () =>
-			[...container.querySelectorAll('nav button')]
+			[...container.querySelectorAll<HTMLButtonElement>('nav button')]
 				.find((button) => button.textContent === path)!
 				.click(),
 		)

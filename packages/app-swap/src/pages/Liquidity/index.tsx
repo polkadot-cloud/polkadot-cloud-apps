@@ -4,9 +4,8 @@
 import { faHome } from '@fortawesome/free-solid-svg-icons'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { useActiveAccount, useImportedAccounts } from '@polkadot-cloud/connect'
-import { AssetHubPoolTokens } from 'consts/assetHub'
+import { SwapPoolTokens } from 'consts/swap'
 import { useQuoteExpired } from 'hooks/useQuoteExpired'
-import { useAssetHubMarket } from 'library/AssetHub'
 import { useTranslation } from 'react-i18next'
 import {
 	Link,
@@ -17,6 +16,7 @@ import {
 } from 'react-router-dom'
 import { Page } from 'ui-core/base'
 import { SendForm } from 'ui-core/input'
+import { useAssetHubMarket } from '../../library/AssetHub'
 import { ExchangeNotice } from '../../library/ExchangeNotice'
 import classes from './index.module.scss'
 import { LiquidityEditor } from './LiquidityEditor'
@@ -33,7 +33,7 @@ export const Liquidity = () => {
 	const { search } = useLocation()
 	const [searchParams, setSearchParams] = useSearchParams()
 	const tab = searchParams.get('tab') === 'positions' ? 'positions' : 'pools'
-	const selected = AssetHubPoolTokens.find((token) => token === asset)
+	const selected = SwapPoolTokens.find((token) => token === asset)
 	const pool = market?.pools.find((item) => item.asset === selected)
 
 	if (asset && !selected) return <Navigate to={`/liquidity${search}`} replace />
@@ -95,7 +95,7 @@ export const Liquidity = () => {
 								exchange={exchange}
 								account={account}
 								canSign={accountHasSigner(activeAccount)}
-								fresh={!!market && !expired}
+								fresh={!error && !expired}
 							/>
 						) : (
 							market && <p className={classes.notice}>{t('noPools')}</p>

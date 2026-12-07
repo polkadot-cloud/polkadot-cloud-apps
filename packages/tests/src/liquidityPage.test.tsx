@@ -12,11 +12,11 @@ import {
 	useLocation,
 	useNavigate,
 } from 'react-router-dom'
-import type { AssetHubMarket, ImportedAccount } from 'types'
+import type { AssetHubMarket, ImportedAccount, StablecoinBalance } from 'types'
 import { afterEach, beforeEach, expect, test, vi } from 'vitest'
 import { Liquidity } from '../../app-swap/src/pages/Liquidity'
-import { AssetHubPoolTokens } from '../../consts/src/assetHub'
 import { getFeeTokenIcon } from '../../consts/src/stablecoins'
+import { SwapPoolTokens } from '../../consts/src/swap'
 
 const mocked = vi.hoisted(() => ({
 	serviceApi: { assetHub: { subscribeMarket: vi.fn() } },
@@ -25,8 +25,14 @@ const mocked = vi.hoisted(() => ({
 		source: 'extension',
 	} as ImportedAccount | null,
 	canSign: true,
+	getBalance:
+		vi.fn<(_chain: string, _symbol: string) => StablecoinBalance | undefined>(),
 	transactionAction: vi.fn<
-		(props: { valid: boolean; onComplete: () => void }) => null
+		(props: {
+			valid: boolean
+			onComplete: () => void
+			onEstimatedFee?: (fee: bigint) => void
+		}) => null
 	>(() => null),
 	listeners: [] as {
 		address?: string
@@ -39,7 +45,6 @@ const snapshot = (lpBalance = 100_000n): AssetHubMarket => ({
 	hash: '0x1234',
 	block: 1,
 	fetchedAt: Date.now(),
-	psm: null,
 	pools: [
 		{
 			asset: 'USDT',
@@ -49,6 +54,8 @@ const snapshot = (lpBalance = 100_000n): AssetHubMarket => ({
 			lpSupply: 1_000_000n,
 			lpBalance,
 			lpMinBalance: 1n,
+			dotMinBalance: 100_000_000n,
+			assetMinBalance: 10_000n,
 			lpFrozen: false,
 			fee: 3_000,
 			withdrawalFee: 0,
@@ -76,7 +83,7 @@ const dotUsdPoolAfterDeposit = {
 vi.mock('../../hooks/src/index', () => ({
 	useApi: () => ({ serviceApi: mocked.serviceApi }),
 	useStablecoinBalances: () => ({
-		getBalance: () => undefined,
+		getBalance: mocked.getBalance,
 		loading: false,
 		refresh: () => Promise.resolve(),
 	}),
@@ -187,6 +194,7 @@ beforeEach(() => {
 		source: 'extension',
 	} as ImportedAccount
 	mocked.canSign = true
+	mocked.getBalance.mockReset()
 	mocked.listeners.length = 0
 	mocked.serviceApi.assetHub.subscribeMarket.mockImplementation(
 		(address, onUpdate, onError) => {
@@ -219,14 +227,14 @@ test('the pool table reserves space, staggers the loaded rows and updates them i
 	const body = table.querySelector('tbody')!
 	expect(table.closest('[aria-busy="true"]')).not.toBeNull()
 	expect(body.getAttribute('aria-hidden')).toBe('true')
-	expect(body.rows).toHaveLength(AssetHubPoolTokens.length)
+	expect(body.rows).toHaveLength(SwapPoolTokens.length)
 	expect(container.querySelector('[role="status"]')?.textContent).toBe(
 		'loadingPools',
 	)
 	expect(button('manage')).toBeUndefined()
 
 	const market = snapshot()
-	market.pools = AssetHubPoolTokens.map((asset, lpToken) => ({
+	market.pools = SwapPoolTokens.map((asset, lpToken) => ({
 		...market.pools[0],
 		asset,
 		lpToken,
@@ -365,8 +373,6 @@ test('liquidity mode tabs sit above the card and switch the form inside it', asy
 				exchange: {
 					...mocked.serviceApi.assetHub,
 					market: vi.fn(),
-					quotes: vi.fn(),
-					swap: vi.fn(),
 					addLiquidity: vi.fn(),
 					removeLiquidity: vi.fn(),
 				},
@@ -434,15 +440,13 @@ test('a DOT / dotUSD deposit updates the existing pool row and appears in Your p
 	expect(container.querySelector('tbody tr')).toBe(row)
 })
 
-test('a deposit updates the position above the withdrawal slider and leaves withdrawal available', async () => {
+const setupEditor = async () => {
 	const { LiquidityEditor } = await vi.importActual<
 		typeof import('../../app-swap/src/pages/Liquidity/LiquidityEditor')
 	>('../../app-swap/src/pages/Liquidity/LiquidityEditor')
 	const exchange = {
 		...mocked.serviceApi.assetHub,
 		market: vi.fn(),
-		quotes: vi.fn(),
-		swap: vi.fn(),
 		addLiquidity: vi.fn(),
 		removeLiquidity: vi.fn(),
 	}
@@ -458,6 +462,11 @@ test('a deposit updates the position above the withdrawal slider and leaves with
 				}),
 			)
 		})
+	return { renderEditor, exchange }
+}
+
+test('a deposit updates the position above the withdrawal slider and leaves withdrawal available', async () => {
+	const { renderEditor, exchange } = await setupEditor()
 	await renderEditor(dotUsdPool)
 	const dotInput = container.querySelector<HTMLInputElement>(
 		'input[aria-label="DOT amount"]',
@@ -496,6 +505,55 @@ test('a deposit updates the position above the withdrawal slider and leaves with
 	expect(container.textContent).toContain(
 		'estimatedWithdrawal0.495 DOT + 2.475 dotUSD',
 	)
+})
+
+test('maximum deposit reserves both assets and the network fee, and a late inclusion preserves a newer draft', async () => {
+	const { renderEditor } = await setupEditor()
+	mocked.getBalance.mockImplementation((_, symbol) => ({
+		chain: 'statemint',
+		symbol: symbol as 'DOT' | 'dotUSD',
+		decimals: symbol === 'DOT' ? 10 : 6,
+		free: symbol === 'DOT' ? 10_100_000_000n : 10_010_000n,
+		frozen: 0n,
+		existentialDeposit: symbol === 'DOT' ? 100_000_000n : 10_000n,
+	}))
+	await renderEditor(dotUsdPool)
+	const field = (token: string) =>
+		container.querySelector<HTMLInputElement>(
+			`input[aria-label="${token} amount"]`,
+		)!
+	await click(button('5 dotUSD'))
+	expect(field('dotUSD').value).toBe('5')
+	const initial = mocked.transactionAction.mock.lastCall![0]
+	await act(async () => initial.onEstimatedFee!(100_000_000n))
+	expect(field('DOT').value).toBe('0.989')
+	expect(field('dotUSD').value).toBe('4.945')
+	const submitted = mocked.transactionAction.mock.lastCall![0]
+	await act(async () => {
+		Object.getOwnPropertyDescriptor(
+			HTMLInputElement.prototype,
+			'value',
+		)!.set!.call(field('DOT'), '0.5')
+		field('DOT').dispatchEvent(new Event('input', { bubbles: true }))
+	})
+	await act(async () => submitted.onComplete())
+	expect(field('DOT').value).toBe('0.5')
+	expect(field('dotUSD').value).toBe('2.5')
+})
+
+test('reinclusion of an earlier withdrawal preserves the next selected percentage', async () => {
+	const { renderEditor } = await setupEditor()
+	await renderEditor(dotUsdPoolAfterDeposit)
+	await click(button('removeLiquidity'))
+	const original = mocked.transactionAction.mock.lastCall![0]
+	await act(async () => original.onComplete())
+	expect(mocked.transactionAction.mock.lastCall![0].valid).toBe(false)
+	await click(button('25%'))
+	await act(async () => original.onComplete())
+	expect(mocked.transactionAction.mock.lastCall![0].valid).toBe(true)
+	expect(
+		container.querySelector<HTMLInputElement>('input[type=range]')?.value,
+	).toBe('25')
 })
 
 test('subscription updates remove closed positions and recover from errors without refreshing', async () => {

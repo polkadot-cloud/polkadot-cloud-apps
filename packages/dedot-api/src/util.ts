@@ -2,20 +2,30 @@
 // SPDX-License-Identifier: GPL-3.0-only
 
 import { formatAccountSs58 } from '@polkadot-cloud/util-dedot'
-import type { DedotClient, SubmittableExtrinsic } from 'dedot'
+import {
+	ChainHeadBlockNotPinnedError,
+	ChainHeadBlockPrunedError,
+	type DedotClient,
+	type SubmittableExtrinsic,
+} from 'dedot'
 import type { GenericSubstrateApi } from 'dedot/types'
 import type { Bonded, ChainId, ImportedAccount } from 'types'
 import type { ServiceClass } from './types'
 
+export const isUnavailableBlock = (error: unknown) =>
+	error instanceof ChainHeadBlockNotPinnedError ||
+	error instanceof ChainHeadBlockPrunedError ||
+	(error instanceof Error && error.message.startsWith('Block is not pinned'))
+
+type ClientMetadata = { registry: Pick<DedotClient['registry'], 'metadata'> }
+
 // Gets a pallet from the active chain metadata
-export const getPallet = <T extends GenericSubstrateApi>(
-	api: DedotClient<T>,
-	palletName: string,
-) => api.registry.metadata.pallets.find(({ name }) => name === palletName)
+export const getPallet = (api: ClientMetadata, palletName: string) =>
+	api.registry.metadata.pallets.find(({ name }) => name === palletName)
 
 // Whether a pallet storage item exists in the active chain metadata
-export const hasStorageItem = <T extends GenericSubstrateApi>(
-	api: DedotClient<T>,
+export const hasStorageItem = (
+	api: ClientMetadata,
 	palletName: string,
 	storageItemName: string,
 ) =>

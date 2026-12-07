@@ -2,20 +2,20 @@
 // SPDX-License-Identifier: GPL-3.0-only
 
 import classNames from 'classnames'
-import { AssetHubPoolTokens, assetHubDecimals } from 'consts/assetHub'
 import { getFeeTokenIcon } from 'consts/stablecoins'
+import { SwapPoolTokens, swapDecimals } from 'consts/swap'
 import { liquidityPosition } from 'dedot-api/assetHub/math'
 import { getThemeElement } from 'hooks/useTheme'
-import { formatUnits, percentage, tokenAmount } from 'library/AssetHub'
 import { VisuallyHidden } from 'radix-ui'
 import { useTranslation } from 'react-i18next'
 import { useLocation, useNavigate } from 'react-router-dom'
-import type { AssetHubPool, AssetHubToken, ImportedAccount } from 'types'
+import type { AssetHubPool, ImportedAccount, SwapToken } from 'types'
 import { CardWrapper } from 'ui-app/Card'
 import { PageTabs } from 'ui-app/PageTabs'
 import { ButtonSecondary } from 'ui-buttons'
 import { DataTable, Loader, Tooltip } from 'ui-core/base'
 import { formatCompactNumber } from 'utils'
+import { formatUnits, percentage, tokenAmount } from '../../library/Swap'
 import styles from './index.module.scss'
 
 type PoolTab = 'pools' | 'positions'
@@ -26,8 +26,8 @@ const rowStaggerMs = 60
 const groupReserveAmount = (amount: string) =>
 	amount.replace(/^\d+/, (whole) => BigInt(whole).toLocaleString('en-US'))
 
-const formatReserve = (amount: bigint, token: AssetHubToken) => {
-	const scale = 10n ** BigInt(assetHubDecimals(token) - reserveDisplayDecimals)
+const formatReserve = (amount: bigint, token: SwapToken) => {
+	const scale = 10n ** BigInt(swapDecimals(token) - reserveDisplayDecimals)
 	if (amount > 0n && amount < scale) {
 		return `<${formatUnits(1n, reserveDisplayDecimals)}`
 	}
@@ -205,7 +205,7 @@ export const PoolList = ({
 								className={loading ? undefined : styles.poolRows}
 							>
 								{loading &&
-									AssetHubPoolTokens.map((token) => (
+									SwapPoolTokens.map((token) => (
 										<PoolPlaceholder key={token} />
 									))}
 								{shown?.map((pool, index) => (
