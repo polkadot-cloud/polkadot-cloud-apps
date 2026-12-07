@@ -103,12 +103,14 @@
 }
 
 .poolIcons {
+	--pool-icon-size: 2.6rem;
+
 	display: flex;
 	flex: none;
 
 	> * {
-		width: 2rem;
-		height: 2rem;
+		width: var(--pool-icon-size);
+		height: var(--pool-icon-size);
 		border: 2px solid var(--bg-primary);
 		border-radius: 50%;
 
@@ -238,6 +240,10 @@
 
 	.actionColumn {
 		width: 21%;
+	}
+
+	.poolIcons {
+		--pool-icon-size: 2rem;
 	}
 
 	.poolIdentity,
