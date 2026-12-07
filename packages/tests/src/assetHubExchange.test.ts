@@ -1,8 +1,7 @@
 // Copyright 2026 @polkadot-cloud/polkadot-cloud-apps authors & contributors
 // SPDX-License-Identifier: GPL-3.0-only
 
-import type { PolkadotAssetHubApi } from '@dedot/chaintypes/polkadot-asset-hub'
-import type { DedotClient, SubmittableExtrinsic } from 'dedot'
+import type { SubmittableExtrinsic } from 'dedot'
 import type {
 	AssetHubMarket,
 	AssetHubPool,
@@ -277,6 +276,7 @@ describe('Liquidity amounts and execution bounds', () => {
 const fakeApi = () => {
 	const listeners = new Set<() => void>()
 	const unsubscribe = vi.fn()
+	let bestBlock = { hash: '0x9abc', number: 3 }
 	const tx = (name: string) =>
 		vi.fn(
 			(...args: unknown[]) =>
@@ -294,8 +294,9 @@ const fakeApi = () => {
 	)
 	const client = {
 		block: {
-			finalized: vi.fn((callback?: () => void) => {
-				if (!callback) return Promise.resolve({ hash: '0x5678', number: 2 })
+			finalized: vi.fn(async () => ({ hash: '0x5678', number: 2 })),
+			best: vi.fn((callback?: () => void) => {
+				if (!callback) return Promise.resolve(bestBlock)
 				listeners.add(callback)
 				callback()
 				return () => {
@@ -358,12 +359,13 @@ const fakeApi = () => {
 	}
 	return {
 		client,
-		finalize: () => {
+		advanceBestBlock: (block = { hash: '0xabcd', number: 4 }) => {
+			bestBlock = block
 			for (const listener of listeners) listener()
 		},
 		unsubscribe,
 		exchange: createAssetHubExchange(
-			client as unknown as DedotClient<PolkadotAssetHubApi>,
+			client as unknown as Parameters<typeof createAssetHubExchange>[0],
 		),
 		exactIn,
 		exactOut,
@@ -371,8 +373,8 @@ const fakeApi = () => {
 }
 
 describe('Asset Hub market subscriptions', () => {
-	test('updates pool reserves and account LP balances when a block finalizes', async () => {
-		const { client, exchange, finalize, unsubscribe } = fakeApi()
+	test('updates pool reserves and account LP balances at the best block before finalization', async () => {
+		const { client, exchange, advanceBestBlock, unsubscribe } = fakeApi()
 		const onUpdate = vi.fn()
 		const onError = vi.fn()
 		const stop = exchange.subscribeMarket('sender', onUpdate, onError)
@@ -384,8 +386,14 @@ describe('Asset Hub market subscriptions', () => {
 		})
 		at.call.assetConversionApi.getReserves.mockResolvedValue([2_000n, 3_000n])
 		client.at.mockResolvedValueOnce(at)
-		finalize()
+		advanceBestBlock()
 		await vi.waitFor(() => expect(onUpdate).toHaveBeenCalledTimes(2))
+		expect(onUpdate.mock.lastCall?.[0]).toMatchObject({
+			hash: '0xabcd',
+			block: 4,
+		})
+		expect(client.at).toHaveBeenLastCalledWith('0xabcd')
+		expect(client.block.finalized).not.toHaveBeenCalled()
 		expect(onUpdate.mock.lastCall?.[0].pools[0]).toMatchObject({
 			reserveDot: 2_000n,
 			reserveAsset: 3_000n,
@@ -395,12 +403,12 @@ describe('Asset Hub market subscriptions', () => {
 		expect(onError).not.toHaveBeenCalled()
 		stop()
 		expect(unsubscribe).toHaveBeenCalledOnce()
-		finalize()
+		advanceBestBlock()
 		expect(onUpdate).toHaveBeenCalledTimes(2)
 	})
 
 	test('coalesces blocks received during a read and catches up without overlapping requests', async () => {
-		const { client, exchange, finalize } = fakeApi()
+		const { client, exchange, advanceBestBlock } = fakeApi()
 		const at = await client.at()
 		let resolve!: (value: typeof at) => void
 		client.at.mockClear().mockReturnValueOnce(
@@ -411,8 +419,8 @@ describe('Asset Hub market subscriptions', () => {
 		const onUpdate = vi.fn()
 		const stop = exchange.subscribeMarket(undefined, onUpdate, vi.fn())
 		await vi.waitFor(() => expect(client.at).toHaveBeenCalledOnce())
-		finalize()
-		finalize()
+		advanceBestBlock()
+		advanceBestBlock()
 		expect(client.at).toHaveBeenCalledOnce()
 		resolve(at)
 		await vi.waitFor(() => expect(onUpdate).toHaveBeenCalledTimes(2))
@@ -421,7 +429,7 @@ describe('Asset Hub market subscriptions', () => {
 	})
 
 	test('ignores an in-flight snapshot after unsubscribing', async () => {
-		const { client, exchange, finalize, unsubscribe } = fakeApi()
+		const { client, exchange, advanceBestBlock, unsubscribe } = fakeApi()
 		const at = await client.at()
 		let resolve!: (value: typeof at) => void
 		client.at.mockClear().mockReturnValueOnce(
@@ -432,7 +440,7 @@ describe('Asset Hub market subscriptions', () => {
 		const onUpdate = vi.fn()
 		const stop = exchange.subscribeMarket('sender', onUpdate, vi.fn())
 		await vi.waitFor(() => expect(client.at).toHaveBeenCalledOnce())
-		finalize()
+		advanceBestBlock()
 		stop()
 		resolve(at)
 		await new Promise((done) => setTimeout(done, 0))
@@ -441,15 +449,15 @@ describe('Asset Hub market subscriptions', () => {
 		expect(unsubscribe).toHaveBeenCalledOnce()
 	})
 
-	test('reports a failed snapshot and recovers on the next finalized block', async () => {
-		const { client, exchange, finalize } = fakeApi()
+	test('reports a failed snapshot and recovers on the next best block', async () => {
+		const { client, exchange, advanceBestBlock } = fakeApi()
 		const error = new Error('Temporarily unavailable')
 		client.at.mockRejectedValueOnce(error)
 		const onUpdate = vi.fn()
 		const onError = vi.fn()
 		const stop = exchange.subscribeMarket('sender', onUpdate, onError)
 		await vi.waitFor(() => expect(onError).toHaveBeenCalledWith(error))
-		finalize()
+		advanceBestBlock()
 		await vi.waitFor(() => expect(onUpdate).toHaveBeenCalledOnce())
 		expect(onError).toHaveBeenCalledOnce()
 		stop()

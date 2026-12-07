@@ -21,6 +21,7 @@
 		"crossChainDescription": "Envoyez des DOT et des stablecoins entre chaînes.",
 		"crossChainSend": "Envoyer entre chaînes",
 		"crossChainUnconfirmed": "Livraison inter-chaînes non confirmée",
+		"currentPosition": "Position actuelle",
 		"depositAsset": "Actif de la paire à déposer",
 		"depositDot": "DOT à déposer",
 		"destinationChain": "Chaîne de destination",

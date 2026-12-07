@@ -21,6 +21,7 @@
 		"crossChainDescription": "체인 간에 DOT와 스테이블코인을 보내세요.",
 		"crossChainSend": "크로스체인 전송",
 		"crossChainUnconfirmed": "크로스체인 전송 도착 미확인",
+		"currentPosition": "현재 포지션",
 		"depositAsset": "예치할 페어 자산",
 		"depositDot": "예치할 DOT",
 		"destinationChain": "대상 체인",

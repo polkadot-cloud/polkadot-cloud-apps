@@ -21,6 +21,7 @@
 		"crossChainDescription": "Send DOT and stablecoins across chains.",
 		"crossChainSend": "Send Cross-chain",
 		"crossChainUnconfirmed": "Cross-chain delivery unconfirmed",
+		"currentPosition": "Current position",
 		"depositAsset": "Paired asset to deposit",
 		"depositDot": "DOT to deposit",
 		"destinationChain": "Destination Chain",

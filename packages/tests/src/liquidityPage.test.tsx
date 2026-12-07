@@ -25,6 +25,9 @@ const mocked = vi.hoisted(() => ({
 		source: 'extension',
 	} as ImportedAccount | null,
 	canSign: true,
+	transactionAction: vi.fn<
+		(props: { valid: boolean; onComplete: () => void }) => null
+	>(() => null),
 	listeners: [] as {
 		address?: string
 		onUpdate: (market: AssetHubMarket) => void
@@ -55,6 +58,21 @@ const snapshot = (lpBalance = 100_000n): AssetHubMarket => ({
 	],
 })
 
+const dotUsdPool = {
+	...snapshot(0n).pools[0],
+	asset: 'dotUSD' as const,
+	reserveDot: 200_000_000_000n,
+	reserveAsset: 100_000_000n,
+	withdrawalFee: 10_000,
+}
+const dotUsdPoolAfterDeposit = {
+	...dotUsdPool,
+	reserveDot: 210_000_000_000n,
+	reserveAsset: 105_000_000n,
+	lpSupply: 1_050_000n,
+	lpBalance: 50_000n,
+}
+
 vi.mock('../../hooks/src/index', () => ({
 	useApi: () => ({ serviceApi: mocked.serviceApi }),
 	useStablecoinBalances: () => ({
@@ -67,7 +85,7 @@ vi.mock('../../app-swap/src/library/AssetHub', async (importOriginal) => ({
 	...(await importOriginal<
 		typeof import('../../app-swap/src/library/AssetHub')
 	>()),
-	TransactionAction: () => null,
+	TransactionAction: mocked.transactionAction,
 }))
 vi.mock('../../app-swap/node_modules/@polkadot-cloud/connect/index.js', () => ({
 	useActiveAccount: () => ({ activeAccount: mocked.account }),
@@ -393,6 +411,91 @@ test('invalid pool URLs return to Liquidity', async () => {
 		container.querySelector('[aria-label="history-back"]')?.textContent,
 	).toBe('/liquidity')
 	expect(container.querySelector('table')).not.toBeNull()
+})
+
+test('a DOT / dotUSD deposit updates the existing pool row and appears in Your positions', async () => {
+	await render()
+	const listener = mocked.listeners[0]
+	await act(async () =>
+		listener.onUpdate({ ...snapshot(), pools: [dotUsdPool] }),
+	)
+	const row = container.querySelector<HTMLTableRowElement>('tbody tr')!
+	expect(row.cells[3].textContent).toBe('0%')
+	await act(async () =>
+		listener.onUpdate({
+			...snapshot(),
+			block: 2,
+			pools: [dotUsdPoolAfterDeposit],
+		}),
+	)
+	expect(container.querySelector('tbody tr')).toBe(row)
+	expect(row.cells[3].textContent).toBe('4.7619%5 dotUSD + 1 DOT')
+	await click(button('yourPositions'))
+	expect(container.querySelector('tbody tr')).toBe(row)
+})
+
+test('a deposit updates the position above the withdrawal slider and leaves withdrawal available', async () => {
+	const { LiquidityEditor } = await vi.importActual<
+		typeof import('../../app-swap/src/pages/Liquidity/LiquidityEditor')
+	>('../../app-swap/src/pages/Liquidity/LiquidityEditor')
+	const exchange = {
+		...mocked.serviceApi.assetHub,
+		market: vi.fn(),
+		quotes: vi.fn(),
+		swap: vi.fn(),
+		addLiquidity: vi.fn(),
+		removeLiquidity: vi.fn(),
+	}
+	const renderEditor = (pool: typeof dotUsdPool) =>
+		act(async () => {
+			root.render(
+				createElement(LiquidityEditor, {
+					pool,
+					exchange,
+					account: mocked.account,
+					canSign: true,
+					fresh: true,
+				}),
+			)
+		})
+	await renderEditor(dotUsdPool)
+	const dotInput = container.querySelector<HTMLInputElement>(
+		'input[aria-label="DOT amount"]',
+	)!
+	await act(async () => {
+		Object.getOwnPropertyDescriptor(
+			HTMLInputElement.prototype,
+			'value',
+		)!.set!.call(dotInput, '1')
+		dotInput.dispatchEvent(new Event('input', { bubbles: true }))
+	})
+	const [deposit] = mocked.transactionAction.mock.lastCall!
+	expect(deposit.valid).toBe(true)
+	await click(button('removeLiquidity'))
+	expect(container.textContent).toContain('noPositionInPool')
+	await act(async () => deposit.onComplete())
+	await renderEditor(dotUsdPoolAfterDeposit)
+	const slider = container.querySelector<HTMLInputElement>(
+		'input[type="range"]',
+	)!
+	const position = slider.closest('label')?.previousElementSibling
+	expect(position?.textContent).toBe('currentPosition1 DOT + 5 dotUSD')
+	expect(container.textContent).toContain(
+		'estimatedWithdrawal0.99 DOT + 4.95 dotUSD',
+	)
+	expect(container.textContent).not.toContain('noPositionInPool')
+	expect(mocked.transactionAction.mock.lastCall?.[0].valid).toBe(true)
+	expect(exchange.removeLiquidity).toHaveBeenLastCalledWith(
+		dotUsdPoolAfterDeposit,
+		50_000n,
+		mocked.account?.address,
+		50,
+	)
+	await click(button('50%'))
+	expect(position?.textContent).toBe('currentPosition1 DOT + 5 dotUSD')
+	expect(container.textContent).toContain(
+		'estimatedWithdrawal0.495 DOT + 2.475 dotUSD',
+	)
 })
 
 test('subscription updates remove closed positions and recover from errors without refreshing', async () => {

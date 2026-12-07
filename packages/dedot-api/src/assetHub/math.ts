@@ -109,6 +109,16 @@ export const liquidityContribution = (
 	return { dot, asset, lp }
 }
 
+const liquidityShare = (pool: AssetHubPool, lpTokens: bigint) => ({
+	dot: (lpTokens * pool.reserveDot) / pool.lpSupply,
+	asset: (lpTokens * pool.reserveAsset) / pool.lpSupply,
+})
+
+export const liquidityPosition = (pool: AssetHubPool) =>
+	pool.lpBalance > 0n && pool.lpSupply > 0n
+		? liquidityShare(pool, pool.lpBalance)
+		: undefined
+
 export const liquidityWithdrawal = (pool: AssetHubPool, burn: bigint) => {
 	assertAmount(burn)
 	if (pool.lpFrozen || burn > pool.lpBalance || pool.lpSupply <= 0n)
@@ -116,8 +126,8 @@ export const liquidityWithdrawal = (pool: AssetHubPool, burn: bigint) => {
 	if (pool.lpBalance !== burn && pool.lpBalance - burn < pool.lpMinBalance)
 		throw new Error('Remaining LP balance would be below the minimum')
 	const redeemed = burn - (burn * BigInt(pool.withdrawalFee)) / PERMILL
-	const dot = (redeemed * pool.reserveDot) / pool.lpSupply
-	const asset = (redeemed * pool.reserveAsset) / pool.lpSupply
-	if (dot === 0n || asset === 0n) throw new Error('Withdrawal is too small')
-	return { dot, asset }
+	const amounts = liquidityShare(pool, redeemed)
+	if (amounts.dot === 0n || amounts.asset === 0n)
+		throw new Error('Withdrawal is too small')
+	return amounts
 }

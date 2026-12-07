@@ -21,6 +21,7 @@
 		"crossChainDescription": "チェーン間でDOTとステーブルコインを送信します。",
 		"crossChainSend": "クロスチェーン送信",
 		"crossChainUnconfirmed": "クロスチェーン転送の到着未確認",
+		"currentPosition": "現在のポジション",
 		"depositAsset": "預け入れるペア資産",
 		"depositDot": "預け入れるDOT",
 		"destinationChain": "送信先チェーン",

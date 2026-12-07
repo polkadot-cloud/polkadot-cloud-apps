@@ -16,6 +16,7 @@ import {
 import { blake2AsHex, concatU8a, stringToU8a } from 'dedot/utils'
 import type {
 	AssetHubExchange,
+	AssetHubMarket,
 	AssetHubPool,
 	AssetHubPsm,
 	AssetHubSwapQuote,
@@ -33,6 +34,7 @@ import {
 
 type Location = ReturnType<typeof assetHubLocation>
 type Pair = [Location, Location]
+type MarketHead = 'best' | 'finalized'
 type PsmInfo = {
 	maxDebt: bigint
 	minSwapAmount: bigint
@@ -79,9 +81,12 @@ const isUnavailableBlock = (error: unknown) =>
 export const createAssetHubExchange = (
 	api: DedotClient<PolkadotAssetHubApi>,
 ): AssetHubExchange => {
-	const readMarket: AssetHubExchange['market'] = async (address) => {
+	const readMarket = async (
+		address: string | undefined,
+		head: MarketHead,
+	): Promise<AssetHubMarket> => {
 		const fetchedAt = Date.now()
-		const { hash, number: block } = await api.block.finalized()
+		const { hash, number: block } = await api.block[head]()
 		const at = await api.at(hash)
 		const entries = await at.query.assetConversion.pools.entries()
 		const pools = await Promise.all(
@@ -206,12 +211,12 @@ export const createAssetHubExchange = (
 		}
 	}
 
-	const market: AssetHubExchange['market'] = async (address) => {
+	const market = async (address?: string, head: MarketHead = 'finalized') => {
 		try {
-			return await readMarket(address)
+			return await readMarket(address, head)
 		} catch (error) {
 			if (!isUnavailableBlock(error)) throw error
-			return readMarket(address)
+			return readMarket(address, head)
 		}
 	}
 
@@ -378,21 +383,21 @@ export const createAssetHubExchange = (
 				}
 				running = true
 				try {
-					const snapshot = await market(address)
+					const snapshot = await market(address, 'best')
 					if (!cancelled) onUpdate(snapshot)
 				} catch (error) {
 					if (!cancelled) onError(error)
 				} finally {
 					running = false
-					// Coalesce finalized blocks received during a read, then catch up.
+					// Coalesce best-block changes received during a read, then catch up.
 					if (pending && !cancelled) {
 						pending = false
 						void update()
 					}
 				}
 			}
-			// Dedot delivers the current finalized block immediately, then new blocks.
-			const unsubscribe = api.block.finalized(() => void update())
+			// Best-block changes include newly included transactions and reorgs.
+			const unsubscribe = api.block.best(() => void update())
 			return () => {
 				cancelled = true
 				unsubscribe()

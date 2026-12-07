@@ -21,6 +21,7 @@
 		"crossChainDescription": "Zincirler arasında DOT ve sabit coin gönderin.",
 		"crossChainSend": "Zincirler arası gönder",
 		"crossChainUnconfirmed": "Zincirler arası teslimat doğrulanmadı",
+		"currentPosition": "Mevcut pozisyon",
 		"depositAsset": "Yatırılacak eş varlık",
 		"depositDot": "Yatırılacak DOT",
 		"destinationChain": "Hedef zincir",

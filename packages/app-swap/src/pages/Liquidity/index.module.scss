@@ -270,6 +270,15 @@
 	padding: 1rem;
 }
 
+.withdrawPosition {
+	margin-block-end: 1rem;
+
+	> :last-child {
+		text-align: end;
+		overflow-wrap: anywhere;
+	}
+}
+
 .withdrawSlider {
 	display: grid;
 	gap: 0.5rem;
@@ -281,7 +290,7 @@
 		min-height: 2rem;
 		margin: 0;
 		padding: 0;
-		accent-color: var(--accent-700);
+		accent-color: color-mix(in srgb, var(--pastel-blue) 45%, var(--gray-800));
 		cursor: pointer;
 
 		&:focus-visible {
@@ -304,9 +313,10 @@
 	font-size: 1.35rem;
 }
 
-.withdrawPreset {
+.withdrawAmount .withdrawPreset {
 	flex: 1 1 0;
 	min-width: 0;
+	border-radius: var(--btn-sm-radius);
 
 	&:focus-visible {
 		outline: 2px solid var(--accent-700);

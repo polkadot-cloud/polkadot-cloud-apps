@@ -4,6 +4,7 @@
 import {
 	ceilDiv,
 	liquidityContribution,
+	liquidityPosition,
 	liquidityWithdrawal,
 	slippageLimit,
 } from 'dedot-api/assetHub/math'
@@ -54,13 +55,15 @@ export const LiquidityEditor = ({
 	const [removePercent, setRemovePercent] = useState(100)
 	const [slippage, setSlippage] = useState(50)
 	const [feeAsset, setFeeAsset] = useState<AssetHubToken>('DOT')
-	const [complete, setComplete] = useState(false)
+	const [withdrawalComplete, setWithdrawalComplete] = useState(false)
 	useEffect(() => {
 		void balances.refresh()
 	}, [account?.address])
 	const dotAmount = toPlanck(dot, 10)
 	const assetAmount = toPlanck(asset, 6)
 	const burn = (pool.lpBalance * BigInt(removePercent)) / 100n
+	const position = mode === 'remove' ? liquidityPosition(pool) : undefined
+	const complete = mode === 'remove' && withdrawalComplete
 	let amounts: { dot: bigint; asset: bigint; lp?: bigint } | undefined
 	let tx
 	let error: string | undefined
@@ -94,11 +97,11 @@ export const LiquidityEditor = ({
 		)
 	const chooseMode = (value: 'add' | 'remove') => {
 		setMode(value)
-		setComplete(false)
+		setWithdrawalComplete(false)
 	}
 	const chooseRemovePercent = (value: number) => {
 		setRemovePercent(value)
-		setComplete(false)
+		setWithdrawalComplete(false)
 	}
 	return (
 		<SendForm.Container
@@ -126,7 +129,6 @@ export const LiquidityEditor = ({
 							label={t('depositDot')}
 							value={dot}
 							onChange={(value) => {
-								setComplete(false)
 								setDot(value)
 								setAsset(
 									tokenAmount(
@@ -149,7 +151,6 @@ export const LiquidityEditor = ({
 							label={t('depositAsset')}
 							value={asset}
 							onChange={(value) => {
-								setComplete(false)
 								setAsset(value)
 								setDot(
 									tokenAmount(
@@ -172,6 +173,15 @@ export const LiquidityEditor = ({
 				) : (
 					<>
 						<div className={classes.withdrawAmount}>
+							{position && (
+								<SendForm.Note
+									label={t('currentPosition')}
+									className={classes.withdrawPosition}
+								>
+									{tokenAmount(position.dot, 'DOT')} DOT +{' '}
+									{tokenAmount(position.asset, pool.asset)} {pool.asset}
+								</SendForm.Note>
+							)}
 							<label className={classes.withdrawSlider}>
 								<span className={classes.withdrawSliderHeading}>
 									{t('withdrawPercentage')}
@@ -244,9 +254,12 @@ export const LiquidityEditor = ({
 					valid={canSign && !!amounts && !error && fresh && !complete}
 					label={t(mode === 'add' ? 'addLiquidity' : 'removeLiquidity')}
 					onComplete={() => {
-						setDot('')
-						setAsset('')
-						setComplete(true)
+						if (mode === 'add') {
+							setDot('')
+							setAsset('')
+						} else {
+							setWithdrawalComplete(true)
+						}
 					}}
 				/>
 			</SendForm.Card>

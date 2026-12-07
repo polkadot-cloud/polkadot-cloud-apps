@@ -21,6 +21,7 @@
 		"crossChainDescription": "跨链发送 DOT 和稳定币。",
 		"crossChainSend": "跨链发送",
 		"crossChainUnconfirmed": "跨链到账尚未确认",
+		"currentPosition": "当前头寸",
 		"depositAsset": "要存入的配对资产",
 		"depositDot": "要存入的 DOT",
 		"destinationChain": "目标链",

@@ -900,6 +900,14 @@ test('liquidity keeps the action disabled without a warning while signing or awa
 	await emitStatus({ type: 'Broadcasting' })
 	expect(submitButton().disabled).toBe(true)
 	expect(container.querySelector('[role="status"]')).toBeNull()
+
+	await emitStatus({
+		type: 'BestChainBlockIncluded',
+		value: { blockHash: '0x01', blockNumber: 1, txIndex: 0 },
+	})
+	expect(submitButton().disabled).toBe(false)
+	await emitStatus({ type: 'NoLongerInBestChain' })
+	expect(submitButton().disabled).toBe(true)
 })
 
 test.each(['exactIn', 'exactOut'] as const)(

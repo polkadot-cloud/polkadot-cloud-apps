@@ -4,6 +4,7 @@
 import classNames from 'classnames'
 import { AssetHubPoolTokens, assetHubDecimals } from 'consts/assetHub'
 import { getFeeTokenIcon } from 'consts/stablecoins'
+import { liquidityPosition } from 'dedot-api/assetHub/math'
 import { getThemeElement } from 'hooks/useTheme'
 import { formatUnits, percentage, tokenAmount } from 'library/AssetHub'
 import { VisuallyHidden } from 'radix-ui'
@@ -71,6 +72,18 @@ const PoolReserves = ({ pool }: { pool: AssetHubPool }) => (
 		</button>
 	</Tooltip>
 )
+
+const PoolPosition = ({ pool }: { pool: AssetHubPool }) => {
+	const position = liquidityPosition(pool)
+	if (!position) return null
+
+	return (
+		<small className={styles.tableDetail}>
+			{tokenAmount(position.asset, pool.asset)} {pool.asset} +{' '}
+			{tokenAmount(position.dot, 'DOT')} DOT
+		</small>
+	)
+}
 
 const PoolPlaceholder = () => (
 	<DataTable.Row>
@@ -228,21 +241,7 @@ export const PoolList = ({
 													? `${formatUnits((pool.lpBalance * 1_000_000n) / pool.lpSupply, 4)}%`
 													: '—'}
 											</span>
-											{pool.lpBalance > 0n && pool.lpSupply > 0n && (
-												<small className={styles.tableDetail}>
-													{tokenAmount(
-														(pool.lpBalance * pool.reserveAsset) /
-															pool.lpSupply,
-														pool.asset,
-													)}{' '}
-													{pool.asset} +{' '}
-													{tokenAmount(
-														(pool.lpBalance * pool.reserveDot) / pool.lpSupply,
-														'DOT',
-													)}{' '}
-													DOT
-												</small>
-											)}
+											<PoolPosition pool={pool} />
 										</DataTable.Cell>
 										<DataTable.Cell>
 											<ButtonSecondary

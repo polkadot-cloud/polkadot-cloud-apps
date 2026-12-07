@@ -170,7 +170,7 @@ const TransactionActionInner = ({
 		(item) =>
 			item.network === 'polkadot' &&
 			item.from === account?.address &&
-			(item.submitted || item.pending),
+			((item.submitted && !item.broadcasted) || item.pending),
 	)
 	const [fee, setFee] = useState<bigint>()
 	const [error, setError] = useState<string>()
