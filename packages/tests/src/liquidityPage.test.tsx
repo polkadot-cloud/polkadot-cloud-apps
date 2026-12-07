@@ -15,6 +15,7 @@ import {
 import type { AssetHubMarket, ImportedAccount } from 'types'
 import { afterEach, beforeEach, expect, test, vi } from 'vitest'
 import { Liquidity } from '../../app-swap/src/pages/Liquidity'
+import { AssetHubPoolTokens } from '../../consts/src/assetHub'
 import { getFeeTokenIcon } from '../../consts/src/stablecoins'
 
 const mocked = vi.hoisted(() => ({
@@ -102,8 +103,9 @@ vi.mock('../../ui-app/src/SubmitTx', () => ({ SubmitTx: () => null }))
 vi.mock('../../ui-core/src/base', async () => {
 	const { Row } = await import('../../ui-core/src/base/Page/Row')
 	const { DataTable } = await import('../../ui-core/src/base/DataTable')
+	const { Loader } = await import('../../ui-core/src/base/Loader')
 	const { Tooltip } = await import('../../ui-core/src/base/Tooltip')
-	return { Page: { Row }, DataTable, Tooltip }
+	return { Page: { Row }, DataTable, Loader, Tooltip }
 })
 vi.mock('../../ui-core/src/input', async () => {
 	const { SendForm } = await import('../../ui-core/src/input/SendForm')
@@ -184,6 +186,51 @@ afterEach(async () => {
 	await act(async () => root.unmount())
 	container.remove()
 	vi.unstubAllGlobals()
+})
+
+test('the pool table reserves space, staggers the loaded rows and updates them in place', async () => {
+	mocked.serviceApi.assetHub.subscribeMarket.mockImplementationOnce(
+		(address, onUpdate, onError) => {
+			const stop = vi.fn()
+			mocked.listeners.push({ address, onUpdate, onError, stop })
+			return stop
+		},
+	)
+	await render()
+	const table = container.querySelector('table[aria-label="pools"]')!
+	const body = table.querySelector('tbody')!
+	expect(table.closest('[aria-busy="true"]')).not.toBeNull()
+	expect(body.getAttribute('aria-hidden')).toBe('true')
+	expect(body.rows).toHaveLength(AssetHubPoolTokens.length)
+	expect(container.querySelector('[role="status"]')?.textContent).toBe(
+		'loadingPools',
+	)
+	expect(button('manage')).toBeUndefined()
+
+	const market = snapshot()
+	market.pools = AssetHubPoolTokens.map((asset, lpToken) => ({
+		...market.pools[0],
+		asset,
+		lpToken,
+	}))
+	await act(async () => mocked.listeners[0].onUpdate(market))
+	expect(container.querySelector('table')).toBe(table)
+	expect(body.getAttribute('aria-hidden')).toBeNull()
+	const rows = Array.from(body.rows)
+	expect(rows.map((row) => row.style.animationDelay)).toEqual([
+		'0ms',
+		'60ms',
+		'120ms',
+	])
+	expect(container.querySelector('[role="status"]')).toBeNull()
+	expect(button('manage')).toBeDefined()
+
+	await act(async () =>
+		mocked.listeners[0].onUpdate({ ...market, block: market.block + 1 }),
+	)
+	for (const [index, row] of rows.entries()) {
+		expect(body.rows[index]).toBe(row)
+	}
 })
 
 test('pool management has its own URL and breadcrumb, returning to the selected list tab', async () => {

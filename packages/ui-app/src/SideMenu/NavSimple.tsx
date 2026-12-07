@@ -29,7 +29,7 @@ export const NavSimple = ({
 				<span className="label">
 					<FontAwesomeIcon
 						icon={sideMenuMinimised ? faChevronRight : faChevronLeft}
-						transform="shrink-6"
+						transform={sideMenuMinimised ? 'shrink-6' : 'shrink-4'}
 					/>
 				</span>
 			</ToggleWrapper>

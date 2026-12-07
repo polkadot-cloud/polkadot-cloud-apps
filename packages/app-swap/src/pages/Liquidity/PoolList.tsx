@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 
 import classNames from 'classnames'
-import { assetHubDecimals } from 'consts/assetHub'
+import { AssetHubPoolTokens, assetHubDecimals } from 'consts/assetHub'
 import { getFeeTokenIcon } from 'consts/stablecoins'
 import { getThemeElement } from 'hooks/useTheme'
 import { formatUnits, percentage, tokenAmount } from 'library/AssetHub'
@@ -13,13 +13,14 @@ import type { AssetHubPool, AssetHubToken, ImportedAccount } from 'types'
 import { CardWrapper } from 'ui-app/Card'
 import { PageTabs } from 'ui-app/PageTabs'
 import { ButtonSecondary } from 'ui-buttons'
-import { DataTable, Tooltip } from 'ui-core/base'
+import { DataTable, Loader, Tooltip } from 'ui-core/base'
 import { formatCompactNumber } from 'utils'
 import styles from './index.module.scss'
 
 type PoolTab = 'pools' | 'positions'
 
 const reserveDisplayDecimals = 4
+const rowStaggerMs = 60
 
 const groupReserveAmount = (amount: string) =>
 	amount.replace(/^\d+/, (whole) => BigInt(whole).toLocaleString('en-US'))
@@ -53,27 +54,71 @@ const PoolReserves = ({ pool }: { pool: AssetHubPool }) => (
 	>
 		<button
 			type="button"
-			className={classNames(styles.tableValue, styles.reserveTrigger)}
+			className={classNames(
+				styles.tableValue,
+				styles.reserveValues,
+				styles.reserveTrigger,
+			)}
 		>
 			<span className={styles.reserveAmount}>
 				<img src={getFeeTokenIcon('DOT')} alt="DOT" />
-				{formatReserve(pool.reserveDot, 'DOT')}
+				<span>{formatReserve(pool.reserveDot, 'DOT')}</span>
 			</span>
 			<span className={classNames(styles.reserveAmount, styles.reserveAsset)}>
 				<img src={getFeeTokenIcon(pool.asset)} alt={pool.asset} />
-				{formatReserve(pool.reserveAsset, pool.asset)}
+				<span>{formatReserve(pool.reserveAsset, pool.asset)}</span>
 			</span>
 		</button>
 	</Tooltip>
 )
 
+const PoolPlaceholder = () => (
+	<DataTable.Row>
+		<DataTable.Cell scope="row">
+			<div className={styles.poolIdentity}>
+				<span className={styles.poolIcons}>
+					<Loader as="span" className={styles.placeholderToken} />
+					<Loader as="span" className={styles.placeholderToken} />
+				</span>
+				<div className={styles.placeholderIdentity}>
+					<Loader className={styles.placeholder} />
+					<Loader className={styles.placeholder} />
+				</div>
+			</div>
+		</DataTable.Cell>
+		<DataTable.Cell>
+			<div className={classNames(styles.tableValue, styles.reserveValues)}>
+				{['DOT', 'asset'].map((token) => (
+					<span className={styles.reserveAmount} key={token}>
+						<Loader as="span" className={styles.placeholderToken} />
+						<Loader as="span" className={styles.placeholder} />
+					</span>
+				))}
+			</div>
+		</DataTable.Cell>
+		<DataTable.Cell>
+			<Loader className={styles.placeholder} />
+		</DataTable.Cell>
+		<DataTable.Cell>
+			<Loader className={styles.placeholder} />
+		</DataTable.Cell>
+		<DataTable.Cell>
+			<Loader
+				className={classNames(styles.placeholder, styles.placeholderAction)}
+			/>
+		</DataTable.Cell>
+	</DataTable.Row>
+)
+
 export const PoolList = ({
 	pools,
+	loading,
 	account,
 	tab,
 	onTabChange,
 }: {
 	pools?: AssetHubPool[]
+	loading: boolean
 	account: ImportedAccount | null
 	tab: PoolTab
 	onTabChange: (tab: PoolTab) => void
@@ -81,6 +126,7 @@ export const PoolList = ({
 	const { t } = useTranslation('swap')
 	const navigate = useNavigate()
 	const { search } = useLocation()
+	const needsAccount = tab === 'positions' && !account
 	const shown = pools?.filter((pool) => tab === 'pools' || pool.lpBalance > 0n)
 
 	return (
@@ -99,17 +145,30 @@ export const PoolList = ({
 					},
 				]}
 			/>
-			{tab === 'positions' && !account ? (
+			{loading && !needsAccount && (
+				<VisuallyHidden.Root role="status">
+					{t('loadingPools')}
+				</VisuallyHidden.Root>
+			)}
+			{needsAccount ? (
 				<p className={styles.notice}>{t('selectAccountForPositions')}</p>
 			) : (
-				pools && (
+				(pools || loading) && (
 					<CardWrapper
+						aria-busy={loading}
 						className={styles.poolCard}
 						style={{ padding: '0.75rem 0' }}
 					>
 						<DataTable.Root
 							label={t(tab === 'positions' ? 'yourPositions' : 'pools')}
 						>
+							<colgroup>
+								<col className={styles.poolColumn} />
+								<col className={styles.reserveColumn} />
+								<col className={styles.feeColumn} />
+								<col />
+								<col className={styles.actionColumn} />
+							</colgroup>
 							<DataTable.Head>
 								<DataTable.Cells
 									scope="col"
@@ -128,9 +187,19 @@ export const PoolList = ({
 									]}
 								/>
 							</DataTable.Head>
-							<tbody>
-								{shown?.map((pool) => (
-									<DataTable.Row key={pool.asset}>
+							<tbody
+								aria-hidden={loading || undefined}
+								className={loading ? undefined : styles.poolRows}
+							>
+								{loading &&
+									AssetHubPoolTokens.map((token) => (
+										<PoolPlaceholder key={token} />
+									))}
+								{shown?.map((pool, index) => (
+									<DataTable.Row
+										key={pool.asset}
+										style={{ animationDelay: `${index * rowStaggerMs}ms` }}
+									>
 										<DataTable.Cell scope="row">
 											<div className={styles.poolIdentity}>
 												<span className={styles.poolIcons} aria-hidden="true">
@@ -178,10 +247,7 @@ export const PoolList = ({
 										<DataTable.Cell>
 											<ButtonSecondary
 												text={t('manage')}
-												style={{
-													marginInlineStart: 'auto',
-													width: 'fit-content',
-												}}
+												className={styles.manage}
 												onClick={() =>
 													navigate(`/liquidity/${pool.asset}${search}`)
 												}

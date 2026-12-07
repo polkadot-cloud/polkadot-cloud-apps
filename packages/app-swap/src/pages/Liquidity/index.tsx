@@ -82,7 +82,7 @@ export const Liquidity = () => {
 						}
 					/>
 					{error && <ExchangeNotice status="danger">{error}</ExchangeNotice>}
-					{!market && !error && (
+					{selected && !market && !error && (
 						<p className={classes.notice} role="status">
 							{t('loadingPools')}
 						</p>
@@ -103,6 +103,7 @@ export const Liquidity = () => {
 					) : (
 						<PoolList
 							pools={market?.pools}
+							loading={!market && !error}
 							account={account}
 							tab={tab}
 							onTabChange={(value) => {
