@@ -95,7 +95,6 @@
 		"swapFee": "스왑 수수료",
 		"syncingBalances": "잔액 동기화 중",
 		"total": "합계",
-		"transactionInProgress": "이 계정의 거래가 서명 또는 블록에 포함되기를 기다리고 있습니다.",
 		"transferAssetsDescription": "동일 네트워크의 다른 주소로 자산을 전송하세요.",
 		"withBalances": "스테이블코인 있음",
 		"withdrawPercentage": "인출할 포지션 비율",

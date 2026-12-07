@@ -95,7 +95,6 @@
 		"swapFee": "Swap fee",
 		"syncingBalances": "Syncing balances",
 		"total": "Total",
-		"transactionInProgress": "A transaction for this account is awaiting signing or inclusion.",
 		"transferAssetsDescription": "Transfer assets to another address on the same network.",
 		"withBalances": "With Stablecoins",
 		"withdrawPercentage": "Position to withdraw",

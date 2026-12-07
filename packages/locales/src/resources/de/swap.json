@@ -95,7 +95,6 @@
 		"swapFee": "Tauschgebühr",
 		"syncingBalances": "Guthaben werden synchronisiert",
 		"total": "Gesamt",
-		"transactionInProgress": "Eine Transaktion für dieses Konto wartet auf die Signatur oder die Aufnahme in einen Block.",
 		"transferAssetsDescription": "Assets an eine andere Adresse im selben Netzwerk übertragen.",
 		"withBalances": "Mit Stablecoins",
 		"withdrawPercentage": "Abzuziehender Positionsanteil",

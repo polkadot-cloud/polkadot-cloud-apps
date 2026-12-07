@@ -95,7 +95,6 @@
 		"swapFee": "Комиссия за обмен",
 		"syncingBalances": "Синхронизация балансов",
 		"total": "Итого",
-		"transactionInProgress": "Транзакция этого аккаунта ожидает подписи или включения в блок.",
 		"transferAssetsDescription": "Перевод активов на другой адрес в той же сети.",
 		"withBalances": "Со стейблкоинами",
 		"withdrawPercentage": "Доля позиции для вывода",

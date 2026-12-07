@@ -95,7 +95,6 @@
 		"swapFee": "スワップ手数料",
 		"syncingBalances": "残高を同期中",
 		"total": "合計",
-		"transactionInProgress": "このアカウントの取引は署名またはブロックへの取り込みを待っています。",
 		"transferAssetsDescription": "同じネットワーク上の別のアドレスにアセットを送金します。",
 		"withBalances": "ステーブルコインあり",
 		"withdrawPercentage": "引き出すポジションの割合",

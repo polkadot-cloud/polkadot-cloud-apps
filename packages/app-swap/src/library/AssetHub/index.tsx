@@ -278,9 +278,6 @@ const TransactionActionInner = ({
 						{error}
 					</ExchangeNotice>
 				)}
-				{accountBusy && (
-					<ExchangeNotice>{t('transactionInProgress')}</ExchangeNotice>
-				)}
 				{valid && account && fee !== undefined && !funded && (
 					<ExchangeNotice status="danger">
 						{t('insufficientBalance')}

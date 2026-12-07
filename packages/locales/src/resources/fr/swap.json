@@ -95,7 +95,6 @@
 		"swapFee": "Frais d’échange",
 		"syncingBalances": "Synchronisation des soldes",
 		"total": "Total",
-		"transactionInProgress": "Une transaction de ce compte attend une signature ou son inclusion dans un bloc.",
 		"transferAssetsDescription": "Transférez des actifs vers une autre adresse sur le même réseau.",
 		"withBalances": "Avec des stablecoins",
 		"withdrawPercentage": "Part de la position à retirer",

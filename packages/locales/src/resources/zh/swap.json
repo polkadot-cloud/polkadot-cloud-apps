@@ -95,7 +95,6 @@
 		"swapFee": "兑换手续费",
 		"syncingBalances": "正在同步余额",
 		"total": "总计",
-		"transactionInProgress": "此账户有一笔交易正在等待签名或被打包进区块。",
 		"transferAssetsDescription": "将资产转账到同一网络中的其他地址。",
 		"withBalances": "有稳定币",
 		"withdrawPercentage": "要提取的头寸比例",
