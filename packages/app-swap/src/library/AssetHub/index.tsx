@@ -1,6 +1,8 @@
 // Copyright 2026 @polkadot-cloud/polkadot-cloud-apps authors & contributors
 // SPDX-License-Identifier: GPL-3.0-only
 
+import { faChevronDown } from '@fortawesome/free-solid-svg-icons'
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { SwapDappName } from 'consts'
 import { AssetHubTokens, assetHubDecimals } from 'consts/assetHub'
 import { getFeeTokenIcon } from 'consts/stablecoins'
@@ -121,16 +123,19 @@ export const SlippageField = ({
 	return (
 		<label className={classes.setting}>
 			{t('slippage')}
-			<select
-				value={value}
-				onChange={(event) => onChange(Number(event.target.value))}
-			>
-				{[10, 50, 100, 300, 500].map((bps) => (
-					<option key={bps} value={bps}>
-						{bps / 100}%
-					</option>
-				))}
-			</select>
+			<span className={classes.settingSelect}>
+				<select
+					value={value}
+					onChange={(event) => onChange(Number(event.target.value))}
+				>
+					{[10, 50, 100, 300, 500].map((bps) => (
+						<option key={bps} value={bps}>
+							{bps / 100}%
+						</option>
+					))}
+				</select>
+				<FontAwesomeIcon icon={faChevronDown} aria-hidden="true" />
+			</span>
 		</label>
 	)
 }
