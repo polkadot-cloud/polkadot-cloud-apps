@@ -16,7 +16,7 @@
 		"dedot": "^1.4.0"
 	},
 	"devDependencies": {
-		"@dedot/chaintypes": "^0.280.0",
+		"@dedot/chaintypes": "^0.339.0",
 		"@polkadot-cloud/connect-core": "^2.0.0",
 		"bignumber.js": "^11.1.5"
 	}
