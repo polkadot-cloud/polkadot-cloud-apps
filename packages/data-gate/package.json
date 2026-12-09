@@ -13,7 +13,7 @@
 	},
 	"dependencies": {
 		"@polkadot-cloud/hooks": "^1.0.0",
-		"@tanstack/react-query": "^5.108.4",
+		"@tanstack/react-query": "^5.108.6",
 		"consts": "workspace:*",
 		"global-bus": "workspace:*",
 		"plugin-staking-api": "workspace:*",
