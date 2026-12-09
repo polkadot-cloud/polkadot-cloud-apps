@@ -857,8 +857,8 @@ importers:
   packages/dedot-api:
     dependencies:
       '@dedot/chaintypes':
-        specifier: ^0.339.0
-        version: 0.339.0(dedot@1.4.0(typescript@7.0.2))
+        specifier: ^0.343.0
+        version: 0.343.0(dedot@1.4.0(typescript@7.0.2))
       '@paraspell/sdk-dedot':
         specifier: 14.6.0
         version: 14.6.0(@polkadot/keyring@14.0.3(@polkadot/util-crypto@14.0.3(@polkadot/util@14.0.3))(@polkadot/util@14.0.3))(dedot@1.4.0(typescript@7.0.2))(typescript@7.0.2)
@@ -1068,8 +1068,8 @@ importers:
         specifier: ^0.10.0
         version: 0.10.0
       '@dedot/chaintypes':
-        specifier: ^0.339.0
-        version: 0.339.0(dedot@1.4.0(typescript@7.0.2))
+        specifier: ^0.343.0
+        version: 0.343.0(dedot@1.4.0(typescript@7.0.2))
       '@polkadot/keyring':
         specifier: ^14.0.3
         version: 14.0.3(@polkadot/util-crypto@14.0.3(@polkadot/util@14.0.3))(@polkadot/util@14.0.3)
@@ -1200,8 +1200,8 @@ importers:
         version: 1.4.0(typescript@7.0.2)
     devDependencies:
       '@dedot/chaintypes':
-        specifier: ^0.339.0
-        version: 0.339.0(dedot@1.4.0(typescript@7.0.2))
+        specifier: ^0.343.0
+        version: 0.343.0(dedot@1.4.0(typescript@7.0.2))
       '@polkadot-cloud/connect-core':
         specifier: ^2.0.0
         version: 2.0.0(dedot@1.4.0(typescript@7.0.2))(rxjs@7.8.2)
@@ -1915,8 +1915,8 @@ packages:
     peerDependencies:
       dedot: '>=1.0.1'
 
-  '@dedot/chaintypes@0.339.0':
-    resolution: {integrity: sha512-taFEqP7p83pAYNB902AjNKhk/a94UTOie7ZCjGmGkYdQAQ0AD+HvMJ+DXJKXzWBqpP7ulcVuGCXKbyYmQH6IIw==}
+  '@dedot/chaintypes@0.343.0':
+    resolution: {integrity: sha512-v3XonboSMpiHx4NudwQ8vaB7jjnPnU4ol+NOI+Wubxp7FQmGOp9idM1mX1JGit6naNJ738zFdBv8/CpNlo4Q+g==}
     peerDependencies:
       dedot: '>=1.0.1'
 
@@ -5554,7 +5554,7 @@ snapshots:
     dependencies:
       dedot: 1.4.0(typescript@7.0.2)
 
-  '@dedot/chaintypes@0.339.0(dedot@1.4.0(typescript@7.0.2))':
+  '@dedot/chaintypes@0.343.0(dedot@1.4.0(typescript@7.0.2))':
     dependencies:
       dedot: 1.4.0(typescript@7.0.2)
 
