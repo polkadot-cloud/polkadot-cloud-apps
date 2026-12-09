@@ -59,7 +59,7 @@
 	"devDependencies": {
 		"types": "workspace:*",
 		"typescript": "^7.0.2",
-		"vite": "8.4.0",
+		"vite": "8.4.1",
 		"vite-plugin-checker": "^1.1.0",
 		"vite-plugin-svgr": "^5.2.0",
 		"vite-shared": "workspace:*"
