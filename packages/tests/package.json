@@ -20,7 +20,7 @@
 		"@types/jsdom": "^30.0.0",
 		"dedot": "^1.4.0",
 		"jsdom": "31.0.1",
-		"radix-ui": "^1.8.1",
+		"radix-ui": "^1.8.2",
 		"react": "^19.3.1",
 		"react-dom": "^19.3.1",
 		"react-i18next": "^18.0.3",
