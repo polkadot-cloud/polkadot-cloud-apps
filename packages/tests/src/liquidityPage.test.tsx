@@ -292,7 +292,9 @@ test('pool management has its own URL and breadcrumb, returning to the selected 
 	await click(button('yourPositions'))
 	expect(button('yourPositions').getAttribute('aria-pressed')).toBe('true')
 	expect(listBreadcrumb.nextElementSibling).toBe(listView)
+	await act(async () => button('manage').focus())
 	await click(button('manage'))
+	expect(document.activeElement).toBe(container.querySelector('h1'))
 	expect(
 		container.querySelector('[aria-label="history-back"]')?.textContent,
 	).toBe('/liquidity/USDT?network=polkadot&tab=positions')
@@ -317,6 +319,7 @@ test('pool management has its own URL and breadcrumb, returning to the selected 
 	)
 	await click(container.querySelector('nav a')!)
 	expect(container.querySelector('table')).not.toBeNull()
+	expect(document.activeElement).toBe(button('manage'))
 	expect(button('yourPositions').getAttribute('aria-pressed')).toBe('true')
 	expect(mocked.serviceApi.assetHub.subscribeMarket).toHaveBeenCalledOnce()
 })
@@ -360,6 +363,7 @@ test('a direct pool URL and browser back navigation work', async () => {
 	await click(button('manage'))
 	await click(container.querySelector('[aria-label="history-back"]')!)
 	expect(container.querySelector('table')).not.toBeNull()
+	expect(document.activeElement).toBe(button('manage'))
 })
 
 const setupEditor = async (fresh = true) => {
@@ -572,13 +576,36 @@ test('the positions tab prompts for an account when none is connected', async ()
 	expect(mocked.listeners[0].address).toBeUndefined()
 })
 
-test('read-only active accounts can view their positions without enabling signing', async () => {
+test('without an account the pool link opens details but not management', async () => {
+	mocked.account = null
+	await render()
+	expect(button('manage')).toBeUndefined()
+	const poolLink = () =>
+		container.querySelector<HTMLAnchorElement>('a[href="/liquidity/USDT"]')!
+	await click(poolLink())
+	expect(document.activeElement).toBe(container.querySelector('h1'))
+	expect(container.querySelector('h1')?.textContent).toBe('DOT / USDT')
+	expect(container.textContent).toContain('reserves')
+	expect(container.textContent).toContain('0.3%')
+	expect(container.querySelector('[aria-label="liquidity-editor"]')).toBeNull()
+	expect(mocked.listeners[0].address).toBeUndefined()
+	await click(container.querySelector('[aria-label="history-back"]')!)
+	expect(document.activeElement).toBe(poolLink())
+})
+
+test('a read-only account can view its position but cannot manage a direct pool URL', async () => {
 	mocked.canSign = false
 	await render('/liquidity/USDT')
 	expect(mocked.listeners[0].address).toBe('first-account')
+	expect(container.textContent).toContain('currentPosition')
+	expect(container.querySelector('[aria-label="liquidity-editor"]')).toBeNull()
+
+	mocked.canSign = true
+	await render('/liquidity/USDT')
 	expect(
-		container
-			.querySelector('[aria-label="liquidity-editor"]')
-			?.getAttribute('data-can-sign'),
-	).toBe('false')
+		container.querySelector('[aria-label="liquidity-editor"]'),
+	).not.toBeNull()
+	mocked.canSign = false
+	await render('/liquidity/USDT')
+	expect(container.querySelector('[aria-label="liquidity-editor"]')).toBeNull()
 })

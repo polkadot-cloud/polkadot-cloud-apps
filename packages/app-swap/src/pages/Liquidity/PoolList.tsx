@@ -9,7 +9,12 @@ import { liquidityPosition } from 'dedot-api/assetHub/math'
 import { getThemeElement } from 'hooks/useTheme'
 import { VisuallyHidden } from 'radix-ui'
 import { useTranslation } from 'react-i18next'
-import { useLocation, useNavigate, useSearchParams } from 'react-router-dom'
+import {
+	Link,
+	useLocation,
+	useNavigate,
+	useSearchParams,
+} from 'react-router-dom'
 import type { AssetHubPool, ImportedAccount, SwapToken } from 'types'
 import { CardWrapper } from 'ui-app/Card'
 import { PageTabs } from 'ui-app/PageTabs'
@@ -76,12 +81,14 @@ const PoolRow = ({
 	pool,
 	hasAccount,
 	delayMs,
+	poolPath,
 	onManage,
 }: {
 	pool: AssetHubPool
 	hasAccount: boolean
 	delayMs: number
-	onManage: () => void
+	poolPath: string
+	onManage?: () => void
 }) => {
 	const { t } = useTranslation('swap')
 	const position = liquidityPosition(pool)
@@ -99,7 +106,17 @@ const PoolRow = ({
 						<img src={getFeeTokenIcon(pool.asset)} alt="" />
 					</span>
 					<div>
-						<DataTable.Label>DOT / {pool.asset}</DataTable.Label>
+						<DataTable.Label>
+							{onManage ? (
+								`DOT / ${pool.asset}`
+							) : (
+								<span data-pool-action={pool.asset}>
+									<Link className={styles.poolLink} to={poolPath}>
+										DOT / {pool.asset}
+									</Link>
+								</span>
+							)}
+						</DataTable.Label>
 						<small className={styles.tableDetail}>
 							{t('lpToken')} #{pool.lpToken}
 						</small>
@@ -121,18 +138,22 @@ const PoolRow = ({
 					</small>
 				)}
 			</DataTable.Cell>
-			<DataTable.Cell>
-				<ButtonSecondary
-					text={t('manage')}
-					className={styles.manage}
-					onClick={onManage}
-				/>
-			</DataTable.Cell>
+			{onManage && (
+				<DataTable.Cell>
+					<div data-pool-action={pool.asset}>
+						<ButtonSecondary
+							text={t('manage')}
+							className={styles.manage}
+							onClick={onManage}
+						/>
+					</div>
+				</DataTable.Cell>
+			)}
 		</DataTable.Row>
 	)
 }
 
-const PoolPlaceholder = () => (
+const PoolPlaceholder = ({ canSign }: { canSign: boolean }) => (
 	<DataTable.Row>
 		<DataTable.Cell scope="row">
 			<div className={styles.poolIdentity}>
@@ -162,11 +183,13 @@ const PoolPlaceholder = () => (
 		<DataTable.Cell>
 			<Loader className={styles.placeholder} />
 		</DataTable.Cell>
-		<DataTable.Cell>
-			<Loader
-				className={classNames(styles.placeholder, styles.placeholderAction)}
-			/>
-		</DataTable.Cell>
+		{canSign && (
+			<DataTable.Cell>
+				<Loader
+					className={classNames(styles.placeholder, styles.placeholderAction)}
+				/>
+			</DataTable.Cell>
+		)}
 	</DataTable.Row>
 )
 
@@ -174,10 +197,12 @@ export const PoolList = ({
 	pools,
 	loading,
 	account,
+	canSign,
 }: {
 	pools?: AssetHubPool[]
 	loading: boolean
 	account: ImportedAccount | null
+	canSign: boolean
 }) => {
 	const { t } = useTranslation('swap')
 	const navigate = useNavigate()
@@ -230,7 +255,7 @@ export const PoolList = ({
 							<col className={styles.reserveColumn} />
 							<col className={styles.feeColumn} />
 							<col />
-							<col className={styles.actionColumn} />
+							{canSign && <col className={styles.actionColumn} />}
 						</colgroup>
 						<DataTable.Head>
 							<DataTable.Cells
@@ -246,7 +271,13 @@ export const PoolList = ({
 									<DataTable.HeaderLabel numeric>
 										{t('yourShare')}
 									</DataTable.HeaderLabel>,
-									<VisuallyHidden.Root>{t('options')}</VisuallyHidden.Root>,
+									...(canSign
+										? [
+												<VisuallyHidden.Root>
+													{t('options')}
+												</VisuallyHidden.Root>,
+											]
+										: []),
 								]}
 							/>
 						</DataTable.Head>
@@ -255,16 +286,22 @@ export const PoolList = ({
 							className={loading ? undefined : styles.poolRows}
 						>
 							{loading &&
-								SwapPoolTokens.map((token) => <PoolPlaceholder key={token} />)}
-							{shown?.map((pool, index) => (
-								<PoolRow
-									key={pool.asset}
-									pool={pool}
-									hasAccount={!!account}
-									delayMs={index * rowStaggerMs}
-									onManage={() => navigate(`/liquidity/${pool.asset}${search}`)}
-								/>
-							))}
+								SwapPoolTokens.map((token) => (
+									<PoolPlaceholder key={token} canSign={canSign} />
+								))}
+							{shown?.map((pool, index) => {
+								const poolPath = `/liquidity/${pool.asset}${search}`
+								return (
+									<PoolRow
+										key={pool.asset}
+										pool={pool}
+										hasAccount={!!account}
+										delayMs={index * rowStaggerMs}
+										poolPath={poolPath}
+										onManage={canSign ? () => navigate(poolPath) : undefined}
+									/>
+								)
+							})}
 						</tbody>
 					</DataTable.Root>
 					{shown?.length === 0 && (
