@@ -1,0 +1,15 @@
+// Copyright 2026 @polkadot-cloud/polkadot-cloud-apps authors & contributors
+// SPDX-License-Identifier: GPL-3.0-only
+
+.root {
+	overflow-x: auto;
+	margin-block-start: var(--data-table-margin-block-start, 0.5rem);
+	padding-inline: var(--data-table-padding-inline, 0.5rem);
+}
+
+.table {
+	width: 100%;
+	border-collapse: collapse;
+	color: var(--gray-1000);
+	text-align: start;
+}
