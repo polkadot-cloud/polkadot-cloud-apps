@@ -182,6 +182,18 @@
 	color: var(--text-tertiary);
 }
 
+.poolLink {
+	color: var(--accent-700);
+	text-decoration: underline;
+	text-underline-offset: 0.15em;
+
+	&:focus-visible {
+		border-radius: 0.2rem;
+		outline: 2px solid var(--accent-700);
+		outline-offset: 3px;
+	}
+}
+
 .manage {
 	width: fit-content;
 	max-width: 100%;
