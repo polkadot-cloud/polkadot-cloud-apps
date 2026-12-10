@@ -3,7 +3,7 @@
 // @vitest-environment jsdom
 
 import { Tooltip as RadixTooltip } from 'radix-ui'
-import { act, createElement } from 'react'
+import { act } from 'react'
 import { createRoot, type Root } from 'react-dom/client'
 import {
 	MemoryRouter,
@@ -27,7 +27,7 @@ const mocked = vi.hoisted(() => ({
 	canSign: true,
 	getBalance:
 		vi.fn<(_chain: string, _symbol: string) => StablecoinBalance | undefined>(),
-	transactionAction: vi.fn<
+	liquidityAction: vi.fn<
 		(props: {
 			valid: boolean
 			onComplete: () => void
@@ -92,7 +92,7 @@ vi.mock('../../app-swap/src/library/AssetHub', async (importOriginal) => ({
 	...(await importOriginal<
 		typeof import('../../app-swap/src/library/AssetHub')
 	>()),
-	TransactionAction: mocked.transactionAction,
+	LiquidityAction: mocked.liquidityAction,
 }))
 vi.mock('../../app-swap/node_modules/@polkadot-cloud/connect/index.js', () => ({
 	useActiveAccount: () => ({ activeAccount: mocked.account }),
@@ -110,16 +110,15 @@ vi.mock('../../app-swap/src/pages/Liquidity/LiquidityEditor', () => ({
 		pool: AssetHubMarket['pools'][number]
 		account: ImportedAccount | null
 		canSign: boolean
-	}) =>
-		createElement(
-			'section',
-			{
-				'aria-label': 'liquidity-editor',
-				'data-account': account?.address,
-				'data-can-sign': canSign,
-			},
-			pool.lpBalance.toString(),
-		),
+	}) => (
+		<section
+			aria-label="liquidity-editor"
+			data-account={account?.address}
+			data-can-sign={canSign}
+		>
+			{pool.lpBalance.toString()}
+		</section>
+	),
 }))
 vi.mock('../../ui-app/src/AccountDropdown', () => ({
 	AccountDropdown: () => null,
@@ -148,36 +147,28 @@ let container: HTMLDivElement
 const Location = () => {
 	const { pathname, search } = useLocation()
 	const navigate = useNavigate()
-	return createElement(
-		'button',
-		{
-			type: 'button',
-			'aria-label': 'history-back',
-			onClick: () => navigate(-1),
-		},
-		`${pathname}${search}`,
+	return (
+		<button
+			type="button"
+			aria-label="history-back"
+			onClick={() => navigate(-1)}
+		>
+			{pathname}
+			{search}
+		</button>
 	)
 }
 const render = (path = '/liquidity') =>
 	act(async () => {
 		root.render(
-			createElement(
-				RadixTooltip.Provider,
-				null,
-				createElement(
-					MemoryRouter,
-					{ initialEntries: [path] },
-					createElement(
-						Routes,
-						null,
-						createElement(Route, {
-							path: '/liquidity/:asset?',
-							element: createElement(Liquidity),
-						}),
-					),
-					createElement(Location),
-				),
-			),
+			<RadixTooltip.Provider>
+				<MemoryRouter initialEntries={[path]}>
+					<Routes>
+						<Route path="/liquidity/:asset?" element={<Liquidity />} />
+					</Routes>
+					<Location />
+				</MemoryRouter>
+			</RadixTooltip.Provider>,
 		)
 	})
 const button = (text: string) =>
@@ -185,6 +176,15 @@ const button = (text: string) =>
 		(item) => item.textContent === text,
 	)!
 const click = (element: HTMLElement) => act(async () => element.click())
+
+const changeInput = (input: HTMLInputElement, value: string) =>
+	act(async () => {
+		Object.getOwnPropertyDescriptor(
+			HTMLInputElement.prototype,
+			'value',
+		)!.set!.call(input, value)
+		input.dispatchEvent(new Event('input', { bubbles: true }))
+	})
 
 beforeEach(() => {
 	vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true)
@@ -260,7 +260,7 @@ test('the pool table reserves space, staggers the loaded rows and updates them i
 })
 
 test('pool management has its own URL and breadcrumb, returning to the selected list tab', async () => {
-	await render()
+	await render('/liquidity?network=polkadot')
 	const listBreadcrumb = container.querySelector('nav[aria-label="liquidity"]')!
 	const listView = listBreadcrumb.nextElementSibling
 	expect(
@@ -295,7 +295,7 @@ test('pool management has its own URL and breadcrumb, returning to the selected 
 	await click(button('manage'))
 	expect(
 		container.querySelector('[aria-label="history-back"]')?.textContent,
-	).toBe('/liquidity/USDT?tab=positions')
+	).toBe('/liquidity/USDT?network=polkadot&tab=positions')
 	expect(container.querySelector('table')).toBeNull()
 	expect(
 		container.querySelector('[aria-label="liquidity-editor"]'),
@@ -362,26 +362,36 @@ test('a direct pool URL and browser back navigation work', async () => {
 	expect(container.querySelector('table')).not.toBeNull()
 })
 
-test('liquidity mode tabs sit above the card and switch the form inside it', async () => {
+const setupEditor = async (fresh = true) => {
 	const { LiquidityEditor } = await vi.importActual<
 		typeof import('../../app-swap/src/pages/Liquidity/LiquidityEditor')
 	>('../../app-swap/src/pages/Liquidity/LiquidityEditor')
-	await act(async () => {
-		root.render(
-			createElement(LiquidityEditor, {
-				pool: snapshot().pools[0],
-				exchange: {
-					...mocked.serviceApi.assetHub,
-					market: vi.fn(),
-					addLiquidity: vi.fn(),
-					removeLiquidity: vi.fn(),
-				},
-				account: null,
-				canSign: false,
-				fresh: false,
-			}),
-		)
-	})
+	const exchange = {
+		...mocked.serviceApi.assetHub,
+		market: vi.fn(),
+		addLiquidity: vi.fn(),
+		removeLiquidity: vi.fn(),
+	}
+	const renderEditor = (pool: AssetHubMarket['pools'][number]) =>
+		act(async () => {
+			root.render(
+				<LiquidityEditor
+					pool={pool}
+					exchange={exchange}
+					account={mocked.account}
+					canSign={mocked.canSign}
+					fresh={fresh}
+				/>,
+			)
+		})
+	return { renderEditor, exchange }
+}
+
+test('liquidity mode tabs sit above the card and switch the form inside it', async () => {
+	mocked.account = null
+	mocked.canSign = false
+	const { renderEditor } = await setupEditor(false)
+	await renderEditor(snapshot().pools[0])
 	const addTab = button('addLiquidity')
 	const removeTab = button('removeLiquidity')
 	const tabs = addTab.closest('section')!
@@ -398,13 +408,7 @@ test('liquidity mode tabs sit above the card and switch the form inside it', asy
 	expect(half.getAttribute('aria-pressed')).toBe('true')
 	expect(slider.value).toBe('50')
 	expect(slider.getAttribute('aria-valuetext')).toBe('50%')
-	await act(async () => {
-		Object.getOwnPropertyDescriptor(
-			HTMLInputElement.prototype,
-			'value',
-		)!.set!.call(slider, '60')
-		slider.dispatchEvent(new Event('input', { bubbles: true }))
-	})
+	await changeInput(slider, '60')
 	expect(slider.getAttribute('aria-valuetext')).toBe('60%')
 	expect(half.getAttribute('aria-pressed')).toBe('false')
 	await click(addTab)
@@ -440,45 +444,14 @@ test('a DOT / dotUSD deposit updates the existing pool row and appears in Your p
 	expect(container.querySelector('tbody tr')).toBe(row)
 })
 
-const setupEditor = async () => {
-	const { LiquidityEditor } = await vi.importActual<
-		typeof import('../../app-swap/src/pages/Liquidity/LiquidityEditor')
-	>('../../app-swap/src/pages/Liquidity/LiquidityEditor')
-	const exchange = {
-		...mocked.serviceApi.assetHub,
-		market: vi.fn(),
-		addLiquidity: vi.fn(),
-		removeLiquidity: vi.fn(),
-	}
-	const renderEditor = (pool: typeof dotUsdPool) =>
-		act(async () => {
-			root.render(
-				createElement(LiquidityEditor, {
-					pool,
-					exchange,
-					account: mocked.account,
-					canSign: true,
-					fresh: true,
-				}),
-			)
-		})
-	return { renderEditor, exchange }
-}
-
 test('a deposit updates the position above the withdrawal slider and leaves withdrawal available', async () => {
 	const { renderEditor, exchange } = await setupEditor()
 	await renderEditor(dotUsdPool)
 	const dotInput = container.querySelector<HTMLInputElement>(
 		'input[aria-label="DOT amount"]',
 	)!
-	await act(async () => {
-		Object.getOwnPropertyDescriptor(
-			HTMLInputElement.prototype,
-			'value',
-		)!.set!.call(dotInput, '1')
-		dotInput.dispatchEvent(new Event('input', { bubbles: true }))
-	})
-	const [deposit] = mocked.transactionAction.mock.lastCall!
+	await changeInput(dotInput, '1')
+	const [deposit] = mocked.liquidityAction.mock.lastCall!
 	expect(deposit.valid).toBe(true)
 	await click(button('removeLiquidity'))
 	expect(container.textContent).toContain('noPositionInPool')
@@ -493,7 +466,7 @@ test('a deposit updates the position above the withdrawal slider and leaves with
 		'estimatedWithdrawal0.99 DOT + 4.95 dotUSD',
 	)
 	expect(container.textContent).not.toContain('noPositionInPool')
-	expect(mocked.transactionAction.mock.lastCall?.[0].valid).toBe(true)
+	expect(mocked.liquidityAction.mock.lastCall?.[0].valid).toBe(true)
 	expect(exchange.removeLiquidity).toHaveBeenLastCalledWith(
 		dotUsdPoolAfterDeposit,
 		50_000n,
@@ -524,18 +497,12 @@ test('maximum deposit reserves both assets and the network fee, and a late inclu
 		)!
 	await click(button('5 dotUSD'))
 	expect(field('dotUSD').value).toBe('5')
-	const initial = mocked.transactionAction.mock.lastCall![0]
+	const initial = mocked.liquidityAction.mock.lastCall![0]
 	await act(async () => initial.onEstimatedFee!(100_000_000n))
 	expect(field('DOT').value).toBe('0.989')
 	expect(field('dotUSD').value).toBe('4.945')
-	const submitted = mocked.transactionAction.mock.lastCall![0]
-	await act(async () => {
-		Object.getOwnPropertyDescriptor(
-			HTMLInputElement.prototype,
-			'value',
-		)!.set!.call(field('DOT'), '0.5')
-		field('DOT').dispatchEvent(new Event('input', { bubbles: true }))
-	})
+	const submitted = mocked.liquidityAction.mock.lastCall![0]
+	await changeInput(field('DOT'), '0.5')
 	await act(async () => submitted.onComplete())
 	expect(field('DOT').value).toBe('0.5')
 	expect(field('dotUSD').value).toBe('2.5')
@@ -545,12 +512,12 @@ test('reinclusion of an earlier withdrawal preserves the next selected percentag
 	const { renderEditor } = await setupEditor()
 	await renderEditor(dotUsdPoolAfterDeposit)
 	await click(button('removeLiquidity'))
-	const original = mocked.transactionAction.mock.lastCall![0]
+	const original = mocked.liquidityAction.mock.lastCall![0]
 	await act(async () => original.onComplete())
-	expect(mocked.transactionAction.mock.lastCall![0].valid).toBe(false)
+	expect(mocked.liquidityAction.mock.lastCall![0].valid).toBe(false)
 	await click(button('25%'))
 	await act(async () => original.onComplete())
-	expect(mocked.transactionAction.mock.lastCall![0].valid).toBe(true)
+	expect(mocked.liquidityAction.mock.lastCall![0].valid).toBe(true)
 	expect(
 		container.querySelector<HTMLInputElement>('input[type=range]')?.value,
 	).toBe('25')

@@ -13,6 +13,7 @@ import { useEffect, useId, useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useSubmitExtrinsic } from 'tx-submit'
 import type { ImportedAccount, SwapToken } from 'types'
+import { Dropdown } from 'ui-app/Dropdown'
 import { SubmitTx } from 'ui-app/SubmitTx'
 import { SendForm } from 'ui-core/input'
 import { canFundExchange, ceilDiv } from 'utils'
@@ -34,6 +35,31 @@ export const tokenAmount = (amount: bigint, token: SwapToken) =>
 export const percentage = (permill: number) => `${permill / 10_000}%`
 // Leave the same 10% fee margin in max-fill amounts and submission funding checks.
 export const swapFeeReserve = (fee: bigint) => ceilDiv(fee * 110n, 100n)
+
+export const FeeAssetField = ({
+	value,
+	onChange,
+	className,
+	children,
+}: {
+	value: SwapToken
+	className?: string
+	children?: ReactNode
+	onChange: (token: SwapToken) => void
+}) => {
+	const { t } = useTranslation('swap')
+	return (
+		<SendForm.Segment title={t('payFeesIn')} className={className}>
+			<Dropdown
+				options={tokenOptions}
+				selected={tokenOptions.find((option) => option.value === value)!}
+				onSelect={(option) => onChange(option.value)}
+				variant="full"
+			/>
+			{children}
+		</SendForm.Segment>
+	)
+}
 
 type ExchangeActionProps = {
 	tx?: SubmittableExtrinsic

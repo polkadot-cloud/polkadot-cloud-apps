@@ -228,31 +228,29 @@ const balanceAccount = () =>
 
 const HeaderNavigation = () => {
 	const navigate = useNavigate()
-	return createElement(
-		'nav',
-		null,
-		...['/', '/send', '/bridge', '/liquidity', '/liquidity/USDT'].map((path) =>
-			createElement(
-				'button',
-				{ key: path, type: 'button', onClick: () => navigate(path) },
-				path,
-			),
-		),
+	return (
+		<nav>
+			{['/', '/send', '/bridge', '/liquidity', '/liquidity/USDT'].map(
+				(path) => (
+					<button key={path} type="button" onClick={() => navigate(path)}>
+						{path}
+					</button>
+				),
+			)}
+		</nav>
 	)
 }
 const renderHeader = (path = '/') =>
 	act(async () =>
 		root.render(
-			createElement(
-				MemoryRouter,
-				{ initialEntries: [path] },
-				createElement(AccountsButton, {
-					openConnect: false,
-					setOpenConnect: vi.fn(),
-					sendModal: false,
-				}),
-				createElement(HeaderNavigation),
-			),
+			<MemoryRouter initialEntries={[path]}>
+				<AccountsButton
+					openConnect={false}
+					setOpenConnect={vi.fn()}
+					sendModal={false}
+				/>
+				<HeaderNavigation />
+			</MemoryRouter>,
 		),
 	)
 

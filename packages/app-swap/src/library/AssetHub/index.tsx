@@ -8,11 +8,10 @@ import { useApi } from 'hooks'
 import { useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import type { AssetHubMarket, ImportedAccount, SwapToken } from 'types'
-import { Dropdown } from 'ui-app/Dropdown'
 import { ButtonSecondary } from 'ui-buttons'
 import { SendForm } from 'ui-core/input'
 import { ExchangeNotice } from '../ExchangeNotice'
-import { ExchangeAction, tokenAmount, tokenOptions } from '../Swap'
+import { ExchangeAction, tokenAmount } from '../Swap'
 import classes from './index.module.scss'
 
 export const messageOf = (error: unknown) =>
@@ -33,9 +32,12 @@ export const useAssetHubMarket = (address?: string) => {
 		const onError = (error: unknown) => {
 			if (!cancelled)
 				setState((previous) => ({
-					...(previous.exchange === exchange && previous.address === address
-						? previous
-						: { exchange, address }),
+					exchange,
+					address,
+					data:
+						previous.exchange === exchange && previous.address === address
+							? previous.data
+							: undefined,
 					error: messageOf(error),
 				}))
 		}
@@ -89,7 +91,7 @@ export const SlippageField = ({
 	)
 }
 
-type TransactionActionProps = {
+type LiquidityActionProps = {
 	tx?: SubmittableExtrinsic
 	account: ImportedAccount | null
 	feeAsset: SwapToken
@@ -100,14 +102,14 @@ type TransactionActionProps = {
 	onEstimatedFee?: (fee: bigint) => void
 }
 
-export const TransactionAction = (props: TransactionActionProps) => (
-	<TransactionActionInner
+export const LiquidityAction = (props: LiquidityActionProps) => (
+	<LiquiditySubmission
 		key={`${props.account?.address}:${props.account?.source}:${props.feeAsset}:${props.tx?.toHex()}`}
 		{...props}
 	/>
 )
 
-const TransactionActionInner = ({
+const LiquiditySubmission = ({
 	tx,
 	account,
 	feeAsset,
@@ -116,11 +118,11 @@ const TransactionActionInner = ({
 	label,
 	onComplete,
 	onEstimatedFee,
-}: TransactionActionProps) => {
+}: LiquidityActionProps) => {
 	const { t } = useTranslation('swap')
 	const { serviceApi } = useApi()
-	const [fee, setFee] = useState<bigint>()
-	const [error, setError] = useState<string>()
+	const [estimate, setEstimate] = useState<bigint | 'unavailable'>()
+	const fee = typeof estimate === 'bigint' ? estimate : undefined
 	const [retry, setRetry] = useState(0)
 	const payload = useMemo(
 		() => serviceApi.stablecoins.fee.paymentOptions('statemint', feeAsset),
@@ -129,8 +131,7 @@ const TransactionActionInner = ({
 	const txHex = tx?.toHex()
 	useEffect(() => {
 		if (!tx || !account) return
-		setFee(undefined)
-		setError(undefined)
+		setEstimate(undefined)
 		let stale = false
 		void serviceApi.stablecoins.fee
 			.estimate({
@@ -141,10 +142,10 @@ const TransactionActionInner = ({
 				payloadOptions: payload,
 			})
 			.then((value) => {
-				if (!stale) setFee(value)
+				if (!stale) setEstimate(value)
 			})
 			.catch(() => {
-				if (!stale) setError(t('feeUnavailable'))
+				if (!stale) setEstimate('unavailable')
 			})
 		return () => {
 			stale = true
@@ -153,19 +154,15 @@ const TransactionActionInner = ({
 	useEffect(() => {
 		if (fee !== undefined) onEstimatedFee?.(fee)
 	}, [fee, onEstimatedFee])
+	let feeLabel = '—'
+	if (estimate === undefined && tx && account) feeLabel = t('estimatingFee')
+	if (fee !== undefined) feeLabel = `${tokenAmount(fee, feeAsset)} ${feeAsset}`
+
 	return (
 		<>
 			<SendForm.Notes>
-				<SendForm.Note label={t('networkFee')}>
-					{error
-						? '—'
-						: fee === undefined
-							? tx && account
-								? t('estimatingFee')
-								: '—'
-							: `${tokenAmount(fee, feeAsset)} ${feeAsset}`}
-				</SendForm.Note>
-				{error && (
+				<SendForm.Note label={t('networkFee')}>{feeLabel}</SendForm.Note>
+				{estimate === 'unavailable' && (
 					<ExchangeNotice
 						status="danger"
 						action={
@@ -175,7 +172,7 @@ const TransactionActionInner = ({
 							/>
 						}
 					>
-						{error}
+						{t('feeUnavailable')}
 					</ExchangeNotice>
 				)}
 			</SendForm.Notes>
@@ -185,30 +182,10 @@ const TransactionActionInner = ({
 				feeAsset={feeAsset}
 				estimatedFee={fee}
 				spends={spends}
-				valid={valid && !error}
+				valid={valid}
 				label={label}
 				onComplete={onComplete}
 			/>
 		</>
-	)
-}
-
-export const FeeField = ({
-	value,
-	onChange,
-}: {
-	value: SwapToken
-	onChange: (token: SwapToken) => void
-}) => {
-	const { t } = useTranslation('swap')
-	return (
-		<SendForm.Segment title={t('payFeesIn')}>
-			<Dropdown
-				options={tokenOptions}
-				selected={tokenOptions.find((option) => option.value === value)!}
-				onSelect={(option) => onChange(option.value)}
-				variant="full"
-			/>
-		</SendForm.Segment>
 	)
 }

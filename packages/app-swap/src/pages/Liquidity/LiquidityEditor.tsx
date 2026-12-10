@@ -22,12 +22,12 @@ import { PageTabs } from 'ui-app/PageTabs'
 import { SendForm } from 'ui-core/input'
 import { ceilDiv, maxSendableBalance, slippageLimit } from 'utils'
 import {
-	FeeField,
+	LiquidityAction,
 	messageOf,
 	SlippageField,
-	TransactionAction,
 } from '../../library/AssetHub'
 import {
+	FeeAssetField,
 	percentage,
 	swapFeeReserve,
 	tokenAmount,
@@ -72,31 +72,22 @@ export const LiquidityEditor = ({
 	// Keep both desired amounts fixed until the user edits their deposit.
 	const depositAmounts = (token: SwapToken, value: string) => {
 		const input = toPlanck(value, swapDecimals(token))
-		return token === 'DOT'
-			? {
-					dot: value,
-					asset: input
-						? tokenAmount(
-								ceilDiv(input * pool.reserveAsset, pool.reserveDot),
-								pool.asset,
-							)
-						: '',
-				}
-			: {
-					asset: value,
-					dot: input
-						? tokenAmount(
-								ceilDiv(input * pool.reserveDot, pool.reserveAsset),
-								'DOT',
-							)
-						: '',
-				}
+		const fromDot = token === 'DOT'
+		const otherToken = fromDot ? pool.asset : 'DOT'
+		const reserveIn = fromDot ? pool.reserveDot : pool.reserveAsset
+		const reserveOut = fromDot ? pool.reserveAsset : pool.reserveDot
+		const paired = input
+			? tokenAmount(ceilDiv(input * reserveOut, reserveIn), otherToken)
+			: ''
+		return fromDot
+			? { dot: value, asset: paired }
+			: { dot: paired, asset: value }
 	}
-	const removePercent = withdrawal.percent
+	const { percent: removePercent } = withdrawal
 	const burn = (pool.lpBalance * BigInt(removePercent)) / 100n
 	const position = mode === 'remove' ? liquidityPosition(pool) : undefined
 	const complete = mode === 'remove' && withdrawal.complete
-	let amounts: { dot: bigint; asset: bigint; lp?: bigint } | undefined
+	let amounts: { dot: bigint; asset: bigint } | undefined
 	let tx
 	let error: string | undefined
 	try {
@@ -139,6 +130,30 @@ export const LiquidityEditor = ({
 	const chooseRemovePercent = (value: number) => {
 		setWithdrawal({ percent: value, complete: false })
 	}
+	const adjustMaxForFee = (fee: bigint) => {
+		const token = deposit?.max
+		if (!token || mode !== 'add') return
+		const maximum = maximumDeposit(token, swapFeeReserve(fee))
+		if (maximum >= (token === 'DOT' ? dotAmount : assetAmount)) return
+		const amounts = depositAmounts(token, tokenAmount(maximum, token))
+		setDeposit((current) =>
+			current === deposit ? { ...amounts, max: token } : current,
+		)
+	}
+
+	// A fee estimate or inclusion can arrive after the user starts a new draft.
+	const finishSubmission = () => {
+		if (mode === 'add') {
+			setDeposit((current) => (current === deposit ? undefined : current))
+		} else {
+			setWithdrawal((current) =>
+				current === withdrawal ? { ...current, complete: true } : current,
+			)
+		}
+	}
+	const formatPair = (dot: bigint, asset: bigint) =>
+		`${tokenAmount(dot, 'DOT')} DOT + ${tokenAmount(asset, pool.asset)} ${pool.asset}`
+
 	return (
 		<SendForm.Container
 			className={formClasses.form}
@@ -189,8 +204,7 @@ export const LiquidityEditor = ({
 									label={t('currentPosition')}
 									className={classes.withdrawPosition}
 								>
-									{tokenAmount(position.dot, 'DOT')} DOT +{' '}
-									{tokenAmount(position.asset, pool.asset)} {pool.asset}
+									{formatPair(position.dot, position.asset)}
 								</SendForm.Note>
 							)}
 							<label className={classes.withdrawSlider}>
@@ -233,13 +247,13 @@ export const LiquidityEditor = ({
 								mode === 'add' ? 'estimatedDeposit' : 'estimatedWithdrawal',
 							)}
 						>
-							{tokenAmount(amounts.dot, 'DOT')} DOT +{' '}
-							{tokenAmount(amounts.asset, pool.asset)} {pool.asset}
+							{formatPair(amounts.dot, amounts.asset)}
 						</SendForm.Note>
 						<SendForm.Note label={t('minimumAmounts')}>
-							{tokenAmount(slippageLimit(amounts.dot, slippage), 'DOT')} DOT +{' '}
-							{tokenAmount(slippageLimit(amounts.asset, slippage), pool.asset)}{' '}
-							{pool.asset}
+							{formatPair(
+								slippageLimit(amounts.dot, slippage),
+								slippageLimit(amounts.asset, slippage),
+							)}
 						</SendForm.Note>
 						{mode === 'remove' && (
 							<SendForm.Note label={t('withdrawalFee')}>
@@ -254,8 +268,8 @@ export const LiquidityEditor = ({
 					</p>
 				)}
 				<SlippageField value={slippage} onChange={setSlippage} />
-				<FeeField value={feeAsset} onChange={setFeeAsset} />
-				<TransactionAction
+				<FeeAssetField value={feeAsset} onChange={setFeeAsset} />
+				<LiquidityAction
 					tx={tx}
 					account={account}
 					feeAsset={feeAsset}
@@ -264,37 +278,8 @@ export const LiquidityEditor = ({
 					}
 					valid={canSign && !!amounts && !error && fresh && !complete}
 					label={t(mode === 'add' ? 'addLiquidity' : 'removeLiquidity')}
-					onEstimatedFee={
-						mode === 'add' && deposit?.max
-							? (fee) => {
-									const token = deposit.max!
-									const max = maximumDeposit(token, swapFeeReserve(fee))
-									if (max < (token === 'DOT' ? dotAmount : assetAmount)) {
-										setDeposit((current) =>
-											current === deposit
-												? {
-														...depositAmounts(token, tokenAmount(max, token)),
-														max: token,
-													}
-												: current,
-										)
-									}
-								}
-							: undefined
-					}
-					onComplete={() => {
-						if (mode === 'add') {
-							setDeposit((current) =>
-								current === deposit ? undefined : current,
-							)
-						} else {
-							setWithdrawal((current) =>
-								current === withdrawal
-									? { ...current, complete: true }
-									: current,
-							)
-						}
-					}}
+					onEstimatedFee={adjustMaxForFee}
+					onComplete={finishSubmission}
 				/>
 			</SendForm.Card>
 		</SendForm.Container>

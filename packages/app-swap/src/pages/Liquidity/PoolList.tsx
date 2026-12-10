@@ -2,13 +2,14 @@
 // SPDX-License-Identifier: GPL-3.0-only
 
 import classNames from 'classnames'
+import { PERMILL } from 'consts/math'
 import { getFeeTokenIcon } from 'consts/stablecoins'
 import { SwapPoolTokens, swapDecimals } from 'consts/swap'
 import { liquidityPosition } from 'dedot-api/assetHub/math'
 import { getThemeElement } from 'hooks/useTheme'
 import { VisuallyHidden } from 'radix-ui'
 import { useTranslation } from 'react-i18next'
-import { useLocation, useNavigate } from 'react-router-dom'
+import { useLocation, useNavigate, useSearchParams } from 'react-router-dom'
 import type { AssetHubPool, ImportedAccount, SwapToken } from 'types'
 import { CardWrapper } from 'ui-app/Card'
 import { PageTabs } from 'ui-app/PageTabs'
@@ -17,8 +18,6 @@ import { DataTable, Loader, Tooltip } from 'ui-core/base'
 import { formatCompactNumber } from 'utils'
 import { formatUnits, percentage, tokenAmount } from '../../library/Swap'
 import styles from './index.module.scss'
-
-type PoolTab = 'pools' | 'positions'
 
 const reserveDisplayDecimals = 4
 const rowStaggerMs = 60
@@ -73,15 +72,63 @@ const PoolReserves = ({ pool }: { pool: AssetHubPool }) => (
 	</Tooltip>
 )
 
-const PoolPosition = ({ pool }: { pool: AssetHubPool }) => {
+const PoolRow = ({
+	pool,
+	hasAccount,
+	delayMs,
+	onManage,
+}: {
+	pool: AssetHubPool
+	hasAccount: boolean
+	delayMs: number
+	onManage: () => void
+}) => {
+	const { t } = useTranslation('swap')
 	const position = liquidityPosition(pool)
-	if (!position) return null
+	const share =
+		hasAccount && pool.lpSupply > 0n
+			? percentage(Number((pool.lpBalance * PERMILL) / pool.lpSupply))
+			: '—'
 
 	return (
-		<small className={styles.tableDetail}>
-			{tokenAmount(position.asset, pool.asset)} {pool.asset} +{' '}
-			{tokenAmount(position.dot, 'DOT')} DOT
-		</small>
+		<DataTable.Row style={{ animationDelay: `${delayMs}ms` }}>
+			<DataTable.Cell scope="row">
+				<div className={styles.poolIdentity}>
+					<span className={styles.poolIcons} aria-hidden="true">
+						<img src={getFeeTokenIcon('DOT')} alt="" />
+						<img src={getFeeTokenIcon(pool.asset)} alt="" />
+					</span>
+					<div>
+						<DataTable.Label>DOT / {pool.asset}</DataTable.Label>
+						<small className={styles.tableDetail}>
+							{t('lpToken')} #{pool.lpToken}
+						</small>
+					</div>
+				</div>
+			</DataTable.Cell>
+			<DataTable.Cell>
+				<PoolReserves pool={pool} />
+			</DataTable.Cell>
+			<DataTable.Cell>
+				<span className={styles.tableValue}>{percentage(pool.fee)}</span>
+			</DataTable.Cell>
+			<DataTable.Cell>
+				<span className={styles.tableValue}>{share}</span>
+				{position && (
+					<small className={styles.tableDetail}>
+						{tokenAmount(position.asset, pool.asset)} {pool.asset} +{' '}
+						{tokenAmount(position.dot, 'DOT')} DOT
+					</small>
+				)}
+			</DataTable.Cell>
+			<DataTable.Cell>
+				<ButtonSecondary
+					text={t('manage')}
+					className={styles.manage}
+					onClick={onManage}
+				/>
+			</DataTable.Cell>
+		</DataTable.Row>
 	)
 }
 
@@ -127,18 +174,21 @@ export const PoolList = ({
 	pools,
 	loading,
 	account,
-	tab,
-	onTabChange,
 }: {
 	pools?: AssetHubPool[]
 	loading: boolean
 	account: ImportedAccount | null
-	tab: PoolTab
-	onTabChange: (tab: PoolTab) => void
 }) => {
 	const { t } = useTranslation('swap')
 	const navigate = useNavigate()
 	const { search } = useLocation()
+	const [params, setParams] = useSearchParams()
+	const tab = params.get('tab') === 'positions' ? 'positions' : 'pools'
+	const selectTab = (value: 'pools' | 'positions') => {
+		const next = new URLSearchParams(params)
+		next.set('tab', value)
+		setParams(next, { replace: true })
+	}
 	const needsAccount = tab === 'positions' && !account
 	const shown = pools?.filter((pool) => tab === 'pools' || pool.lpBalance > 0n)
 
@@ -149,12 +199,12 @@ export const PoolList = ({
 					{
 						title: t('pools'),
 						active: tab === 'pools',
-						onClick: () => onTabChange('pools'),
+						onClick: () => selectTab('pools'),
 					},
 					{
 						title: t('yourPositions'),
 						active: tab === 'positions',
-						onClick: () => onTabChange('positions'),
+						onClick: () => selectTab('positions'),
 					},
 				]}
 			/>
@@ -163,106 +213,66 @@ export const PoolList = ({
 					{t('loadingPools')}
 				</VisuallyHidden.Root>
 			)}
-			{needsAccount ? (
+			{needsAccount && (
 				<p className={styles.notice}>{t('selectAccountForPositions')}</p>
-			) : (
-				(pools || loading) && (
-					<CardWrapper
-						aria-busy={loading}
-						className={styles.poolCard}
-						style={{ padding: '0.75rem 0' }}
+			)}
+			{!needsAccount && (pools || loading) && (
+				<CardWrapper
+					aria-busy={loading}
+					className={styles.poolCard}
+					style={{ padding: '0.75rem 0' }}
+				>
+					<DataTable.Root
+						label={t(tab === 'positions' ? 'yourPositions' : 'pools')}
 					>
-						<DataTable.Root
-							label={t(tab === 'positions' ? 'yourPositions' : 'pools')}
+						<colgroup>
+							<col className={styles.poolColumn} />
+							<col className={styles.reserveColumn} />
+							<col className={styles.feeColumn} />
+							<col />
+							<col className={styles.actionColumn} />
+						</colgroup>
+						<DataTable.Head>
+							<DataTable.Cells
+								scope="col"
+								items={[
+									<DataTable.HeaderLabel>{t('pool')}</DataTable.HeaderLabel>,
+									<DataTable.HeaderLabel numeric>
+										{t('reserves')}
+									</DataTable.HeaderLabel>,
+									<DataTable.HeaderLabel numeric>
+										{t('swapFee')}
+									</DataTable.HeaderLabel>,
+									<DataTable.HeaderLabel numeric>
+										{t('yourShare')}
+									</DataTable.HeaderLabel>,
+									<VisuallyHidden.Root>{t('options')}</VisuallyHidden.Root>,
+								]}
+							/>
+						</DataTable.Head>
+						<tbody
+							aria-hidden={loading || undefined}
+							className={loading ? undefined : styles.poolRows}
 						>
-							<colgroup>
-								<col className={styles.poolColumn} />
-								<col className={styles.reserveColumn} />
-								<col className={styles.feeColumn} />
-								<col />
-								<col className={styles.actionColumn} />
-							</colgroup>
-							<DataTable.Head>
-								<DataTable.Cells
-									scope="col"
-									items={[
-										<DataTable.HeaderLabel>{t('pool')}</DataTable.HeaderLabel>,
-										<DataTable.HeaderLabel numeric>
-											{t('reserves')}
-										</DataTable.HeaderLabel>,
-										<DataTable.HeaderLabel numeric>
-											{t('swapFee')}
-										</DataTable.HeaderLabel>,
-										<DataTable.HeaderLabel numeric>
-											{t('yourShare')}
-										</DataTable.HeaderLabel>,
-										<VisuallyHidden.Root>{t('options')}</VisuallyHidden.Root>,
-									]}
+							{loading &&
+								SwapPoolTokens.map((token) => <PoolPlaceholder key={token} />)}
+							{shown?.map((pool, index) => (
+								<PoolRow
+									key={pool.asset}
+									pool={pool}
+									hasAccount={!!account}
+									delayMs={index * rowStaggerMs}
+									onManage={() => navigate(`/liquidity/${pool.asset}${search}`)}
 								/>
-							</DataTable.Head>
-							<tbody
-								aria-hidden={loading || undefined}
-								className={loading ? undefined : styles.poolRows}
-							>
-								{loading &&
-									SwapPoolTokens.map((token) => (
-										<PoolPlaceholder key={token} />
-									))}
-								{shown?.map((pool, index) => (
-									<DataTable.Row
-										key={pool.asset}
-										style={{ animationDelay: `${index * rowStaggerMs}ms` }}
-									>
-										<DataTable.Cell scope="row">
-											<div className={styles.poolIdentity}>
-												<span className={styles.poolIcons} aria-hidden="true">
-													<img src={getFeeTokenIcon('DOT')} alt="" />
-													<img src={getFeeTokenIcon(pool.asset)} alt="" />
-												</span>
-												<div>
-													<DataTable.Label>DOT / {pool.asset}</DataTable.Label>
-													<small className={styles.tableDetail}>
-														{t('lpToken')} #{pool.lpToken}
-													</small>
-												</div>
-											</div>
-										</DataTable.Cell>
-										<DataTable.Cell>
-											<PoolReserves pool={pool} />
-										</DataTable.Cell>
-										<DataTable.Cell>
-											<span className={styles.tableValue}>
-												{percentage(pool.fee)}
-											</span>
-										</DataTable.Cell>
-										<DataTable.Cell>
-											<span className={styles.tableValue}>
-												{account && pool.lpSupply > 0n
-													? `${formatUnits((pool.lpBalance * 1_000_000n) / pool.lpSupply, 4)}%`
-													: '—'}
-											</span>
-											<PoolPosition pool={pool} />
-										</DataTable.Cell>
-										<DataTable.Cell>
-											<ButtonSecondary
-												text={t('manage')}
-												className={styles.manage}
-												onClick={() =>
-													navigate(`/liquidity/${pool.asset}${search}`)
-												}
-											/>
-										</DataTable.Cell>
-									</DataTable.Row>
-								))}
-							</tbody>
-						</DataTable.Root>
-						{shown?.length === 0 && (
-							<p className={styles.notice}>
-								{t(tab === 'positions' ? 'noPositions' : 'noPools')}
-							</p>
-						)}
-					</CardWrapper>
-				)
+							))}
+						</tbody>
+					</DataTable.Root>
+					{shown?.length === 0 && (
+						<p className={styles.notice}>
+							{t(tab === 'positions' ? 'noPositions' : 'noPools')}
+						</p>
+					)}
+				</CardWrapper>
 			)}
 		</>
 	)

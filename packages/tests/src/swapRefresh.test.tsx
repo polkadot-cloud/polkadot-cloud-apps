@@ -14,7 +14,7 @@ import type {
 	SwapRequest,
 } from 'types'
 import { afterEach, beforeEach, expect, test, vi } from 'vitest'
-import { TransactionAction as LiquidityAction } from '../../app-swap/src/library/AssetHub'
+import { LiquidityAction } from '../../app-swap/src/library/AssetHub'
 import { Sync } from '../../app-swap/src/library/Sync'
 import { Swap } from '../../app-swap/src/pages/Swap'
 import { getUid, removeSub, subs } from '../../global-bus/src/txSubmit'

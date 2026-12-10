@@ -7,13 +7,7 @@ import { useActiveAccount, useImportedAccounts } from '@polkadot-cloud/connect'
 import { SwapPoolTokens } from 'consts/swap'
 import { useQuoteExpired } from 'hooks/useQuoteExpired'
 import { useTranslation } from 'react-i18next'
-import {
-	Link,
-	Navigate,
-	useLocation,
-	useParams,
-	useSearchParams,
-} from 'react-router-dom'
+import { Link, Navigate, useLocation, useParams } from 'react-router-dom'
 import { Page } from 'ui-core/base'
 import { SendForm } from 'ui-core/input'
 import { useAssetHubMarket } from '../../library/AssetHub'
@@ -31,12 +25,11 @@ export const Liquidity = () => {
 	const expired = useQuoteExpired(market?.fetchedAt)
 	const { asset } = useParams<{ asset: string }>()
 	const { search } = useLocation()
-	const [searchParams, setSearchParams] = useSearchParams()
-	const tab = searchParams.get('tab') === 'positions' ? 'positions' : 'pools'
 	const selected = SwapPoolTokens.find((token) => token === asset)
-	const pool = market?.pools.find((item) => item.asset === selected)
+	const home = `/liquidity${search}`
+	const loading = !market && !error
 
-	if (asset && !selected) return <Navigate to={`/liquidity${search}`} replace />
+	if (asset && !selected) return <Navigate to={home} replace />
 
 	const liquidityLabel = t('liquidity')
 	const title = selected ? `DOT / ${selected}` : liquidityLabel
@@ -47,6 +40,34 @@ export const Liquidity = () => {
 		</>
 	)
 
+	let content
+	if (!selected) {
+		content = (
+			<PoolList pools={market?.pools} loading={loading} account={account} />
+		)
+	} else if (loading) {
+		content = (
+			<p className={classes.notice} role="status">
+				{t('loadingPools')}
+			</p>
+		)
+	} else if (market) {
+		const pool = market.pools.find((item) => item.asset === selected)
+		content =
+			pool && exchange ? (
+				<LiquidityEditor
+					key={`${pool.asset}:${account?.address}:${account?.source}`}
+					pool={pool}
+					exchange={exchange}
+					account={account}
+					canSign={accountHasSigner(activeAccount)}
+					fresh={!error && !expired}
+				/>
+			) : (
+				<p className={classes.notice}>{t('noPools')}</p>
+			)
+	}
+
 	return (
 		<Page.Row>
 			<div className={classes.layout}>
@@ -54,10 +75,7 @@ export const Liquidity = () => {
 					<ol>
 						<li aria-current={selected ? undefined : 'page'}>
 							{selected ? (
-								<Link
-									className={classes.breadcrumbHome}
-									to={`/liquidity${search}`}
-								>
+								<Link className={classes.breadcrumbHome} to={home}>
 									{homeCrumb}
 								</Link>
 							) : (
@@ -82,42 +100,7 @@ export const Liquidity = () => {
 						}
 					/>
 					{error && <ExchangeNotice status="danger">{error}</ExchangeNotice>}
-					{selected && !market && !error && (
-						<p className={classes.notice} role="status">
-							{t('loadingPools')}
-						</p>
-					)}
-					{selected ? (
-						pool && exchange ? (
-							<LiquidityEditor
-								key={`${pool.asset}:${account?.address}:${account?.source}`}
-								pool={pool}
-								exchange={exchange}
-								account={account}
-								canSign={accountHasSigner(activeAccount)}
-								fresh={!error && !expired}
-							/>
-						) : (
-							market && <p className={classes.notice}>{t('noPools')}</p>
-						)
-					) : (
-						<PoolList
-							pools={market?.pools}
-							loading={!market && !error}
-							account={account}
-							tab={tab}
-							onTabChange={(value) => {
-								setSearchParams(
-									(previous) => {
-										const next = new URLSearchParams(previous)
-										next.set('tab', value)
-										return next
-									},
-									{ replace: true },
-								)
-							}}
-						/>
-					)}
+					{content}
 				</div>
 			</div>
 		</Page.Row>

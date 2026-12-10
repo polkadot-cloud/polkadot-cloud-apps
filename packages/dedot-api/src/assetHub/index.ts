@@ -35,8 +35,8 @@ const poolPair = (asset: SwapPoolToken): [AssetLocation, AssetLocation] => [
 
 const readPool = async (
 	at: ISubstrateClientAt<PolkadotAssetHubApi>,
+	address: string | undefined,
 	pool: PoolDetails,
-	address?: string,
 ): Promise<AssetHubPool | undefined> => {
 	const { lpToken } = pool
 	const { poolAssets } = at.query
@@ -99,17 +99,13 @@ const readMarket = async (
 			const details = assetDetails[index]
 			if (!entry || !details) return undefined
 
-			return readPool(
-				at,
-				{
-					asset,
-					lpToken: entry.lpToken,
-					assetMinBalance: details.minBalance,
-					fee: feeOverrides[index],
-					fetchedAt,
-				},
-				address,
-			)
+			return readPool(at, address, {
+				asset,
+				lpToken: entry.lpToken,
+				assetMinBalance: details.minBalance,
+				fee: feeOverrides[index],
+				fetchedAt,
+			})
 		}),
 	)
 	return {
