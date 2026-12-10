@@ -12,10 +12,20 @@ import type { GenericSubstrateApi } from 'dedot/types'
 import type { Bonded, ChainId, ImportedAccount } from 'types'
 import type { ServiceClass } from './types'
 
-export const isUnavailableBlock = (error: unknown) =>
+const isUnavailableBlock = (error: unknown) =>
 	error instanceof ChainHeadBlockNotPinnedError ||
 	error instanceof ChainHeadBlockPrunedError ||
 	(error instanceof Error && error.message.startsWith('Block is not pinned'))
+
+// A block can be unpinned mid-read. Retry the whole snapshot once from a new head.
+export const retryOnUnavailableBlock = async <T>(read: () => Promise<T>) => {
+	try {
+		return await read()
+	} catch (error) {
+		if (!isUnavailableBlock(error)) throw error
+		return read()
+	}
+}
 
 type ClientMetadata = { registry: Pick<DedotClient['registry'], 'metadata'> }
 

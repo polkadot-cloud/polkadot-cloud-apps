@@ -3,7 +3,7 @@
 
 import type { SwapInterface, SwapQuote } from 'types'
 import { assertSwapAmount } from 'utils'
-import { isUnavailableBlock } from '../util'
+import { retryOnUnavailableBlock } from '../util'
 import { quoteAmm } from './amm'
 import { quotePsm } from './psm'
 import { buildSwapTransaction } from './transaction'
@@ -35,15 +35,7 @@ export const createSwapInterface = (api: SwapApi): SwapInterface => {
 	}
 
 	return {
-		quotes: async (request) => {
-			try {
-				return await readQuotes(request)
-			} catch (error) {
-				if (!isUnavailableBlock(error)) throw error
-				// Retry the entire snapshot once; never retain a route from an unavailable block.
-				return readQuotes(request)
-			}
-		},
+		quotes: (request) => retryOnUnavailableBlock(() => readQuotes(request)),
 		swap: (...args) => buildSwapTransaction(api, ...args),
 	}
 }
