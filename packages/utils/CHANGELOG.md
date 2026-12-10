@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.7.0](https://github.com/polkadot-cloud/polkadot-cloud-apps/compare/utils-v1.6.0...utils-v1.7.0) (2026-12-10)
+
+
+### Features
+
+* Add Liquidity section to `app-swap` ([#3976](https://github.com/polkadot-cloud/polkadot-cloud-apps/issues/3976)) ([f8dd578](https://github.com/polkadot-cloud/polkadot-cloud-apps/commit/f8dd57841cc686ef756d81408e3841e34da3ca86))
+
 ## [1.6.0](https://github.com/polkadot-cloud/polkadot-cloud-apps/compare/utils-v1.5.0...utils-v1.6.0) (2026-10-28)
 
 ### Features
