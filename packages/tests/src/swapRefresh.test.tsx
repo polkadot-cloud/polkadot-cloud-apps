@@ -14,6 +14,7 @@ import type {
 	SwapRequest,
 } from 'types'
 import { afterEach, beforeEach, expect, test, vi } from 'vitest'
+import { LiquidityAction } from '../../app-swap/src/library/AssetHub'
 import { Sync } from '../../app-swap/src/library/Sync'
 import { Swap } from '../../app-swap/src/pages/Swap'
 import { getUid, removeSub, subs } from '../../global-bus/src/txSubmit'
@@ -873,6 +874,40 @@ test('replacing the service invalidates a pending fee and the old quote immediat
 	await advance(250)
 	expect(submitButton().disabled).toBe(false)
 	expect(feeText()).toBe('100')
+})
+
+test('liquidity keeps the action disabled without a warning while signing or awaiting inclusion', async () => {
+	const tx: SubmittableExtrinsic = swap(quote(Date.now()))
+	await act(async () => {
+		root.render(
+			<LiquidityAction
+				tx={tx}
+				account={state.account}
+				feeAsset="DOT"
+				spends={{}}
+				valid
+				label="addLiquidity"
+				onComplete={vi.fn()}
+			/>,
+		)
+	})
+	expect(submitButton().disabled).toBe(false)
+	await act(async () => submitButton().click())
+	expect(signAndSend).toHaveBeenCalledOnce()
+	expect(submitButton().disabled).toBe(true)
+	expect(container.querySelector('[role="status"]')).toBeNull()
+
+	await emitStatus({ type: 'Broadcasting' })
+	expect(submitButton().disabled).toBe(true)
+	expect(container.querySelector('[role="status"]')).toBeNull()
+
+	await emitStatus({
+		type: 'BestChainBlockIncluded',
+		value: { blockHash: '0x01', blockNumber: 1, txIndex: 0 },
+	})
+	expect(submitButton().disabled).toBe(false)
+	await emitStatus({ type: 'NoLongerInBestChain' })
+	expect(submitButton().disabled).toBe(true)
 })
 
 test.each(['exactIn', 'exactOut'] as const)(

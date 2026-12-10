@@ -46,6 +46,16 @@ test.each([
 					} else {
 						expect(service.interface).toHaveProperty('swap', undefined)
 					}
+					if (network === 'polkadot' && assetHub) {
+						expect(service.interface.assetHub).toEqual({
+							market: expect.any(Function),
+							subscribeMarket: expect.any(Function),
+							addLiquidity: expect.any(Function),
+							removeLiquidity: expect.any(Function),
+						})
+					} else {
+						expect(service.interface.assetHub).toBeUndefined()
+					}
 					expect(service.features.swap).toBe(swap ?? false)
 				}
 			}

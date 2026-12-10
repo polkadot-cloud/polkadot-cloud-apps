@@ -12,15 +12,15 @@ import { useTranslation } from 'react-i18next'
 import type { ImportedAccount, SwapMode, SwapToken } from 'types'
 import { AccountDropdown } from 'ui-app/AccountDropdown'
 import { BalanceInputMulti } from 'ui-app/BalanceInput'
-import { Dropdown } from 'ui-app/Dropdown'
 import { ButtonSecondary } from 'ui-buttons'
 import { Page, Tooltip } from 'ui-core/base'
 import { SendForm } from 'ui-core/input'
 import { maxSendableBalance, slippageLimit } from 'utils'
 import transferClasses from '../../library/AssetTransfer/index.module.scss'
+import { ExchangeNotice } from '../../library/ExchangeNotice'
 import { QuoteLoading, QuoteRoute } from '../../library/QuoteSummary'
 import {
-	ExchangeNotice,
+	FeeAssetField,
 	percentage,
 	swapFeeReserve,
 	TransactionAction,
@@ -212,24 +212,17 @@ export const Swap = () => {
 						</Tooltip>
 					</SendForm.DirectionIndicator>
 					{renderAmountField(false)}
-					<SendForm.Segment
-						title={t('payFeesIn')}
+					<FeeAssetField
+						value={feeAsset}
+						onChange={setFeeAsset}
 						className={formClasses.lastSection}
 					>
-						<Dropdown
-							options={tokenOptions}
-							selected={
-								tokenOptions.find((option) => option.value === feeAsset)!
-							}
-							onSelect={(option) => setFeeAsset(option.value)}
-							variant="full"
-						/>
 						<SlippageControl
 							value={slippage}
 							onChange={setSlippage}
 							disabled={quote?.kind === 'psm'}
 						/>
-					</SendForm.Segment>
+					</FeeAssetField>
 					{quotes?.length === 0 && (
 						<ExchangeNotice padded>{t('noRoute')}</ExchangeNotice>
 					)}

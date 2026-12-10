@@ -1,18 +1,13 @@
 // Copyright 2026 @polkadot-cloud/polkadot-cloud-apps authors & contributors
 // SPDX-License-Identifier: GPL-3.0-only
 
-import { ChainHeadBlockNotPinnedError, ChainHeadBlockPrunedError } from 'dedot'
 import type { SwapInterface, SwapQuote } from 'types'
 import { assertSwapAmount } from 'utils'
+import { retryOnUnavailableBlock } from '../util'
 import { quoteAmm } from './amm'
 import { quotePsm } from './psm'
 import { buildSwapTransaction } from './transaction'
 import type { SwapApi } from './types'
-
-const isUnavailableBlock = (error: unknown) =>
-	error instanceof ChainHeadBlockNotPinnedError ||
-	error instanceof ChainHeadBlockPrunedError ||
-	(error instanceof Error && error.message.startsWith('Block is not pinned'))
 
 // Compares supported routes from one finalized snapshot before network fees.
 export const createSwapInterface = (api: SwapApi): SwapInterface => {
@@ -40,15 +35,7 @@ export const createSwapInterface = (api: SwapApi): SwapInterface => {
 	}
 
 	return {
-		quotes: async (request) => {
-			try {
-				return await readQuotes(request)
-			} catch (error) {
-				if (!isUnavailableBlock(error)) throw error
-				// Retry the entire snapshot once; never retain a route from an unavailable block.
-				return readQuotes(request)
-			}
-		},
+		quotes: (request) => retryOnUnavailableBlock(() => readQuotes(request)),
 		swap: (...args) => buildSwapTransaction(api, ...args),
 	}
 }

@@ -116,6 +116,8 @@ const englishSwap = swapBundles['../../locales/src/resources/en/swap.json'].swap
 for (const [path, { swap }] of Object.entries(swapBundles)) {
 	test(`${path} includes every swap label and preserves interpolation variables`, () => {
 		expect(Object.keys(swap).sort()).toEqual(Object.keys(englishSwap).sort())
+		expect(swap.swap).toBeTruthy()
+		expect(swap.liquidity).toBeTruthy()
 		for (const [key, value] of Object.entries(swap)) {
 			expect(value.trim()).not.toBe('')
 			expect(value.match(/\{\{[^}]+\}\}/g) ?? []).toEqual(

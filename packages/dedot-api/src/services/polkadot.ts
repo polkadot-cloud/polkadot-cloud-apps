@@ -17,6 +17,7 @@ import type {
 	ServiceInterface,
 	SystemChainId,
 } from 'types'
+import { createAssetHubExchange } from '../assetHub'
 import { BaseService } from '../defaultService/baseService'
 import type { DefaultServiceClass } from '../defaultService/types'
 import { query } from '../query'
@@ -69,6 +70,9 @@ export class PolkadotService
 			Boolean,
 		)
 		this.interface = {
+			assetHub: this.features.stablecoins.assetHub
+				? createAssetHubExchange(this.apiHub)
+				: undefined,
 			swap: this.features.swap ? createSwapInterface(this.apiHub) : undefined,
 			stablecoins: stablecoinsEnabled
 				? createStablecoinsInterface(

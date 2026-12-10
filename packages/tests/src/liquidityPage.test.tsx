@@ -1,0 +1,584 @@
+// Copyright 2026 @polkadot-cloud/polkadot-cloud-apps authors & contributors
+// SPDX-License-Identifier: GPL-3.0-only
+// @vitest-environment jsdom
+
+import { Tooltip as RadixTooltip } from 'radix-ui'
+import { act } from 'react'
+import { createRoot, type Root } from 'react-dom/client'
+import {
+	MemoryRouter,
+	Route,
+	Routes,
+	useLocation,
+	useNavigate,
+} from 'react-router-dom'
+import type { AssetHubMarket, ImportedAccount, StablecoinBalance } from 'types'
+import { afterEach, beforeEach, expect, test, vi } from 'vitest'
+import { Liquidity } from '../../app-swap/src/pages/Liquidity'
+import { getFeeTokenIcon } from '../../consts/src/stablecoins'
+import { SwapPoolTokens } from '../../consts/src/swap'
+
+const mocked = vi.hoisted(() => ({
+	serviceApi: { assetHub: { subscribeMarket: vi.fn() } },
+	account: {
+		address: 'first-account',
+		source: 'extension',
+	} as ImportedAccount | null,
+	canSign: true,
+	getBalance:
+		vi.fn<(_chain: string, _symbol: string) => StablecoinBalance | undefined>(),
+	liquidityAction: vi.fn<
+		(props: {
+			valid: boolean
+			onComplete: () => void
+			onEstimatedFee?: (fee: bigint) => void
+		}) => null
+	>(() => null),
+	listeners: [] as {
+		address?: string
+		onUpdate: (market: AssetHubMarket) => void
+		onError: (error: unknown) => void
+		stop: ReturnType<typeof vi.fn>
+	}[],
+}))
+const snapshot = (lpBalance = 100_000n): AssetHubMarket => ({
+	hash: '0x1234',
+	block: 1,
+	fetchedAt: Date.now(),
+	pools: [
+		{
+			asset: 'USDT',
+			lpToken: 0,
+			reserveDot: 12_878_301_225_779_509n,
+			reserveAsset: 2_000_123_456n,
+			lpSupply: 1_000_000n,
+			lpBalance,
+			lpMinBalance: 1n,
+			dotMinBalance: 100_000_000n,
+			assetMinBalance: 10_000n,
+			lpFrozen: false,
+			fee: 3_000,
+			withdrawalFee: 0,
+			minLiquidity: 100n,
+			fetchedAt: Date.now(),
+		},
+	],
+})
+
+const dotUsdPool = {
+	...snapshot(0n).pools[0],
+	asset: 'dotUSD' as const,
+	reserveDot: 200_000_000_000n,
+	reserveAsset: 100_000_000n,
+	withdrawalFee: 10_000,
+}
+const dotUsdPoolAfterDeposit = {
+	...dotUsdPool,
+	reserveDot: 210_000_000_000n,
+	reserveAsset: 105_000_000n,
+	lpSupply: 1_050_000n,
+	lpBalance: 50_000n,
+}
+
+vi.mock('../../hooks/src/index', () => ({
+	useApi: () => ({ serviceApi: mocked.serviceApi }),
+	useStablecoinBalances: () => ({
+		getBalance: mocked.getBalance,
+		loading: false,
+		refresh: () => Promise.resolve(),
+	}),
+}))
+vi.mock('../../app-swap/src/library/AssetHub', async (importOriginal) => ({
+	...(await importOriginal<
+		typeof import('../../app-swap/src/library/AssetHub')
+	>()),
+	LiquidityAction: mocked.liquidityAction,
+}))
+vi.mock('../../app-swap/node_modules/@polkadot-cloud/connect/index.js', () => ({
+	useActiveAccount: () => ({ activeAccount: mocked.account }),
+	useImportedAccounts: () => ({
+		getAccount: () => mocked.account,
+		accountHasSigner: () => mocked.canSign,
+	}),
+}))
+vi.mock('../../app-swap/src/pages/Liquidity/LiquidityEditor', () => ({
+	LiquidityEditor: ({
+		pool,
+		account,
+		canSign,
+	}: {
+		pool: AssetHubMarket['pools'][number]
+		account: ImportedAccount | null
+		canSign: boolean
+	}) => (
+		<section
+			aria-label="liquidity-editor"
+			data-account={account?.address}
+			data-can-sign={canSign}
+		>
+			{pool.lpBalance.toString()}
+		</section>
+	),
+}))
+vi.mock('../../ui-app/src/AccountDropdown', () => ({
+	AccountDropdown: () => null,
+}))
+vi.mock('../../ui-app/src/SubmitTx', () => ({ SubmitTx: () => null }))
+vi.mock('../../ui-core/src/base', async () => {
+	const { Row } = await import('../../ui-core/src/base/Page/Row')
+	const { DataTable } = await import('../../ui-core/src/base/DataTable')
+	const { Loader } = await import('../../ui-core/src/base/Loader')
+	const { Tooltip } = await import('../../ui-core/src/base/Tooltip')
+	return { Page: { Row }, DataTable, Loader, Tooltip }
+})
+vi.mock('../../ui-core/src/input', async () => {
+	const { SendForm } = await import('../../ui-core/src/input/SendForm')
+	return { SendForm }
+})
+vi.mock('react-i18next', () => ({
+	useTranslation: () => ({
+		t: (key: string, options?: { pair: string }) =>
+			options?.pair ? `${key} ${options.pair}` : key,
+	}),
+}))
+
+let root: Root
+let container: HTMLDivElement
+const Location = () => {
+	const { pathname, search } = useLocation()
+	const navigate = useNavigate()
+	return (
+		<button
+			type="button"
+			aria-label="history-back"
+			onClick={() => navigate(-1)}
+		>
+			{pathname}
+			{search}
+		</button>
+	)
+}
+const render = (path = '/liquidity') =>
+	act(async () => {
+		root.render(
+			<RadixTooltip.Provider>
+				<MemoryRouter initialEntries={[path]}>
+					<Routes>
+						<Route path="/liquidity/:asset?" element={<Liquidity />} />
+					</Routes>
+					<Location />
+				</MemoryRouter>
+			</RadixTooltip.Provider>,
+		)
+	})
+const button = (text: string) =>
+	[...container.querySelectorAll('button')].find(
+		(item) => item.textContent === text,
+	)!
+const click = (element: HTMLElement) => act(async () => element.click())
+
+const changeInput = (input: HTMLInputElement, value: string) =>
+	act(async () => {
+		Object.getOwnPropertyDescriptor(
+			HTMLInputElement.prototype,
+			'value',
+		)!.set!.call(input, value)
+		input.dispatchEvent(new Event('input', { bubbles: true }))
+	})
+
+beforeEach(() => {
+	vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true)
+	vi.clearAllMocks()
+	mocked.account = {
+		address: 'first-account',
+		source: 'extension',
+	} as ImportedAccount
+	mocked.canSign = true
+	mocked.getBalance.mockReset()
+	mocked.listeners.length = 0
+	mocked.serviceApi.assetHub.subscribeMarket.mockImplementation(
+		(address, onUpdate, onError) => {
+			const stop = vi.fn()
+			mocked.listeners.push({ address, onUpdate, onError, stop })
+			onUpdate(snapshot())
+			return stop
+		},
+	)
+	container = document.createElement('div')
+	document.body.append(container)
+	root = createRoot(container)
+})
+afterEach(async () => {
+	await act(async () => root.unmount())
+	container.remove()
+	vi.unstubAllGlobals()
+})
+
+test('the pool table reserves space, staggers the loaded rows and updates them in place', async () => {
+	mocked.serviceApi.assetHub.subscribeMarket.mockImplementationOnce(
+		(address, onUpdate, onError) => {
+			const stop = vi.fn()
+			mocked.listeners.push({ address, onUpdate, onError, stop })
+			return stop
+		},
+	)
+	await render()
+	const table = container.querySelector('table[aria-label="pools"]')!
+	const body = table.querySelector('tbody')!
+	expect(table.closest('[aria-busy="true"]')).not.toBeNull()
+	expect(body.getAttribute('aria-hidden')).toBe('true')
+	expect(body.rows).toHaveLength(SwapPoolTokens.length)
+	expect(container.querySelector('[role="status"]')?.textContent).toBe(
+		'loadingPools',
+	)
+	expect(button('manage')).toBeUndefined()
+
+	const market = snapshot()
+	market.pools = SwapPoolTokens.map((asset, lpToken) => ({
+		...market.pools[0],
+		asset,
+		lpToken,
+	}))
+	await act(async () => mocked.listeners[0].onUpdate(market))
+	expect(container.querySelector('table')).toBe(table)
+	expect(body.getAttribute('aria-hidden')).toBeNull()
+	const rows = Array.from(body.rows)
+	expect(rows.map((row) => row.style.animationDelay)).toEqual([
+		'0ms',
+		'60ms',
+		'120ms',
+	])
+	expect(container.querySelector('[role="status"]')).toBeNull()
+	expect(button('manage')).toBeDefined()
+
+	await act(async () =>
+		mocked.listeners[0].onUpdate({ ...market, block: market.block + 1 }),
+	)
+	for (const [index, row] of rows.entries()) {
+		expect(body.rows[index]).toBe(row)
+	}
+})
+
+test('pool management has its own URL and breadcrumb, returning to the selected list tab', async () => {
+	await render('/liquidity?network=polkadot')
+	const listBreadcrumb = container.querySelector('nav[aria-label="liquidity"]')!
+	const listView = listBreadcrumb.nextElementSibling
+	expect(
+		listBreadcrumb.querySelector('[aria-current="page"]')?.textContent,
+	).toBe('overview')
+	expect(listView?.querySelector('h1')?.textContent).toBe('liquidity')
+	expect(
+		listBreadcrumb.querySelector(
+			'[aria-current="page"] svg[aria-hidden="true"]',
+		),
+	).not.toBeNull()
+	expect(listBreadcrumb.querySelector('a')).toBeNull()
+	const table = container.querySelector('table[aria-label="pools"]')!
+	expect(
+		Array.from(
+			table.querySelectorAll('thead th[scope="col"]'),
+			(cell) => cell.textContent,
+		),
+	).toEqual(['pool', 'reserves', 'swapFee', 'yourShare', 'options'])
+	const poolHeader = table.querySelector('tbody th[scope="row"]')!
+	expect(poolHeader.textContent).toContain('DOT / USDT')
+	expect(
+		Array.from(poolHeader.querySelectorAll('img'), (icon) =>
+			icon.getAttribute('src'),
+		),
+	).toEqual([getFeeTokenIcon('DOT'), getFeeTokenIcon('USDT')])
+	expect(container.querySelector('[aria-label="liquidity-editor"]')).toBeNull()
+	expect(button('refresh')).toBeUndefined()
+	await click(button('yourPositions'))
+	expect(button('yourPositions').getAttribute('aria-pressed')).toBe('true')
+	expect(listBreadcrumb.nextElementSibling).toBe(listView)
+	await click(button('manage'))
+	expect(
+		container.querySelector('[aria-label="history-back"]')?.textContent,
+	).toBe('/liquidity/USDT?network=polkadot&tab=positions')
+	expect(container.querySelector('table')).toBeNull()
+	expect(
+		container.querySelector('[aria-label="liquidity-editor"]'),
+	).not.toBeNull()
+	expect(container.querySelector('[aria-current="page"]')?.textContent).toBe(
+		'DOT / USDT',
+	)
+	const breadcrumb = container.querySelector('nav')!
+	expect(breadcrumb).toBe(listBreadcrumb)
+	expect(breadcrumb.querySelector('a')?.textContent).toBe('overview')
+	expect(breadcrumb.querySelector('a svg[aria-hidden="true"]')).not.toBeNull()
+	expect(breadcrumb.nextElementSibling).not.toBe(listView)
+	expect(breadcrumb.closest('header')).toBeNull()
+	expect(breadcrumb.nextElementSibling?.querySelector('h1')?.textContent).toBe(
+		'DOT / USDT',
+	)
+	expect(breadcrumb.nextElementSibling?.querySelector('p')?.textContent).toBe(
+		'manageLiquidity DOT / USDT',
+	)
+	await click(container.querySelector('nav a')!)
+	expect(container.querySelector('table')).not.toBeNull()
+	expect(button('yourPositions').getAttribute('aria-pressed')).toBe('true')
+	expect(mocked.serviceApi.assetHub.subscribeMarket).toHaveBeenCalledOnce()
+})
+
+test('pool reserves use K and M with up to four decimal places and reveal exact amounts on focus', async () => {
+	vi.stubGlobal(
+		'ResizeObserver',
+		class {
+			observe = vi.fn()
+			unobserve = vi.fn()
+			disconnect = vi.fn()
+		},
+	)
+	await render()
+	const trigger = container.querySelector<HTMLButtonElement>('tbody td button')!
+	expect(Array.from(trigger.children, (amount) => amount.textContent)).toEqual([
+		'1.2878M',
+		'2.0001K',
+	])
+	const reserveIcons = Array.from(trigger.querySelectorAll('img'), (icon) => [
+		icon.alt,
+		icon.getAttribute('src'),
+	])
+	expect(reserveIcons).toEqual([
+		['DOT', getFeeTokenIcon('DOT')],
+		['USDT', getFeeTokenIcon('USDT')],
+	])
+	await act(async () => trigger.focus())
+	const tooltip = document.getElementById(
+		trigger.getAttribute('aria-describedby') ?? '',
+	)
+	expect(tooltip?.getAttribute('role')).toBe('tooltip')
+	expect(tooltip?.textContent).toContain('1,287,830.1225779509 DOT')
+	expect(tooltip?.textContent).toContain('2,000.123456 USDT')
+})
+
+test('a direct pool URL and browser back navigation work', async () => {
+	await render('/liquidity/USDT')
+	expect(container.querySelector('h1')?.textContent).toBe('DOT / USDT')
+	await click(container.querySelector('nav a')!)
+	await click(button('manage'))
+	await click(container.querySelector('[aria-label="history-back"]')!)
+	expect(container.querySelector('table')).not.toBeNull()
+})
+
+const setupEditor = async (fresh = true) => {
+	const { LiquidityEditor } = await vi.importActual<
+		typeof import('../../app-swap/src/pages/Liquidity/LiquidityEditor')
+	>('../../app-swap/src/pages/Liquidity/LiquidityEditor')
+	const exchange = {
+		...mocked.serviceApi.assetHub,
+		market: vi.fn(),
+		addLiquidity: vi.fn(),
+		removeLiquidity: vi.fn(),
+	}
+	const renderEditor = (pool: AssetHubMarket['pools'][number]) =>
+		act(async () => {
+			root.render(
+				<LiquidityEditor
+					pool={pool}
+					exchange={exchange}
+					account={mocked.account}
+					canSign={mocked.canSign}
+					fresh={fresh}
+				/>,
+			)
+		})
+	return { renderEditor, exchange }
+}
+
+test('liquidity mode tabs sit above the card and switch the form inside it', async () => {
+	mocked.account = null
+	mocked.canSign = false
+	const { renderEditor } = await setupEditor(false)
+	await renderEditor(snapshot().pools[0])
+	const addTab = button('addLiquidity')
+	const removeTab = button('removeLiquidity')
+	const tabs = addTab.closest('section')!
+	const card = tabs.nextElementSibling!
+	expect(tabs.contains(removeTab)).toBe(true)
+	expect(addTab.getAttribute('aria-pressed')).toBe('true')
+	expect(card.textContent).toContain('depositDot')
+	await click(removeTab)
+	expect(removeTab.getAttribute('aria-pressed')).toBe('true')
+	const slider = card.querySelector<HTMLInputElement>('input[type="range"]')!
+	expect(slider.value).toBe('100')
+	const half = button('50%')
+	await click(half)
+	expect(half.getAttribute('aria-pressed')).toBe('true')
+	expect(slider.value).toBe('50')
+	expect(slider.getAttribute('aria-valuetext')).toBe('50%')
+	await changeInput(slider, '60')
+	expect(slider.getAttribute('aria-valuetext')).toBe('60%')
+	expect(half.getAttribute('aria-pressed')).toBe('false')
+	await click(addTab)
+	expect(card.textContent).toContain('depositDot')
+})
+
+test('invalid pool URLs return to Liquidity', async () => {
+	await render('/liquidity/unsupported')
+	expect(
+		container.querySelector('[aria-label="history-back"]')?.textContent,
+	).toBe('/liquidity')
+	expect(container.querySelector('table')).not.toBeNull()
+})
+
+test('a DOT / dotUSD deposit updates the existing pool row and appears in Your positions', async () => {
+	await render()
+	const listener = mocked.listeners[0]
+	await act(async () =>
+		listener.onUpdate({ ...snapshot(), pools: [dotUsdPool] }),
+	)
+	const row = container.querySelector<HTMLTableRowElement>('tbody tr')!
+	expect(row.cells[3].textContent).toBe('0%')
+	await act(async () =>
+		listener.onUpdate({
+			...snapshot(),
+			block: 2,
+			pools: [dotUsdPoolAfterDeposit],
+		}),
+	)
+	expect(container.querySelector('tbody tr')).toBe(row)
+	expect(row.cells[3].textContent).toBe('4.7619%5 dotUSD + 1 DOT')
+	await click(button('yourPositions'))
+	expect(container.querySelector('tbody tr')).toBe(row)
+})
+
+test('a deposit updates the position above the withdrawal slider and leaves withdrawal available', async () => {
+	const { renderEditor, exchange } = await setupEditor()
+	await renderEditor(dotUsdPool)
+	const dotInput = container.querySelector<HTMLInputElement>(
+		'input[aria-label="DOT amount"]',
+	)!
+	await changeInput(dotInput, '1')
+	const [deposit] = mocked.liquidityAction.mock.lastCall!
+	expect(deposit.valid).toBe(true)
+	await click(button('removeLiquidity'))
+	expect(container.textContent).toContain('noPositionInPool')
+	await act(async () => deposit.onComplete())
+	await renderEditor(dotUsdPoolAfterDeposit)
+	const slider = container.querySelector<HTMLInputElement>(
+		'input[type="range"]',
+	)!
+	const position = slider.closest('label')?.previousElementSibling
+	expect(position?.textContent).toBe('currentPosition1 DOT + 5 dotUSD')
+	expect(container.textContent).toContain(
+		'estimatedWithdrawal0.99 DOT + 4.95 dotUSD',
+	)
+	expect(container.textContent).not.toContain('noPositionInPool')
+	expect(mocked.liquidityAction.mock.lastCall?.[0].valid).toBe(true)
+	expect(exchange.removeLiquidity).toHaveBeenLastCalledWith(
+		dotUsdPoolAfterDeposit,
+		50_000n,
+		mocked.account?.address,
+		50,
+	)
+	await click(button('50%'))
+	expect(position?.textContent).toBe('currentPosition1 DOT + 5 dotUSD')
+	expect(container.textContent).toContain(
+		'estimatedWithdrawal0.495 DOT + 2.475 dotUSD',
+	)
+})
+
+test('maximum deposit reserves both assets and the network fee, and a late inclusion preserves a newer draft', async () => {
+	const { renderEditor } = await setupEditor()
+	mocked.getBalance.mockImplementation((_, symbol) => ({
+		chain: 'statemint',
+		symbol: symbol as 'DOT' | 'dotUSD',
+		decimals: symbol === 'DOT' ? 10 : 6,
+		free: symbol === 'DOT' ? 10_100_000_000n : 10_010_000n,
+		frozen: 0n,
+		existentialDeposit: symbol === 'DOT' ? 100_000_000n : 10_000n,
+	}))
+	await renderEditor(dotUsdPool)
+	const field = (token: string) =>
+		container.querySelector<HTMLInputElement>(
+			`input[aria-label="${token} amount"]`,
+		)!
+	await click(button('5 dotUSD'))
+	expect(field('dotUSD').value).toBe('5')
+	const initial = mocked.liquidityAction.mock.lastCall![0]
+	await act(async () => initial.onEstimatedFee!(100_000_000n))
+	expect(field('DOT').value).toBe('0.989')
+	expect(field('dotUSD').value).toBe('4.945')
+	const submitted = mocked.liquidityAction.mock.lastCall![0]
+	await changeInput(field('DOT'), '0.5')
+	await act(async () => submitted.onComplete())
+	expect(field('DOT').value).toBe('0.5')
+	expect(field('dotUSD').value).toBe('2.5')
+})
+
+test('reinclusion of an earlier withdrawal preserves the next selected percentage', async () => {
+	const { renderEditor } = await setupEditor()
+	await renderEditor(dotUsdPoolAfterDeposit)
+	await click(button('removeLiquidity'))
+	const original = mocked.liquidityAction.mock.lastCall![0]
+	await act(async () => original.onComplete())
+	expect(mocked.liquidityAction.mock.lastCall![0].valid).toBe(false)
+	await click(button('25%'))
+	await act(async () => original.onComplete())
+	expect(mocked.liquidityAction.mock.lastCall![0].valid).toBe(true)
+	expect(
+		container.querySelector<HTMLInputElement>('input[type=range]')?.value,
+	).toBe('25')
+})
+
+test('subscription updates remove closed positions and recover from errors without refreshing', async () => {
+	await render('/liquidity?tab=positions')
+	const listener = mocked.listeners[0]
+	await act(async () => listener.onError(new Error('Connection interrupted')))
+	expect(container.querySelector('[role="alert"]')?.textContent).toBe(
+		'Connection interrupted',
+	)
+	await act(async () => listener.onUpdate(snapshot(0n)))
+	expect(container.querySelector('[role="alert"]')).toBeNull()
+	expect(container.querySelector('tbody')?.children).toHaveLength(0)
+	expect(container.textContent).toContain('noPositions')
+	await click(button('pools'))
+	expect(container.querySelector('tbody')?.children).toHaveLength(1)
+})
+
+test('account changes unsubscribe and ignore late updates from the previous account', async () => {
+	await render('/liquidity/USDT')
+	const previous = mocked.listeners[0]
+	expect(previous.address).toBe('first-account')
+	mocked.account = {
+		address: 'second-account',
+		source: 'extension',
+	} as ImportedAccount
+	await render('/liquidity/USDT')
+	expect(previous.stop).toHaveBeenCalledOnce()
+	expect(mocked.listeners[1].address).toBe('second-account')
+	expect(
+		container
+			.querySelector('[aria-label="liquidity-editor"]')
+			?.getAttribute('data-account'),
+	).toBe('second-account')
+	await act(async () => mocked.listeners[1].onUpdate(snapshot(50n)))
+	await act(async () => previous.onUpdate(snapshot(9_999n)))
+	expect(
+		container.querySelector('[aria-label="liquidity-editor"]')?.textContent,
+	).toBe('50')
+	await act(async () => root.unmount())
+	expect(mocked.listeners[1].stop).toHaveBeenCalledOnce()
+	root = createRoot(container)
+})
+
+test('the positions tab prompts for an account when none is connected', async () => {
+	mocked.account = null
+	await render('/liquidity?tab=positions')
+	expect(container.textContent).toContain('selectAccountForPositions')
+	expect(container.querySelector('table')).toBeNull()
+	expect(mocked.listeners[0].address).toBeUndefined()
+})
+
+test('read-only active accounts can view their positions without enabling signing', async () => {
+	mocked.canSign = false
+	await render('/liquidity/USDT')
+	expect(mocked.listeners[0].address).toBe('first-account')
+	expect(
+		container
+			.querySelector('[aria-label="liquidity-editor"]')
+			?.getAttribute('data-can-sign'),
+	).toBe('false')
+})

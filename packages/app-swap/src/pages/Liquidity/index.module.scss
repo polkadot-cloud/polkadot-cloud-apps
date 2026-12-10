@@ -1,0 +1,373 @@
+@use "ui-styles/theme/variables" as *;
+
+.notice {
+	margin: 0;
+	padding: 0.8rem 1rem;
+	color: var(--text-tertiary);
+	font-family: var(--font-family-default);
+	font-size: 1.1rem;
+	font-weight: 500;
+	line-height: 1.4rem;
+	overflow-wrap: anywhere;
+}
+
+.layout {
+	width: 100%;
+	max-width: 76rem;
+	margin: 0 auto;
+	padding-top: 5.5rem;
+}
+
+.view {
+	> header {
+		margin-top: 0;
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		animation: reveal-view 160ms ease-out;
+	}
+}
+
+@keyframes reveal-view {
+	from {
+		opacity: 0.8;
+		transform: translateY(0.25rem);
+	}
+
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+.poolCard {
+	--data-table-margin-block-start: 0.8rem;
+	--data-table-padding-inline: 0;
+	--data-table-cell-edge-padding: 2rem;
+	--data-table-row-padding-block: 1.5rem;
+
+	container-type: inline-size;
+
+	@media (max-width: $page-width-medium-threshold) {
+		--data-table-cell-edge-padding: 1.5rem;
+	}
+
+	table {
+		table-layout: fixed;
+		overflow-wrap: anywhere;
+	}
+
+	.notice {
+		padding-block-start: var(--data-table-row-padding-block);
+		padding-inline: var(--data-table-cell-edge-padding);
+	}
+}
+
+.poolColumn {
+	width: 26%;
+}
+
+.reserveColumn {
+	width: 22%;
+}
+
+.feeColumn {
+	width: 15%;
+}
+
+.actionColumn {
+	width: 18%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.poolRows > tr {
+		animation: reveal-pool-row 180ms ease-out backwards;
+	}
+
+	@keyframes reveal-pool-row {
+		from {
+			opacity: 0;
+			transform: translateY(0.25rem);
+		}
+	}
+}
+
+.poolIdentity {
+	display: flex;
+	align-items: center;
+	gap: 0.65rem;
+
+	.tableDetail {
+		font-size: 0.95rem;
+	}
+}
+
+.poolIcons {
+	--pool-icon-size: 2.6rem;
+
+	display: flex;
+	flex: none;
+
+	> * {
+		width: var(--pool-icon-size);
+		height: var(--pool-icon-size);
+		border: 2px solid var(--bg-primary);
+		border-radius: 50%;
+
+		& + * {
+			margin-inline-start: -0.45rem;
+		}
+	}
+
+	> img {
+		background: var(--bg-primary);
+	}
+}
+
+.tableDetail {
+	display: block;
+	color: var(--text-tertiary);
+	font-weight: 400;
+	line-height: 1.6;
+}
+
+.tableValue {
+	font-size: 1.35rem;
+	font-weight: 500;
+	line-height: 1.6rem;
+}
+
+.reserveTrigger {
+	max-width: 100%;
+	color: inherit;
+	cursor: help;
+	text-align: start;
+
+	&:focus-visible {
+		border-radius: 0.2rem;
+		outline: 2px solid var(--accent-700);
+		outline-offset: 3px;
+	}
+}
+
+.reserveValues {
+	.reserveAmount {
+		display: flex;
+		align-items: center;
+		gap: 0.4rem;
+		min-height: 1.6rem;
+		font-family: var(--font-family-semibold);
+		font-weight: 600;
+
+		& + .reserveAmount {
+			margin-block-start: 0.3rem;
+			padding-block-start: 0.3rem;
+			border-block-start: 1px dashed var(--gray-500);
+		}
+
+		> img,
+		> .placeholderToken {
+			flex: none;
+			width: 1.2rem;
+			height: 1.2rem;
+		}
+	}
+}
+
+.reserveAmount {
+	display: block;
+}
+
+.reserveAsset {
+	color: var(--text-tertiary);
+}
+
+.manage {
+	width: fit-content;
+	max-width: 100%;
+	margin-inline-start: auto;
+}
+
+.placeholder {
+	width: min(100%, 3.5rem);
+	height: 0.75rem;
+}
+
+.placeholderIdentity {
+	display: grid;
+	align-content: center;
+	gap: 0.5rem;
+	width: 5rem;
+	max-width: 100%;
+	min-height: 3.12rem;
+
+	> :first-child {
+		width: 100%;
+		height: 0.9rem;
+	}
+}
+
+.placeholder.placeholderAction {
+	display: block;
+	width: min(100%, 5.5rem);
+	height: 2.4rem;
+	margin-inline-start: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.poolCard :is(.placeholder, .placeholderToken) {
+		animation: none;
+	}
+}
+
+@container (width <= 48rem) {
+	.poolCard table {
+		--data-table-cell-edge-padding: 0.75rem;
+		--data-table-row-padding-block: 1rem;
+
+		:is(th, td):not(:last-child) {
+			padding-inline-end: 0.45rem;
+		}
+	}
+
+	.poolColumn {
+		width: 23%;
+	}
+
+	.reserveColumn {
+		width: 20%;
+	}
+
+	.actionColumn {
+		width: 21%;
+	}
+
+	.poolIcons {
+		--pool-icon-size: 2rem;
+	}
+
+	.poolIdentity,
+	.reserveValues .reserveAmount {
+		flex-direction: column;
+		align-items: flex-start;
+	}
+
+	.poolIdentity > div > span,
+	.tableValue {
+		font-size: 1.2rem;
+	}
+
+	.reserveValues .reserveAmount {
+		gap: 0.25rem;
+		min-height: 3.05rem;
+	}
+
+	.reserveValues .placeholder {
+		margin-block-start: 0.42rem;
+	}
+
+	.poolCard .manage {
+		padding-inline: 0.4rem;
+		font-size: 1.05rem;
+	}
+}
+
+.withdrawAmount {
+	padding: 1rem;
+}
+
+.withdrawPosition {
+	margin-block-end: 1rem;
+
+	> :last-child {
+		text-align: end;
+		overflow-wrap: anywhere;
+	}
+}
+
+.withdrawSlider {
+	display: grid;
+	gap: 0.5rem;
+	color: var(--text-tertiary);
+	font-size: 1.15rem;
+
+	> input {
+		width: 100%;
+		min-height: 2rem;
+		margin: 0;
+		padding: 0;
+		accent-color: color-mix(in srgb, var(--pastel-blue) 45%, var(--gray-800));
+		cursor: pointer;
+
+		&:focus-visible {
+			border-radius: 0.3rem;
+			outline: 2px solid var(--accent-700);
+		}
+	}
+}
+
+.withdrawSliderHeading {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 1rem;
+}
+
+.withdrawPercent {
+	color: var(--gray-1000);
+	font-family: var(--font-family-mono);
+	font-size: 1.35rem;
+}
+
+.withdrawAmount .withdrawPreset {
+	flex: 1 1 0;
+	min-width: 0;
+	border-radius: var(--btn-sm-radius);
+
+	&:focus-visible {
+		outline: 2px solid var(--accent-700);
+		outline-offset: -2px;
+	}
+}
+
+.breadcrumb {
+	margin: 0 0 1rem;
+	color: var(--text-tertiary);
+	font-size: 1.2rem;
+
+	ol {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.6rem;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	a {
+		color: var(--accent-700);
+		text-decoration: none;
+
+		&:hover {
+			text-decoration: underline;
+		}
+
+		&:focus-visible {
+			border-radius: 0.2rem;
+			outline: 2px solid var(--accent-700);
+			outline-offset: 3px;
+		}
+	}
+}
+
+.breadcrumbHome {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.45rem;
+
+	> svg {
+		flex: none;
+		font-size: 0.9em;
+	}
+}

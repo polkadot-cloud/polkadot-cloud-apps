@@ -44,7 +44,7 @@ export const Router = () => (
 							{pages.map((page) => (
 								<Route
 									key={page.key}
-									path={page.hash}
+									path={page.path ?? page.hash}
 									element={
 										<PageWithTitle page={page} appTitle={SwapDappName} />
 									}

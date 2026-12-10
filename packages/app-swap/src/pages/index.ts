@@ -4,14 +4,16 @@
 import {
 	faArrowRightArrowLeft,
 	faArrowsRotate,
+	faArrowsTurnToDots,
 	faPaperPlane,
 } from '@fortawesome/free-solid-svg-icons'
 import type { PageItem } from 'types'
 import { Bridge } from './Bridge'
+import { Liquidity } from './Liquidity'
 import { Send } from './Send'
 import { Swap } from './Swap'
 
-export const pages: PageItem[] = [
+export const pages: (PageItem & { path?: string })[] = [
 	{
 		key: 'swap',
 		titleNamespace: 'swap',
@@ -26,6 +28,14 @@ export const pages: PageItem[] = [
 		hash: '/bridge',
 		Entry: Bridge,
 		faIcon: faArrowRightArrowLeft,
+	},
+	{
+		key: 'liquidity',
+		titleNamespace: 'swap',
+		hash: '/liquidity',
+		path: '/liquidity/:asset?',
+		Entry: Liquidity,
+		faIcon: faArrowsTurnToDots,
 	},
 ].map((page) => ({
 	...page,

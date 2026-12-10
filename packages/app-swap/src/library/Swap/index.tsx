@@ -1,11 +1,6 @@
 // Copyright 2026 @polkadot-cloud/polkadot-cloud-apps authors & contributors
 // SPDX-License-Identifier: GPL-3.0-only
 
-import {
-	faCircleExclamation,
-	faTriangleExclamation,
-} from '@fortawesome/free-solid-svg-icons'
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { planckToUnit } from '@polkadot-cloud/utils'
 import { SwapDappName } from 'consts'
 import { getFeeTokenIcon } from 'consts/stablecoins'
@@ -18,9 +13,11 @@ import { useEffect, useId, useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useSubmitExtrinsic } from 'tx-submit'
 import type { ImportedAccount, SwapToken } from 'types'
+import { Dropdown } from 'ui-app/Dropdown'
 import { SubmitTx } from 'ui-app/SubmitTx'
 import { SendForm } from 'ui-core/input'
 import { canFundExchange, ceilDiv } from 'utils'
+import { ExchangeNotice } from '../ExchangeNotice'
 import { QuoteNotes } from '../QuoteSummary'
 import classes from './index.module.scss'
 
@@ -29,61 +26,65 @@ export const tokenOptions = SwapTokens.map((value) => ({
 	label: value,
 	icon: getFeeTokenIcon(value),
 }))
+export const formatUnits = (amount: bigint, decimals: number) =>
+	planckToUnit(amount, decimals)
+		.replace(/(\.\d*?)0+$/, '$1')
+		.replace(/\.$/, '')
 export const tokenAmount = (amount: bigint, token: SwapToken) =>
-	planckToUnit(amount, swapDecimals(token)).replace(/\.?0+$/, '')
+	formatUnits(amount, swapDecimals(token))
 export const percentage = (permill: number) => `${permill / 10_000}%`
 // Leave the same 10% fee margin in max-fill amounts and submission funding checks.
 export const swapFeeReserve = (fee: bigint) => ceilDiv(fee * 110n, 100n)
-export const ExchangeNotice = ({
-	children,
-	status = 'warning',
-	action,
-	padded = false,
-}: {
-	children: ReactNode
-	status?: 'warning' | 'danger'
-	action?: ReactNode
-	padded?: boolean
-}) => (
-	<div
-		role={status === 'danger' ? 'alert' : 'status'}
-		className={classes.notice}
-		data-padded={padded || undefined}
-	>
-		<FontAwesomeIcon
-			icon={status === 'danger' ? faCircleExclamation : faTriangleExclamation}
-			aria-hidden
-		/>
-		<span>{children}</span>
-		{action}
-	</div>
-)
 
-type TransactionActionProps = {
+export const FeeAssetField = ({
+	value,
+	onChange,
+	className,
+	children,
+}: {
+	value: SwapToken
+	className?: string
+	children?: ReactNode
+	onChange: (token: SwapToken) => void
+}) => {
+	const { t } = useTranslation('swap')
+	return (
+		<SendForm.Segment title={t('payFeesIn')} className={className}>
+			<Dropdown
+				options={tokenOptions}
+				selected={tokenOptions.find((option) => option.value === value)!}
+				onSelect={(option) => onChange(option.value)}
+				variant="full"
+			/>
+			{children}
+		</SendForm.Segment>
+	)
+}
+
+type ExchangeActionProps = {
 	tx?: SubmittableExtrinsic
 	estimatedFee: bigint | undefined
-	submissionKey: string
 	account: ImportedAccount | null
 	feeAsset: SwapToken
 	spends: Partial<Record<SwapToken, bigint>>
 	valid: boolean
 	label: string
-	onSubmitted: () => void
-	children?: ReactNode
+	onSubmitted?: () => void
+	onComplete?: () => void
 }
 
 // Keep quote rows mounted while a changed request starts a new submission.
 export const TransactionAction = ({
 	children,
 	...props
-}: TransactionActionProps) => (
+}: ExchangeActionProps & { submissionKey: string; children?: ReactNode }) => (
 	<>
 		<QuoteNotes>{children}</QuoteNotes>
-		<TransactionActionInner key={props.submissionKey} {...props} />
+		<ExchangeAction key={props.submissionKey} {...props} />
 	</>
 )
 
-const TransactionActionInner = ({
+export const ExchangeAction = ({
 	tx,
 	estimatedFee: fee,
 	account,
@@ -92,18 +93,18 @@ const TransactionActionInner = ({
 	valid,
 	label,
 	onSubmitted,
-}: TransactionActionProps) => {
+	onComplete,
+}: ExchangeActionProps) => {
 	const { t } = useTranslation('swap')
 	const { serviceApi } = useApi()
 	const balances = useStablecoinBalances(account?.address)
 	const { uids } = useTxMeta()
 	const submissionId = useId()
-	const accountSigning = uids.some(
+	const accountBusy = uids.some(
 		(item) =>
 			item.network === 'polkadot' &&
 			item.from === account?.address &&
-			item.submitted &&
-			!item.broadcasted,
+			((item.submitted && !item.broadcasted) || (!!onComplete && item.pending)),
 	)
 	const payload = useMemo(
 		() => serviceApi.stablecoins.fee.paymentOptions('statemint', feeAsset),
@@ -126,7 +127,7 @@ const TransactionActionInner = ({
 		!!account &&
 		fee !== undefined &&
 		funded &&
-		!accountSigning &&
+		!accountBusy &&
 		!balances.loading
 	const submission = useSubmitExtrinsic({
 		tx,
@@ -143,6 +144,7 @@ const TransactionActionInner = ({
 		callbackSubmit: onSubmitted,
 		callbackInBlock: () => {
 			void balances.refresh()
+			onComplete?.()
 		},
 	})
 	useEffect(
