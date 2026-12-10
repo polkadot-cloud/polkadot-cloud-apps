@@ -13,6 +13,7 @@ type SharedBalanceInputProps = {
 	maxAvailable: BalanceInputValue
 	// Whether clicking the available balance can fill the input.
 	allowMax?: boolean
+	onMax?: () => void
 	disabled?: boolean
 	syncing?: boolean
 	label?: string

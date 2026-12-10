@@ -1,0 +1,14 @@
+// Copyright 2026 @polkadot-cloud/polkadot-cloud-apps authors & contributors
+// SPDX-License-Identifier: GPL-3.0-only
+
+.projectedAmount {
+	display: flex;
+	align-items: center;
+	font-family: var(--font-family-mono);
+	color: var(--text-tertiary);
+
+	> svg {
+		margin-inline-end: 0.6rem;
+		color: var(--status-success);
+	}
+}

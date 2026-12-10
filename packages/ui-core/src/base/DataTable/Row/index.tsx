@@ -4,8 +4,8 @@
 import type { ComponentBase } from 'types'
 import classes from './index.module.scss'
 
-export const Cell = ({ children, style }: ComponentBase) => (
-	<div className={classes.cell} style={style}>
+export const Row = ({ children, style }: ComponentBase) => (
+	<tr className={classes.body} style={style}>
 		{children}
-	</div>
+	</tr>
 )

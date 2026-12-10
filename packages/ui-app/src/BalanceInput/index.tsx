@@ -29,6 +29,7 @@ const BalanceInputControl = ({
 	unit,
 	maxAvailable,
 	allowMax = true,
+	onMax,
 	maxDecimals,
 	disabled = false,
 	readOnly = false,
@@ -81,7 +82,7 @@ const BalanceInputControl = ({
 							type="button"
 							className={classes.availableButton}
 							disabled={maxDisabled}
-							onClick={() => updateValue(maxAvailable.toFixed())}
+							onClick={onMax ?? (() => updateValue(maxAvailable.toFixed()))}
 						>
 							{syncing ? '...' : formattedAvailable}
 						</button>
