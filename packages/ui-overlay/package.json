@@ -18,7 +18,7 @@
 		"@polkadot-cloud/utils": "^1.0.0",
 		"motion": "12.23.24",
 		"react": "^19.3.1",
-		"react-error-boundary": "^6.1.4",
+		"react-error-boundary": "^6.1.7",
 		"ui-core": "workspace:*"
 	},
 	"devDependencies": {
