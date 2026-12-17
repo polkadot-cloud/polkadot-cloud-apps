@@ -23,11 +23,7 @@ export type ErasStakersPagedEntries = [
 ][]
 
 export type RewardDestinaton =
-	| 'Staked'
-	| 'Stash'
-	| 'Controller'
-	| 'Account'
-	| 'None'
+	'Staked' | 'Stash' | 'Controller' | 'Account' | 'None'
 
 export interface UnlockChunk {
 	era: number

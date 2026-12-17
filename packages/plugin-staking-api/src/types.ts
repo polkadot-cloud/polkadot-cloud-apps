@@ -61,9 +61,7 @@ export interface IdentityContacts {
 export type RetainmentRankWindow = 'ONE_MONTH' | 'THREE_MONTHS'
 
 export type ValidatorListOrder =
-	| 'ACTIVITY'
-	| 'RETAINMENT_HIGH'
-	| 'RETAINMENT_LOW'
+	'ACTIVITY' | 'RETAINMENT_HIGH' | 'RETAINMENT_LOW'
 
 export type ValidatorListGroup =
 	| 'ACTIVE'
@@ -184,10 +182,7 @@ export interface OperatorStatsResult {
 }
 
 export type ValidatorCandidateStrategy =
-	| 'ACTIVE'
-	| 'CLOUD'
-	| 'HIGH_RETAINER'
-	| 'HIGH_COMPOUNDER'
+	'ACTIVE' | 'CLOUD' | 'HIGH_RETAINER' | 'HIGH_COMPOUNDER'
 
 export type ValidatorCandidate = Pick<ValidatorListItem, 'address' | 'prefs'>
 
@@ -563,9 +558,7 @@ export interface GetNominationStatusData {
 }
 
 export type ValidatorWarningType =
-	| 'ZUG_VALIDATOR'
-	| 'HETZNER'
-	| 'LOW_HISTORICAL_BACKING'
+	'ZUG_VALIDATOR' | 'HETZNER' | 'LOW_HISTORICAL_BACKING'
 
 export type ValidatorWarnings = Record<string, ValidatorWarningType[]>
 
@@ -577,9 +570,7 @@ export interface GetValidatorWarningsData {
 }
 
 export type PoolWarningType =
-	| 'DESTROYING'
-	| 'NO_CHANGE_RATE'
-	| 'HIGH_COMMISSION'
+	'DESTROYING' | 'NO_CHANGE_RATE' | 'HIGH_COMMISSION'
 
 export interface PoolWarningsData {
 	poolWarnings: {
