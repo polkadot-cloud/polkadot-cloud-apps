@@ -63,8 +63,7 @@ export interface MethodsProps {
 }
 
 export type NominationValidatorWarningType =
-	| ValidatorWarningType
-	| 'MISSING_CONTACT_INFO'
+	ValidatorWarningType | 'MISSING_CONTACT_INFO'
 
 export type NominationValidatorWarnings = Record<
 	string,
@@ -94,9 +93,7 @@ export type NominationSelectionWithResetCounter = NominationSelection & {
 }
 
 export type AddNominationsType =
-	| 'High Performance Validator'
-	| 'Active Validator'
-	| 'Random Validator'
+	'High Performance Validator' | 'Active Validator' | 'Random Validator'
 
 export interface SelectHandler {
 	title: string

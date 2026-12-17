@@ -23,5 +23,4 @@ export interface MenuItem {
 }
 
 export type MenuMouseEvent =
-	| MouseEvent
-	| ReactMouseEvent<HTMLButtonElement, MouseEvent>
+	MouseEvent | ReactMouseEvent<HTMLButtonElement, MouseEvent>
