@@ -59,15 +59,11 @@ export type PeopleChain = PolkadotPeopleApi | KusamaPeopleApi | PaseoPeopleApi
 
 // Asset hub chains
 export type AssetHubChain =
-	| PolkadotAssetHubApi
-	| KusamaAssetHubApi
-	| PaseoAssetHubApi
+	PolkadotAssetHubApi | KusamaAssetHubApi | PaseoAssetHubApi
 
 // Chains that are used for staking and nomination pools
 export type StakingChain =
-	| PolkadotAssetHubApi
-	| KusamaAssetHubApi
-	| PaseoAssetHubApi
+	PolkadotAssetHubApi | KusamaAssetHubApi | PaseoAssetHubApi
 
 // Mapping of service types for each network
 export interface ServiceType {

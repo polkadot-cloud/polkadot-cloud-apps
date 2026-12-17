@@ -8,12 +8,7 @@ import type { NetworkId } from './networks'
  * Supported Ledger device models.
  */
 export type LedgerDeviceModel =
-	| 'nano_s'
-	| 'nano_x'
-	| 'nano_s_plus'
-	| 'flex'
-	| 'stax'
-	| 'unknown'
+	'nano_s' | 'nano_x' | 'nano_s_plus' | 'flex' | 'stax' | 'unknown'
 
 /**
  * Device family grouping: nano (button-based) vs touchscreen.
