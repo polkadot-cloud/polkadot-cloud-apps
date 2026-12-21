@@ -37,7 +37,6 @@ export const appMetadataPlugin = ({
 		}
 		const twitter = {
 			'twitter:card': 'summary_large_image',
-			'twitter:url': url,
 			'twitter:title': title,
 			'twitter:description': description,
 			'twitter:image': image,
@@ -46,11 +45,11 @@ export const appMetadataPlugin = ({
 
 		// Vite escapes attributes but inserts title children as raw HTML.
 		return [
+			{ tag: 'meta', attrs: { charset: 'utf-8' } },
 			{
 				tag: 'title',
 				children: title.replaceAll('&', '&amp;').replaceAll('<', '&lt;'),
 			},
-			{ tag: 'meta', attrs: { name: 'title', content: title } },
 			{ tag: 'meta', attrs: { name: 'description', content: description } },
 			...Object.entries(openGraph).map(([property, content]) => ({
 				tag: 'meta',

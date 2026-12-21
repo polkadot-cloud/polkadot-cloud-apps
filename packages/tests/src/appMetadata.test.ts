@@ -39,18 +39,24 @@ test('page and social tags reference the configured static image and copy', asyn
 		return tags[0].getAttribute('content')
 	}
 
+	expect(document.head.querySelectorAll('meta[charset]')).toHaveLength(1)
+	expect(Buffer.from(html).subarray(0, 1024).toString()).toContain(
+		'<meta charset="utf-8">',
+	)
+	expect(document.head.querySelectorAll('title')).toHaveLength(1)
 	expect(document.title).toBe('Polkadot Cloud Pools & Rewards')
-	expect(meta('title')).toBe(document.title)
+	expect(document.head.querySelector('meta[name="title"]')).toBeNull()
+	expect(document.head.querySelector('meta[name="twitter:url"]')).toBeNull()
 	expect(meta('description')).toBe(description)
 	expect(meta('twitter:card')).toBe('summary_large_image')
 	expect(meta('og:type')).toBe('website')
+	expect(meta('og:url')).toBe('https://pools.example.org')
 	expect(meta('og:image:type')).toBe('image/png')
 	expect(meta('og:image:width')).toBe('1200')
 	expect(meta('og:image:height')).toBe('630')
 	for (const prefix of ['og', 'twitter']) {
 		expect(meta(`${prefix}:title`)).toBe(document.title)
 		expect(meta(`${prefix}:description`)).toBe(description)
-		expect(meta(`${prefix}:url`)).toBe('https://pools.example.org')
 		expect(meta(`${prefix}:image`)).toBe(
 			'https://pools.example.org/img/pools.png',
 		)
