@@ -22,7 +22,7 @@ export default defineConfig({
 			imagePath: '/img/og-image.png',
 			headline: 'Know Your Validators',
 			description:
-				'Compare DOT reward retention and recent activity on Polkadot.',
+				'Compare performance, recent activity and DOT reward retention on Polkadot.',
 		}),
 		umamiPlugin({ websiteId: 'ffacd315-a443-4a9d-9fde-1a1bf5798489' }),
 		react(),
