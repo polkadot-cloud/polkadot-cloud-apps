@@ -34,6 +34,8 @@ test('page and social tags reference the configured static image and copy', asyn
 			`meta[name="${key}"], meta[property="${key}"]`,
 		)
 		expect(tags).toHaveLength(1)
+		const attribute = key.startsWith('og:') ? 'property' : 'name'
+		expect(tags[0].getAttribute(attribute)).toBe(key)
 		return tags[0].getAttribute('content')
 	}
 
@@ -41,6 +43,7 @@ test('page and social tags reference the configured static image and copy', asyn
 	expect(meta('title')).toBe(document.title)
 	expect(meta('description')).toBe(description)
 	expect(meta('twitter:card')).toBe('summary_large_image')
+	expect(meta('og:type')).toBe('website')
 	expect(meta('og:image:type')).toBe('image/png')
 	expect(meta('og:image:width')).toBe('1200')
 	expect(meta('og:image:height')).toBe('630')
