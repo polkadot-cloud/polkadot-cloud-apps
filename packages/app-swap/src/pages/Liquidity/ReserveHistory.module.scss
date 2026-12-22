@@ -17,32 +17,12 @@
 	}
 }
 
-.ranges {
-	display: flex;
-	flex-wrap: wrap;
-	gap: 0.2rem;
-	min-inline-size: 0;
-	margin: 0;
-	padding: 0.25rem;
-	border: 0;
-	border-radius: 0.65rem;
-	background: var(--btn-bg-secondary);
-
-	button {
-		padding: 0.35rem 0.7rem;
-		border-radius: 0.45rem;
-		color: var(--text-secondary);
-		font-weight: 600;
-
-		&:hover,
-		&[aria-pressed="true"] {
-			background: var(--bg-primary);
-			color: var(--text-primary);
-		}
-	}
+.historyRange {
+	color: var(--text-tertiary);
+	font-size: 0.95rem;
+	font-weight: 600;
 }
 
-.snapshotDate,
 .empty {
 	margin: 0.4rem 0 0;
 	color: var(--text-tertiary);

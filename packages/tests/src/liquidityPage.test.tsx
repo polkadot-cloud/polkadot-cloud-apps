@@ -199,6 +199,8 @@ const button = (text: string) =>
 		(item) => item.textContent === text,
 	)!
 const click = (element: HTMLElement) => act(async () => element.click())
+const positionsFilter = () =>
+	container.querySelector<HTMLInputElement>('label > input[type="checkbox"]')!
 
 const changeInput = (input: HTMLInputElement, value: string) =>
 	act(async () => {
@@ -285,7 +287,7 @@ test('the pool table reserves space, staggers the loaded rows and updates them i
 	}
 })
 
-test('pool management has its own URL and breadcrumb, returning to the selected list tab', async () => {
+test('pool management has its own URL and breadcrumb, returning to the same pool filter', async () => {
 	await render('/liquidity?network=polkadot')
 	const listBreadcrumb = container.querySelector('nav[aria-label="liquidity"]')!
 	const listView = listBreadcrumb.nextElementSibling
@@ -315,13 +317,16 @@ test('pool management has its own URL and breadcrumb, returning to the selected 
 	).toEqual([getFeeTokenIcon('DOT'), getFeeTokenIcon('USDT')])
 	expect(container.querySelector('[aria-label="liquidity-editor"]')).toBeNull()
 	expect(button('refresh')).toBeUndefined()
-	await click(button('yourPositions'))
-	expect(button('yourPositions').getAttribute('aria-pressed')).toBe('true')
+	await click(positionsFilter())
+	expect(positionsFilter().checked).toBe(true)
+	expect(
+		container.querySelector('[aria-label="history-back"]')?.textContent,
+	).toBe('/liquidity?network=polkadot')
 	expect(listBreadcrumb.nextElementSibling).toBe(listView)
 	await click(button('manage'))
 	expect(
 		container.querySelector('[aria-label="history-back"]')?.textContent,
-	).toBe('/liquidity/USDT?network=polkadot&tab=positions')
+	).toBe('/liquidity/USDT?network=polkadot')
 	expect(container.querySelector('table')).toBeNull()
 	expect(
 		container.querySelector('[aria-label="liquidity-editor"]'),
@@ -343,7 +348,7 @@ test('pool management has its own URL and breadcrumb, returning to the selected 
 	)
 	await click(container.querySelector('nav a')!)
 	expect(container.querySelector('table')).not.toBeNull()
-	expect(button('yourPositions').getAttribute('aria-pressed')).toBe('true')
+	expect(positionsFilter().checked).toBe(true)
 	expect(mocked.serviceApi.assetHub.subscribeMarket).toHaveBeenCalledOnce()
 })
 
@@ -379,13 +384,13 @@ test('pool reserves use K and M with up to four decimal places and reveal exact 
 	expect(tooltip?.textContent).toContain('2,000.123456 USDT')
 })
 
-test('the pools tab charts paired UTC snapshots at each asset’s precision, with gaps for missing days', async () => {
+test('the reserve charts show 30 days at each asset’s precision, with gaps for missing days', async () => {
 	mocked.account = null
 	const date = (daysAgo: number) =>
 		subUTCDays(new Date(), daysAgo).toISOString().slice(0, 10)
 	const snapshots: LiquidityReserveSnapshot[] = [
 		{
-			date: date(89),
+			date: date(29),
 			assetId: swapAssetId('USDC'),
 			reserveDot: '10000000001',
 			reserveAsset: '0',
@@ -402,11 +407,14 @@ test('the pools tab charts paired UTC snapshots at each asset’s precision, wit
 	})
 	await render()
 	const charts = container.querySelector('section:has(article)')!
-	expect(mocked.useLiquidityReserves).toHaveBeenCalledWith(90)
+	expect(mocked.useLiquidityReserves).toHaveBeenCalledWith(30)
+	expect(charts.textContent).toContain('reserveRangeDays 30')
+	expect(charts.textContent).not.toContain('reservesAsOf')
+	expect(charts.querySelector('button')).toBeNull()
 	expect(
 		Array.from(charts.querySelectorAll('h3'), ({ textContent }) => textContent),
 	).toEqual(SwapPoolTokens.map((asset) => `DOT / ${asset}`))
-	expect(charts.querySelectorAll('[data-series]')).toHaveLength(1)
+	expect(charts.querySelectorAll('[data-series]')).toHaveLength(2)
 	const usdt = charts.querySelector<HTMLElement>(
 		'[aria-label="reserveChartLabel DOT / USDT"]',
 	)!
@@ -427,18 +435,53 @@ test('the pools tab charts paired UTC snapshots at each asset’s precision, wit
 		['2000.123456', null, null],
 	])
 
-	await click(button('reserveRangeDays 90'))
 	const usdc = charts.querySelector<HTMLElement>(
 		'[aria-label="reserveChartLabel DOT / USDC"]',
 	)!
-	expect(JSON.parse(usdc.dataset.dates!)).toHaveLength(90)
+	expect(JSON.parse(usdc.dataset.dates!)).toHaveLength(30)
 	expect(
 		JSON.parse(usdc.dataset.series!).map(
 			({ values }: { values: string[] }) => values[0],
 		),
 	).toEqual(['1.0000000001', '0'])
-	await click(button('yourPositions'))
-	expect(container.contains(charts)).toBe(false)
+	await click(positionsFilter())
+	expect(container.querySelector('section:has(article)')).toBe(charts)
+	expect(Array.from(charts.querySelectorAll('canvas'))).toEqual([usdt, usdc])
+})
+
+test('the positions checkbox filters only the pool rows without navigation or chart updates', async () => {
+	await render()
+	const table = container.querySelector('table')!
+	const history = container.querySelector('section:has(article)')!
+	const cards = Array.from(history.querySelectorAll('article'))
+	expect(cards.map((card) => card.style.animationDelay)).toEqual([
+		'0ms',
+		'60ms',
+		'120ms',
+	])
+	const market = snapshot()
+	market.pools = [
+		{ ...market.pools[0], asset: 'dotUSD', lpBalance: 0n },
+		...market.pools,
+	]
+	await act(async () => mocked.listeners[0].onUpdate(market))
+	const usdtRow = table.tBodies[0].rows[1]
+	const reserveReads = mocked.useLiquidityReserves.mock.calls.length
+
+	const filter = positionsFilter()
+	await click(filter)
+	expect(filter.checked).toBe(true)
+	expect(container.querySelector('table')).toBe(table)
+	expect(table.tBodies[0].rows).toHaveLength(1)
+	expect(table.tBodies[0].rows[0]).toBe(usdtRow)
+	expect(Array.from(history.querySelectorAll('article'))).toEqual(cards)
+
+	await click(filter)
+	expect(filter.checked).toBe(false)
+	expect(container.querySelector('table')).toBe(table)
+	expect(table.tBodies[0].rows).toHaveLength(2)
+	expect(Array.from(history.querySelectorAll('article'))).toEqual(cards)
+	expect(mocked.useLiquidityReserves).toHaveBeenCalledTimes(reserveReads)
 })
 
 test('a direct pool URL and browser back navigation work', async () => {
@@ -528,7 +571,7 @@ test('a DOT / dotUSD deposit updates the existing pool row and appears in Your p
 	)
 	expect(container.querySelector('tbody tr')).toBe(row)
 	expect(row.cells[3].textContent).toBe('4.7619%5 dotUSD + 1 DOT')
-	await click(button('yourPositions'))
+	await click(positionsFilter())
 	expect(container.querySelector('tbody tr')).toBe(row)
 })
 
@@ -622,7 +665,7 @@ test('subscription updates remove closed positions and recover from errors witho
 	expect(container.querySelector('[role="alert"]')).toBeNull()
 	expect(container.querySelector('tbody')?.children).toHaveLength(0)
 	expect(container.textContent).toContain('noPositions')
-	await click(button('pools'))
+	await click(positionsFilter())
 	expect(container.querySelector('tbody')?.children).toHaveLength(1)
 })
 
@@ -652,11 +695,14 @@ test('account changes unsubscribe and ignore late updates from the previous acco
 	root = createRoot(container)
 })
 
-test('the positions tab prompts for an account when none is connected', async () => {
+test('the positions filter prompts for an account within the pool list', async () => {
 	mocked.account = null
-	await render('/liquidity?tab=positions')
+	await render()
+	const table = container.querySelector('table')!
+	await click(positionsFilter())
 	expect(container.textContent).toContain('selectAccountForPositions')
-	expect(container.querySelector('table')).toBeNull()
+	expect(container.querySelector('table')).toBe(table)
+	expect(table.tBodies[0].rows).toHaveLength(0)
 	expect(mocked.listeners[0].address).toBeUndefined()
 })
 

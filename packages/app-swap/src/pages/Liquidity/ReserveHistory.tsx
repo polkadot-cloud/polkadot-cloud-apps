@@ -2,13 +2,13 @@
 // SPDX-License-Identifier: GPL-3.0-only
 
 import { getFeeTokenIcon } from 'consts/stablecoins'
-import { SwapPoolTokens, swapAssetId } from 'consts/swap'
+import { swapAssetId } from 'consts/swap'
 import { useThemeValues } from 'hooks/useThemeValues'
 import {
 	type LiquidityReserveSnapshot,
 	useLiquidityReserves,
 } from 'plugin-staking-api'
-import { useId, useState } from 'react'
+import { memo, useId } from 'react'
 import { useTranslation } from 'react-i18next'
 import type { SwapPoolToken } from 'types'
 import { CardWrapper } from 'ui-app/Card'
@@ -20,8 +20,7 @@ import { tokenAmount } from '../../library/Swap'
 import poolStyles from './index.module.scss'
 import styles from './ReserveHistory.module.scss'
 
-const maxDays = 90
-const ranges = [7, 30, maxDays]
+const historyDays = 30
 const dotColor = '#009d78'
 const assetColor = '#7545ee'
 
@@ -29,10 +28,12 @@ const PoolReserveHistory = ({
 	asset,
 	dates,
 	snapshots,
+	delayMs,
 }: {
 	asset: SwapPoolToken
 	dates: string[]
 	snapshots: LiquidityReserveSnapshot[]
+	delayMs: number
 }) => {
 	const { t, i18n } = useTranslation('swap')
 	const { getThemeValue } = useThemeValues()
@@ -55,10 +56,6 @@ const PoolReserveHistory = ({
 		notation: 'compact',
 		maximumSignificantDigits: 5,
 	})
-	const snapshotDate = new Intl.DateTimeFormat(locale, {
-		dateStyle: 'medium',
-		timeZone: 'UTC',
-	})
 	const toSeries = ({ unit, color, key }: (typeof amounts)[number]) => ({
 		unit,
 		color,
@@ -68,23 +65,19 @@ const PoolReserveHistory = ({
 	})
 
 	return (
-		<CardWrapper as="article" aria-labelledby={titleId}>
+		<CardWrapper
+			as="article"
+			aria-labelledby={titleId}
+			className={poolStyles.poolHistoryCard}
+			style={{ animationDelay: `${delayMs}ms` }}
+		>
 			<div className={styles.cardHeader}>
-				<div>
-					<div className={poolStyles.poolIdentity}>
-						<span className={poolStyles.poolIcons} aria-hidden="true">
-							<img src={getFeeTokenIcon('DOT')} alt="" />
-							<img src={getFeeTokenIcon(asset)} alt="" />
-						</span>
-						<h3 id={titleId}>{pair}</h3>
-					</div>
-					{latest && (
-						<p className={styles.snapshotDate}>
-							{t('reservesAsOf', {
-								date: snapshotDate.format(new Date(latest.date)),
-							})}
-						</p>
-					)}
+				<div className={poolStyles.poolIdentity}>
+					<span className={poolStyles.poolIcons} aria-hidden="true">
+						<img src={getFeeTokenIcon('DOT')} alt="" />
+						<img src={getFeeTokenIcon(asset)} alt="" />
+					</span>
+					<h3 id={titleId}>{pair}</h3>
 				</div>
 				{latest && (
 					<dl className={styles.amounts}>
@@ -128,14 +121,19 @@ const PoolReserveHistory = ({
 	)
 }
 
-const ReserveHistory = () => {
+const ReserveHistory = ({
+	assets,
+	staggerMs,
+}: {
+	assets: SwapPoolToken[]
+	staggerMs: number
+}) => {
 	const { t } = useTranslation('swap')
 	const headingId = useId()
-	const [days, setDays] = useState(30)
-	const { data, error, loading, refetch } = useLiquidityReserves(maxDays)
+	const { data, error, loading, refetch } = useLiquidityReserves(historyDays)
 	const today = startOfUTCDay(new Date())
-	const dates = Array.from({ length: days }, (_, index) =>
-		subUTCDays(today, days - 1 - index)
+	const dates = Array.from({ length: historyDays }, (_, index) =>
+		subUTCDays(today, historyDays - 1 - index)
 			.toISOString()
 			.slice(0, 10),
 	)
@@ -144,21 +142,9 @@ const ReserveHistory = () => {
 		<section className={styles.history} aria-labelledby={headingId}>
 			<div className={styles.heading}>
 				<h2 id={headingId}>{t('reserveHistory')}</h2>
-				<fieldset
-					className={styles.ranges}
-					aria-label={t('reserveHistoryRange')}
-				>
-					{ranges.map((range) => (
-						<button
-							key={range}
-							type="button"
-							aria-pressed={days === range}
-							onClick={() => setDays(range)}
-						>
-							{t('reserveRangeDays', { count: range })}
-						</button>
-					))}
-				</fieldset>
+				<span className={styles.historyRange}>
+					{t('reserveRangeDays', { count: historyDays })}
+				</span>
 			</div>
 			{loading ? (
 				<p className={poolStyles.notice} role="status">
@@ -177,12 +163,13 @@ const ReserveHistory = () => {
 					{t('reserveHistoryUnavailable')}
 				</ExchangeNotice>
 			) : (
-				SwapPoolTokens.map((asset) => (
+				assets.map((asset, index) => (
 					<PoolReserveHistory
 						key={asset}
 						asset={asset}
 						dates={dates}
 						snapshots={data?.liquidityReserves ?? []}
+						delayMs={index * staggerMs}
 					/>
 				))
 			)}
@@ -190,4 +177,4 @@ const ReserveHistory = () => {
 	)
 }
 
-export default ReserveHistory
+export default memo(ReserveHistory)

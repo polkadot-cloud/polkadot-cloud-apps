@@ -67,6 +67,39 @@
 	width: 26%;
 }
 
+.poolToolbar {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.5rem 1rem;
+	padding: 0.5rem var(--data-table-cell-edge-padding) 0;
+
+	h2 {
+		margin: 0;
+		color: var(--text-primary);
+	}
+}
+
+.positionsFilter {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+	min-height: 2rem;
+	color: var(--text-secondary);
+	font-weight: 600;
+	cursor: pointer;
+
+	input {
+		flex-shrink: 0;
+		width: 1.1rem;
+		height: 1.1rem;
+		margin: 0;
+		accent-color: var(--accent-700);
+		cursor: pointer;
+	}
+}
+
 .reserveColumn {
 	width: 22%;
 }
@@ -80,11 +113,12 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-	.poolRows > tr {
-		animation: reveal-pool-row 180ms ease-out backwards;
+	.poolRows > tr,
+	.poolHistoryCard {
+		animation: reveal-pool 180ms ease-out backwards;
 	}
 
-	@keyframes reveal-pool-row {
+	@keyframes reveal-pool {
 		from {
 			opacity: 0;
 			transform: translateY(0.25rem);
@@ -221,6 +255,10 @@
 }
 
 @container (width <= 48rem) {
+	.poolToolbar {
+		padding-inline: 0.75rem;
+	}
+
 	.poolCard table {
 		--data-table-cell-edge-padding: 0.75rem;
 		--data-table-row-padding-block: 1rem;

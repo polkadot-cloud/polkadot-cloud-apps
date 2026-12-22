@@ -27,5 +27,5 @@ export const useLiquidityReserves = (days: number) =>
 	useQuery<{ liquidityReserves: LiquidityReserveSnapshot[] }>(QUERY, {
 		client,
 		variables: { days },
-		fetchPolicy: 'network-only',
+		fetchPolicy: 'cache-first',
 	})

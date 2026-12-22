@@ -10,10 +10,9 @@ import { getThemeElement } from 'hooks/useTheme'
 import { VisuallyHidden } from 'radix-ui'
 import { lazy, Suspense } from 'react'
 import { useTranslation } from 'react-i18next'
-import { useLocation, useNavigate, useSearchParams } from 'react-router-dom'
+import { useLocation, useNavigate } from 'react-router-dom'
 import type { AssetHubPool, ImportedAccount, SwapToken } from 'types'
 import { CardWrapper } from 'ui-app/Card'
-import { PageTabs } from 'ui-app/PageTabs'
 import { ButtonSecondary } from 'ui-buttons'
 import { DataTable, Loader, Tooltip } from 'ui-core/base'
 import { formatCompactNumber } from 'utils'
@@ -21,7 +20,7 @@ import { formatUnits, percentage, tokenAmount } from '../../library/Swap'
 import styles from './index.module.scss'
 
 const reserveDisplayDecimals = 4
-const rowStaggerMs = 60
+const poolStaggerMs = 60
 const ReserveHistory = lazy(() => import('./ReserveHistory'))
 
 const groupReserveAmount = (amount: string) =>
@@ -176,111 +175,100 @@ export const PoolList = ({
 	pools,
 	loading,
 	account,
+	positionsOnly,
+	onPositionsOnlyChange,
 }: {
 	pools?: AssetHubPool[]
 	loading: boolean
 	account: ImportedAccount | null
+	positionsOnly: boolean
+	onPositionsOnlyChange: (checked: boolean) => void
 }) => {
 	const { t } = useTranslation('swap')
 	const navigate = useNavigate()
 	const { search } = useLocation()
-	const [params, setParams] = useSearchParams()
-	const tab = params.get('tab') === 'positions' ? 'positions' : 'pools'
-	const selectTab = (value: 'pools' | 'positions') => {
-		const next = new URLSearchParams(params)
-		next.set('tab', value)
-		setParams(next, { replace: true })
-	}
-	const needsAccount = tab === 'positions' && !account
-	const shown = pools?.filter((pool) => tab === 'pools' || pool.lpBalance > 0n)
+	const needsAccount = positionsOnly && !account
+	const loadingRows = loading && !needsAccount
+	const shown = needsAccount
+		? []
+		: pools?.filter((pool) => !positionsOnly || pool.lpBalance > 0n)
+	const notice = needsAccount
+		? t('selectAccountForPositions')
+		: shown?.length === 0
+			? t(positionsOnly ? 'noPositions' : 'noPools')
+			: undefined
 
 	return (
 		<>
-			<PageTabs
-				tabs={[
-					{
-						title: t('pools'),
-						active: tab === 'pools',
-						onClick: () => selectTab('pools'),
-					},
-					{
-						title: t('yourPositions'),
-						active: tab === 'positions',
-						onClick: () => selectTab('positions'),
-					},
-				]}
-			/>
-			{loading && !needsAccount && (
+			{loadingRows && (
 				<VisuallyHidden.Root role="status">
 					{t('loadingPools')}
 				</VisuallyHidden.Root>
 			)}
-			{needsAccount && (
-				<p className={styles.notice}>{t('selectAccountForPositions')}</p>
-			)}
-			{!needsAccount && (pools || loading) && (
-				<CardWrapper
-					aria-busy={loading}
-					className={styles.poolCard}
-					style={{ padding: '0.75rem 0' }}
-				>
-					<DataTable.Root
-						label={t(tab === 'positions' ? 'yourPositions' : 'pools')}
+			<CardWrapper
+				aria-busy={loadingRows}
+				className={styles.poolCard}
+				style={{ padding: '0.75rem 0' }}
+			>
+				<div className={styles.poolToolbar}>
+					<h2>{t('pools')}</h2>
+					<label className={styles.positionsFilter}>
+						<input
+							type="checkbox"
+							checked={positionsOnly}
+							onChange={(event) => onPositionsOnlyChange(event.target.checked)}
+						/>
+						{t('yourPositions')}
+					</label>
+				</div>
+				<DataTable.Root label={t('pools')}>
+					<colgroup>
+						<col className={styles.poolColumn} />
+						<col className={styles.reserveColumn} />
+						<col className={styles.feeColumn} />
+						<col />
+						<col className={styles.actionColumn} />
+					</colgroup>
+					<DataTable.Head>
+						<DataTable.Cells
+							scope="col"
+							items={[
+								<DataTable.HeaderLabel>{t('pool')}</DataTable.HeaderLabel>,
+								<DataTable.HeaderLabel numeric>
+									{t('reserves')}
+								</DataTable.HeaderLabel>,
+								<DataTable.HeaderLabel numeric>
+									{t('swapFee')}
+								</DataTable.HeaderLabel>,
+								<DataTable.HeaderLabel numeric>
+									{t('yourShare')}
+								</DataTable.HeaderLabel>,
+								<VisuallyHidden.Root>{t('options')}</VisuallyHidden.Root>,
+							]}
+						/>
+					</DataTable.Head>
+					<tbody
+						aria-hidden={loadingRows || undefined}
+						className={loadingRows ? undefined : styles.poolRows}
 					>
-						<colgroup>
-							<col className={styles.poolColumn} />
-							<col className={styles.reserveColumn} />
-							<col className={styles.feeColumn} />
-							<col />
-							<col className={styles.actionColumn} />
-						</colgroup>
-						<DataTable.Head>
-							<DataTable.Cells
-								scope="col"
-								items={[
-									<DataTable.HeaderLabel>{t('pool')}</DataTable.HeaderLabel>,
-									<DataTable.HeaderLabel numeric>
-										{t('reserves')}
-									</DataTable.HeaderLabel>,
-									<DataTable.HeaderLabel numeric>
-										{t('swapFee')}
-									</DataTable.HeaderLabel>,
-									<DataTable.HeaderLabel numeric>
-										{t('yourShare')}
-									</DataTable.HeaderLabel>,
-									<VisuallyHidden.Root>{t('options')}</VisuallyHidden.Root>,
-								]}
+						{loadingRows &&
+							SwapPoolTokens.map((token) => <PoolPlaceholder key={token} />)}
+						{shown?.map((pool, index) => (
+							<PoolRow
+								key={pool.asset}
+								pool={pool}
+								hasAccount={!!account}
+								delayMs={index * poolStaggerMs}
+								onManage={() => navigate(`/liquidity/${pool.asset}${search}`)}
 							/>
-						</DataTable.Head>
-						<tbody
-							aria-hidden={loading || undefined}
-							className={loading ? undefined : styles.poolRows}
-						>
-							{loading &&
-								SwapPoolTokens.map((token) => <PoolPlaceholder key={token} />)}
-							{shown?.map((pool, index) => (
-								<PoolRow
-									key={pool.asset}
-									pool={pool}
-									hasAccount={!!account}
-									delayMs={index * rowStaggerMs}
-									onManage={() => navigate(`/liquidity/${pool.asset}${search}`)}
-								/>
-							))}
-						</tbody>
-					</DataTable.Root>
-					{shown?.length === 0 && (
-						<p className={styles.notice}>
-							{t(tab === 'positions' ? 'noPositions' : 'noPools')}
-						</p>
-					)}
-				</CardWrapper>
-			)}
-			{tab === 'pools' && (
-				<Suspense fallback={null}>
-					<ReserveHistory />
-				</Suspense>
-			)}
+						))}
+					</tbody>
+				</DataTable.Root>
+				{notice && <p className={styles.notice}>{notice}</p>}
+			</CardWrapper>
+			<Suspense fallback={null}>
+				<ReserveHistory assets={SwapPoolTokens} staggerMs={poolStaggerMs} />
+			</Suspense>
 		</>
 	)
 }
