@@ -63,7 +63,6 @@
 		"reserveChartLabel": "{{pair}}の日次準備金",
 		"reserveHistory": "準備金の履歴",
 		"reserveHistoryUnavailable": "準備金の履歴を読み込めませんでした。",
-		"reserveRangeDays": "{{count}}日",
 		"reserves": "準備金",
 		"resetSlippage": "スリッページを{{value}}%にリセット",
 		"retry": "再試行",

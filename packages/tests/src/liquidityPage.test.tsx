@@ -384,6 +384,42 @@ test('pool reserves use K and M with up to four decimal places and reveal exact 
 	expect(tooltip?.textContent).toContain('2,000.123456 USDT')
 })
 
+test('tiny positive pool shares show a threshold and reveal a nonzero percentage on focus', async () => {
+	vi.stubGlobal(
+		'ResizeObserver',
+		class {
+			observe = vi.fn()
+			unobserve = vi.fn()
+			disconnect = vi.fn()
+		},
+	)
+	await render()
+	const setSupply = (lpSupply: bigint) =>
+		act(async () => {
+			const market = snapshot(1n)
+			market.pools[0].lpSupply = lpSupply
+			mocked.listeners[0].onUpdate(market)
+		})
+	await setSupply(9_000_000n)
+	const share =
+		container.querySelector<HTMLTableRowElement>('tbody tr')!.cells[3]
+	const trigger = share.querySelector('button')!
+	expect(trigger.textContent).toBe('<0.0001%')
+	await act(async () => trigger.focus())
+	const tooltip = document.getElementById(
+		trigger.getAttribute('aria-describedby')!,
+	)
+	expect(tooltip?.textContent).toBe('0.0000111111%')
+
+	await setSupply(2n ** 128n - 1n)
+	expect(tooltip?.textContent).toBe(
+		'0.000000000000000000000000000000000000293873%',
+	)
+	await setSupply(1_000_000n)
+	expect(share.querySelector('button')).toBeNull()
+	expect(share.firstChild?.textContent).toBe('0.0001%')
+})
+
 test('the reserve charts show 30 days at each asset’s precision, with gaps for missing days', async () => {
 	mocked.account = null
 	const date = (daysAgo: number) =>
@@ -412,9 +448,9 @@ test('the reserve charts show 30 days at each asset’s precision, with gaps for
 		data: { liquidityReserves: snapshots },
 	})
 	await render()
+	await act(() => vi.dynamicImportSettled())
 	const charts = container.querySelector('section:has(article)')!
 	expect(mocked.useLiquidityReserves).toHaveBeenCalledWith(30)
-	expect(charts.textContent).toContain('reserveRangeDays 30')
 	expect(charts.textContent).not.toContain('reservesAsOf')
 	expect(charts.querySelector('button')).toBeNull()
 	expect(
@@ -462,6 +498,7 @@ test('the reserve charts show 30 days at each asset’s precision, with gaps for
 
 test('the positions checkbox filters only the pool rows without navigation or chart updates', async () => {
 	await render()
+	await act(() => vi.dynamicImportSettled())
 	const table = container.querySelector('table')!
 	const history = container.querySelector('section:has(article)')!
 	const cards = Array.from(history.querySelectorAll('article'))

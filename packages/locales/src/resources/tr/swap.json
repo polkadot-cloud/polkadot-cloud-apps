@@ -63,7 +63,6 @@
 		"reserveChartLabel": "{{pair}} günlük rezervleri",
 		"reserveHistory": "Rezerv geçmişi",
 		"reserveHistoryUnavailable": "Rezerv geçmişi yüklenemedi.",
-		"reserveRangeDays": "{{count}} gün",
 		"reserves": "Rezervler",
 		"resetSlippage": "Kaymayı %{{value}} olarak sıfırla",
 		"retry": "Tekrar dene",

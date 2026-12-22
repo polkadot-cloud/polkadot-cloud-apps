@@ -63,7 +63,6 @@
 		"reserveChartLabel": "Tägliche Reserven für {{pair}}",
 		"reserveHistory": "Verlauf der Reserven",
 		"reserveHistoryUnavailable": "Der Verlauf der Reserven konnte nicht geladen werden.",
-		"reserveRangeDays": "{{count}} Tage",
 		"reserves": "Reserven",
 		"resetSlippage": "Slippage auf {{value}} % zurücksetzen",
 		"retry": "Erneut versuchen",

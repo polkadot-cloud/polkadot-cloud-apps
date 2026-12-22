@@ -166,12 +166,9 @@ const ReserveHistory = ({
 
 	return (
 		<section className={styles.history} aria-labelledby={headingId}>
-			<div className={styles.heading}>
-				<h2 id={headingId}>{t('reserveHistory')}</h2>
-				<span className={styles.historyRange}>
-					{t('reserveRangeDays', { count: historyDays })}
-				</span>
-			</div>
+			<h2 className={styles.heading} id={headingId}>
+				{t('reserveHistory')}
+			</h2>
 			{loading ? (
 				<p className={poolStyles.notice} role="status">
 					{t('loadingReserveHistory')}

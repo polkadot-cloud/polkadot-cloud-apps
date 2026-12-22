@@ -63,7 +63,6 @@
 		"reserveChartLabel": "{{pair}}의 일별 보유 자산",
 		"reserveHistory": "보유 자산 기록",
 		"reserveHistoryUnavailable": "보유 자산 기록을 불러올 수 없습니다.",
-		"reserveRangeDays": "{{count}}일",
 		"reserves": "보유 자산",
 		"resetSlippage": "슬리피지를 {{value}}%로 초기화",
 		"retry": "다시 시도",

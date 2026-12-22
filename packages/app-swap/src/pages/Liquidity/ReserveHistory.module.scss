@@ -3,24 +3,17 @@
 }
 
 .heading,
+.cardHeader h3 {
+	margin: 0;
+	color: var(--text-primary);
+}
+
 .cardHeader {
 	display: flex;
 	flex-wrap: wrap;
 	justify-content: space-between;
 	gap: 0.9rem 1.5rem;
 	align-items: center;
-
-	h2,
-	h3 {
-		margin: 0;
-		color: var(--text-primary);
-	}
-}
-
-.historyRange {
-	color: var(--text-tertiary);
-	font-size: 0.95rem;
-	font-weight: 600;
 }
 
 .empty {

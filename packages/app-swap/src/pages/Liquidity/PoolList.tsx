@@ -20,6 +20,8 @@ import { formatUnits, percentage, tokenAmount } from '../../library/Swap'
 import styles from './index.module.scss'
 
 const reserveDisplayDecimals = 4
+// Retain six significant digits even for one LP token out of the maximum u128 supply.
+const shareTooltipDecimals = 44
 const poolStaggerMs = 60
 const ReserveHistory = lazy(() => import('./ReserveHistory'))
 
@@ -58,7 +60,7 @@ const PoolReserves = ({ pool }: { pool: AssetHubPool }) => (
 			className={classNames(
 				styles.tableValue,
 				styles.reserveValues,
-				styles.reserveTrigger,
+				styles.valueTooltip,
 			)}
 		>
 			<span className={styles.reserveAmount}>
@@ -73,6 +75,50 @@ const PoolReserves = ({ pool }: { pool: AssetHubPool }) => (
 	</Tooltip>
 )
 
+const PoolShare = ({
+	pool: { lpBalance, lpSupply },
+	hasAccount,
+}: {
+	pool: AssetHubPool
+	hasAccount: boolean
+}) => {
+	const { i18n } = useTranslation('swap')
+	const share =
+		hasAccount && lpSupply > 0n ? (lpBalance * PERMILL) / lpSupply : undefined
+	if (share !== 0n || lpBalance <= 0n) {
+		return (
+			<span className={styles.tableValue}>
+				{share === undefined ? '—' : percentage(Number(share))}
+			</span>
+		)
+	}
+
+	const ratio = formatUnits(
+		(lpBalance * 10n ** BigInt(shareTooltipDecimals)) / lpSupply,
+		shareTooltipDecimals,
+	)
+	const preciseShare = new Intl.NumberFormat(i18n.resolvedLanguage, {
+		style: 'percent',
+		maximumSignificantDigits: 6,
+		roundingMode: 'trunc',
+	}).format(ratio as `${number}`)
+
+	return (
+		<Tooltip container={getThemeElement() ?? undefined} text={preciseShare}>
+			<button
+				type="button"
+				className={classNames(
+					styles.tableValue,
+					styles.valueTooltip,
+					styles.shareTooltip,
+				)}
+			>
+				{`<${percentage(1)}`}
+			</button>
+		</Tooltip>
+	)
+}
+
 const PoolRow = ({
 	pool,
 	hasAccount,
@@ -86,10 +132,6 @@ const PoolRow = ({
 }) => {
 	const { t } = useTranslation('swap')
 	const position = liquidityPosition(pool)
-	const share =
-		hasAccount && pool.lpSupply > 0n
-			? percentage(Number((pool.lpBalance * PERMILL) / pool.lpSupply))
-			: '—'
 
 	return (
 		<DataTable.Row style={{ animationDelay: `${delayMs}ms` }}>
@@ -114,7 +156,7 @@ const PoolRow = ({
 				<span className={styles.tableValue}>{percentage(pool.fee)}</span>
 			</DataTable.Cell>
 			<DataTable.Cell>
-				<span className={styles.tableValue}>{share}</span>
+				<PoolShare pool={pool} hasAccount={hasAccount} />
 				{position && (
 					<small className={styles.tableDetail}>
 						{tokenAmount(position.asset, pool.asset)} {pool.asset} +{' '}

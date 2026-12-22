@@ -63,7 +63,6 @@
 		"reserveChartLabel": "Ежедневные резервы пары {{pair}}",
 		"reserveHistory": "История резервов",
 		"reserveHistoryUnavailable": "Не удалось загрузить историю резервов.",
-		"reserveRangeDays": "{{count}} дн.",
 		"reserves": "Резервы",
 		"resetSlippage": "Сбросить проскальзывание до {{value}}%",
 		"retry": "Повторить",

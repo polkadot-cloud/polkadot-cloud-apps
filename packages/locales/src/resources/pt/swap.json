@@ -63,7 +63,6 @@
 		"reserveChartLabel": "Reservas diárias de {{pair}}",
 		"reserveHistory": "Histórico de reservas",
 		"reserveHistoryUnavailable": "Não foi possível carregar o histórico de reservas.",
-		"reserveRangeDays": "{{count}} dias",
 		"reserves": "Reservas",
 		"resetSlippage": "Redefinir o deslizamento para {{value}}%",
 		"retry": "Tentar novamente",

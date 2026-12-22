@@ -63,7 +63,6 @@
 		"reserveChartLabel": "{{pair}} 的每日储备",
 		"reserveHistory": "储备历史",
 		"reserveHistoryUnavailable": "无法加载储备历史。",
-		"reserveRangeDays": "{{count}} 天",
 		"reserves": "储备",
 		"resetSlippage": "将滑点重置为 {{value}}%",
 		"retry": "重试",

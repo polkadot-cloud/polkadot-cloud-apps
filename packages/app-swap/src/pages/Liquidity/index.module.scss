@@ -171,7 +171,7 @@
 	line-height: 1.6rem;
 }
 
-.reserveTrigger {
+.valueTooltip {
 	max-width: 100%;
 	color: inherit;
 	cursor: help;
@@ -182,6 +182,11 @@
 		outline: 2px solid var(--accent-700);
 		outline-offset: 3px;
 	}
+}
+
+.shareTooltip {
+	text-decoration: underline dotted var(--text-tertiary);
+	text-underline-offset: 0.2em;
 }
 
 .reserveValues {
