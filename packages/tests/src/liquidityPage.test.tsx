@@ -15,7 +15,7 @@ import {
 import type { AssetHubMarket, ImportedAccount, StablecoinBalance } from 'types'
 import { afterEach, beforeEach, expect, test, vi } from 'vitest'
 import { Liquidity } from '../../app-swap/src/pages/Liquidity'
-import { getFeeTokenIcon } from '../../consts/src/stablecoins'
+import { getFeeTokenColor, getFeeTokenIcon } from '../../consts/src/stablecoins'
 import { SwapPoolTokens, swapAssetId } from '../../consts/src/swap'
 import type { LiquidityReserveSnapshot } from '../../plugin-staking-api/src'
 import type { LiquidityReservesBar } from '../../ui-graphs/src/graphs/LiquidityReservesBar'
@@ -390,6 +390,12 @@ test('the reserve charts show 30 days at each asset’s precision, with gaps for
 		subUTCDays(new Date(), daysAgo).toISOString().slice(0, 10)
 	const snapshots: LiquidityReserveSnapshot[] = [
 		{
+			date: date(5),
+			assetId: swapAssetId('dotUSD'),
+			reserveDot: '10000000000',
+			reserveAsset: '2500000',
+		},
+		{
 			date: date(29),
 			assetId: swapAssetId('USDC'),
 			reserveDot: '10000000001',
@@ -414,7 +420,12 @@ test('the reserve charts show 30 days at each asset’s precision, with gaps for
 	expect(
 		Array.from(charts.querySelectorAll('h3'), ({ textContent }) => textContent),
 	).toEqual(SwapPoolTokens.map((asset) => `DOT / ${asset}`))
-	expect(charts.querySelectorAll('[data-series]')).toHaveLength(2)
+	const canvases = Array.from(charts.querySelectorAll('canvas'))
+	expect(
+		canvases.map(({ dataset }) =>
+			JSON.parse(dataset.series!).map(({ color }: { color: string }) => color),
+		),
+	).toEqual(SwapPoolTokens.map((asset) => ['#626672', getFeeTokenColor(asset)]))
 	const usdt = charts.querySelector<HTMLElement>(
 		'[aria-label="reserveChartLabel DOT / USDT"]',
 	)!
@@ -446,7 +457,7 @@ test('the reserve charts show 30 days at each asset’s precision, with gaps for
 	).toEqual(['1.0000000001', '0'])
 	await click(positionsFilter())
 	expect(container.querySelector('section:has(article)')).toBe(charts)
-	expect(Array.from(charts.querySelectorAll('canvas'))).toEqual([usdt, usdc])
+	expect(Array.from(charts.querySelectorAll('canvas'))).toEqual(canvases)
 })
 
 test('the positions checkbox filters only the pool rows without navigation or chart updates', async () => {

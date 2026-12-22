@@ -16,6 +16,7 @@ ChartJS.register(BarElement, CategoryScale, LinearScale, Tooltip)
 interface ReserveSeries {
 	unit: string
 	color: string
+	borderColor?: string
 	values: (string | null)[]
 }
 
@@ -74,9 +75,11 @@ export const LiquidityReservesBar = ({
 			aria-label={label}
 			data={{
 				labels: dates,
-				datasets: series.map(({ unit, color, values }, index) => ({
+				datasets: series.map(({ unit, color, borderColor, values }, index) => ({
 					label: unit,
 					backgroundColor: color,
+					borderColor,
+					borderWidth: borderColor ? 1 : 0,
 					yAxisID: axes[index],
 					data: values.map((value) => (value === null ? null : Number(value))),
 					borderRadius: 4,

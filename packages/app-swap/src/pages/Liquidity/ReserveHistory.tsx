@@ -1,8 +1,9 @@
 // Copyright 2026 @polkadot-cloud/polkadot-cloud-apps authors & contributors
 // SPDX-License-Identifier: GPL-3.0-only
 
-import { getFeeTokenIcon } from 'consts/stablecoins'
+import { getFeeTokenColor, getFeeTokenIcon } from 'consts/stablecoins'
 import { swapAssetId } from 'consts/swap'
+import { getThemeElement } from 'hooks/useTheme'
 import { useThemeValues } from 'hooks/useThemeValues'
 import {
 	type LiquidityReserveSnapshot,
@@ -21,8 +22,6 @@ import poolStyles from './index.module.scss'
 import styles from './ReserveHistory.module.scss'
 
 const historyDays = 30
-const dotColor = '#009d78'
-const assetColor = '#7545ee'
 
 const PoolReserveHistory = ({
 	asset,
@@ -48,17 +47,37 @@ const PoolReserveHistory = ({
 	const daily = dates.map((date) => byDate.get(date))
 	const latest = daily.findLast((row) => row !== undefined)
 	const pair = `DOT / ${asset}`
+	const assetBorderColor =
+		asset === 'dotUSD' && getThemeElement()?.classList.contains('dark')
+			? getThemeValue('--gray-700')
+			: undefined
 	const amounts = [
-		{ unit: 'DOT', color: dotColor, key: 'reserveDot' },
-		{ unit: asset, color: assetColor, key: 'reserveAsset' },
+		{
+			unit: 'DOT',
+			color: getThemeValue('--gray-800') || '#626672',
+			borderColor: undefined,
+			key: 'reserveDot',
+		},
+		{
+			unit: asset,
+			color: getFeeTokenColor(asset),
+			borderColor: assetBorderColor,
+			key: 'reserveAsset',
+		},
 	] as const
 	const compact = new Intl.NumberFormat(locale, {
 		notation: 'compact',
 		maximumSignificantDigits: 5,
 	})
-	const toSeries = ({ unit, color, key }: (typeof amounts)[number]) => ({
+	const toSeries = ({
 		unit,
 		color,
+		borderColor,
+		key,
+	}: (typeof amounts)[number]) => ({
+		unit,
+		color,
+		borderColor,
 		values: daily.map((row) =>
 			row ? tokenAmount(BigInt(row[key]), unit) : null,
 		),
@@ -81,12 +100,19 @@ const PoolReserveHistory = ({
 				</div>
 				{latest && (
 					<dl className={styles.amounts}>
-						{amounts.map(({ unit, color, key }) => {
+						{amounts.map(({ unit, color, borderColor, key }) => {
 							const amount = tokenAmount(BigInt(latest[key]), unit)
 							return (
 								<div key={unit}>
 									<dt>
-										<span style={{ backgroundColor: color }} />
+										<span
+											style={{
+												backgroundColor: color,
+												border: borderColor
+													? `1px solid ${borderColor}`
+													: undefined,
+											}}
+										/>
 										{unit}
 									</dt>
 									<dd title={`${amount} ${unit}`}>
