@@ -8,6 +8,7 @@ import { SwapPoolTokens, swapDecimals } from 'consts/swap'
 import { liquidityPosition } from 'dedot-api/assetHub/math'
 import { getThemeElement } from 'hooks/useTheme'
 import { VisuallyHidden } from 'radix-ui'
+import { lazy, Suspense } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useLocation, useNavigate, useSearchParams } from 'react-router-dom'
 import type { AssetHubPool, ImportedAccount, SwapToken } from 'types'
@@ -21,6 +22,7 @@ import styles from './index.module.scss'
 
 const reserveDisplayDecimals = 4
 const rowStaggerMs = 60
+const ReserveHistory = lazy(() => import('./ReserveHistory'))
 
 const groupReserveAmount = (amount: string) =>
 	amount.replace(/^\d+/, (whole) => BigInt(whole).toLocaleString('en-US'))
@@ -273,6 +275,11 @@ export const PoolList = ({
 						</p>
 					)}
 				</CardWrapper>
+			)}
+			{tab === 'pools' && (
+				<Suspense fallback={null}>
+					<ReserveHistory />
+				</Suspense>
 			)}
 		</>
 	)

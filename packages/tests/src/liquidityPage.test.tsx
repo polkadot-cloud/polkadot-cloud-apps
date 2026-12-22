@@ -16,10 +16,14 @@ import type { AssetHubMarket, ImportedAccount, StablecoinBalance } from 'types'
 import { afterEach, beforeEach, expect, test, vi } from 'vitest'
 import { Liquidity } from '../../app-swap/src/pages/Liquidity'
 import { getFeeTokenIcon } from '../../consts/src/stablecoins'
-import { SwapPoolTokens } from '../../consts/src/swap'
+import { SwapPoolTokens, swapAssetId } from '../../consts/src/swap'
+import type { LiquidityReserveSnapshot } from '../../plugin-staking-api/src'
+import type { LiquidityReservesBar } from '../../ui-graphs/src/graphs/LiquidityReservesBar'
+import { subUTCDays } from '../../utils/src/datetime'
 
 const mocked = vi.hoisted(() => ({
 	serviceApi: { assetHub: { subscribeMarket: vi.fn() } },
+	useLiquidityReserves: vi.fn(),
 	account: {
 		address: 'first-account',
 		source: 'extension',
@@ -124,6 +128,22 @@ vi.mock('../../ui-app/src/AccountDropdown', () => ({
 	AccountDropdown: () => null,
 }))
 vi.mock('../../ui-app/src/SubmitTx', () => ({ SubmitTx: () => null }))
+vi.mock('../../plugin-staking-api/src/index', () => ({
+	useLiquidityReserves: mocked.useLiquidityReserves,
+}))
+vi.mock('../../ui-graphs/src/index.tsx', () => ({
+	LiquidityReservesBar: ({
+		label,
+		dates,
+		series,
+	}: Parameters<typeof LiquidityReservesBar>[0]) => (
+		<canvas
+			aria-label={label}
+			data-dates={JSON.stringify(dates)}
+			data-series={JSON.stringify(series)}
+		/>
+	),
+}))
 vi.mock('../../ui-core/src/base', async () => {
 	const { Row } = await import('../../ui-core/src/base/Page/Row')
 	const { DataTable } = await import('../../ui-core/src/base/DataTable')
@@ -137,8 +157,11 @@ vi.mock('../../ui-core/src/input', async () => {
 })
 vi.mock('react-i18next', () => ({
 	useTranslation: () => ({
-		t: (key: string, options?: { pair: string }) =>
-			options?.pair ? `${key} ${options.pair}` : key,
+		i18n: { resolvedLanguage: 'en' },
+		t: (key: string, options?: { pair?: string; count?: number }) => {
+			const value = options?.pair ?? options?.count
+			return value === undefined ? key : `${key} ${value}`
+		},
 	}),
 }))
 
@@ -189,6 +212,9 @@ const changeInput = (input: HTMLInputElement, value: string) =>
 beforeEach(() => {
 	vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true)
 	vi.clearAllMocks()
+	mocked.useLiquidityReserves.mockReturnValue({
+		data: { liquidityReserves: [] },
+	})
 	mocked.account = {
 		address: 'first-account',
 		source: 'extension',
@@ -351,6 +377,68 @@ test('pool reserves use K and M with up to four decimal places and reveal exact 
 	expect(tooltip?.getAttribute('role')).toBe('tooltip')
 	expect(tooltip?.textContent).toContain('1,287,830.1225779509 DOT')
 	expect(tooltip?.textContent).toContain('2,000.123456 USDT')
+})
+
+test('the pools tab charts paired UTC snapshots at each asset’s precision, with gaps for missing days', async () => {
+	mocked.account = null
+	const date = (daysAgo: number) =>
+		subUTCDays(new Date(), daysAgo).toISOString().slice(0, 10)
+	const snapshots: LiquidityReserveSnapshot[] = [
+		{
+			date: date(89),
+			assetId: swapAssetId('USDC'),
+			reserveDot: '10000000001',
+			reserveAsset: '0',
+		},
+		{
+			date: date(2),
+			assetId: swapAssetId('USDT'),
+			reserveDot: '12878301225779509',
+			reserveAsset: '2000123456',
+		},
+	]
+	mocked.useLiquidityReserves.mockReturnValue({
+		data: { liquidityReserves: snapshots },
+	})
+	await render()
+	const charts = container.querySelector('section:has(article)')!
+	expect(mocked.useLiquidityReserves).toHaveBeenCalledWith(90)
+	expect(
+		Array.from(charts.querySelectorAll('h3'), ({ textContent }) => textContent),
+	).toEqual(SwapPoolTokens.map((asset) => `DOT / ${asset}`))
+	expect(charts.querySelectorAll('[data-series]')).toHaveLength(1)
+	const usdt = charts.querySelector<HTMLElement>(
+		'[aria-label="reserveChartLabel DOT / USDT"]',
+	)!
+	const usdtSeries = JSON.parse(usdt.dataset.series!)
+	expect(JSON.parse(usdt.dataset.dates!).slice(-3)).toEqual([
+		date(2),
+		date(1),
+		date(0),
+	])
+	expect(usdtSeries.map(({ unit }: { unit: string }) => unit)).toEqual([
+		'DOT',
+		'USDT',
+	])
+	expect(
+		usdtSeries.map(({ values }: { values: string[] }) => values.slice(-3)),
+	).toEqual([
+		['1287830.1225779509', null, null],
+		['2000.123456', null, null],
+	])
+
+	await click(button('reserveRangeDays 90'))
+	const usdc = charts.querySelector<HTMLElement>(
+		'[aria-label="reserveChartLabel DOT / USDC"]',
+	)!
+	expect(JSON.parse(usdc.dataset.dates!)).toHaveLength(90)
+	expect(
+		JSON.parse(usdc.dataset.series!).map(
+			({ values }: { values: string[] }) => values[0],
+		),
+	).toEqual(['1.0000000001', '0'])
+	await click(button('yourPositions'))
+	expect(container.contains(charts)).toBe(false)
 })
 
 test('a direct pool URL and browser back navigation work', async () => {
