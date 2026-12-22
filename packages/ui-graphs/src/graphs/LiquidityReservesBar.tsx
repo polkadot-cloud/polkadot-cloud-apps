@@ -13,7 +13,7 @@ import { Bar } from 'react-chartjs-2'
 
 ChartJS.register(BarElement, CategoryScale, LinearScale, Tooltip)
 
-interface ReserveSeries {
+export interface ReserveSeries {
 	unit: string
 	color: string
 	borderColor?: string
@@ -95,6 +95,7 @@ export const LiquidityReservesBar = ({
 				plugins: {
 					legend: { display: false },
 					tooltip: {
+						filter: ({ raw }) => raw !== null,
 						callbacks: {
 							title: ([item]) =>
 								item ? tooltipDate.format(new Date(item.label)) : '',

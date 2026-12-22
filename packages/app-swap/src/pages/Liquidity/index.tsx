@@ -16,6 +16,7 @@ import { ExchangeNotice } from '../../library/ExchangeNotice'
 import classes from './index.module.scss'
 import { LiquidityEditor } from './LiquidityEditor'
 import { PoolList } from './PoolList'
+import { ReserveHistory } from './ReserveHistory'
 
 export const Liquidity = () => {
 	const { t } = useTranslation(['swap', 'app'])
@@ -47,13 +48,16 @@ export const Liquidity = () => {
 	let content
 	if (!selected) {
 		content = (
-			<PoolList
-				pools={market?.pools}
-				loading={loading}
-				account={account}
-				positionsOnly={positionsOnly}
-				onPositionsOnlyChange={setPositionsOnly}
-			/>
+			<>
+				<PoolList
+					pools={market?.pools}
+					loading={loading}
+					hasAccount={!!account}
+					positionsOnly={positionsOnly}
+					onPositionsOnlyChange={setPositionsOnly}
+				/>
+				<ReserveHistory />
+			</>
 		)
 	} else if (loading) {
 		content = (

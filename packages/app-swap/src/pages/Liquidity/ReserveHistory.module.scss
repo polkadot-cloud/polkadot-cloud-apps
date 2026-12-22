@@ -1,11 +1,18 @@
 .history {
 	margin-block-start: 2.25rem;
+	padding-block-end: 3rem;
 }
 
-.heading,
-.cardHeader h3 {
-	margin: 0;
-	color: var(--text-primary);
+.history .placeholder {
+	display: block;
+	width: 100%;
+	height: 12rem;
+	margin-block-start: 1.4rem;
+	border-radius: 1.1rem;
+
+	@media (prefers-reduced-motion: reduce) {
+		animation: none;
+	}
 }
 
 .cardHeader {
@@ -32,7 +39,7 @@
 		display: flex;
 		gap: 0.45rem;
 		align-items: center;
-		color: var(--text-secondary);
+		color: var(--gray-900);
 		font-size: 0.95rem;
 		font-weight: 600;
 	}
@@ -40,24 +47,21 @@
 	span {
 		width: 0.65rem;
 		height: 0.65rem;
+		border: 1px solid transparent;
 		border-radius: 50%;
 	}
 
 	dd {
 		margin: 0.2rem 0 0;
-		color: var(--text-primary);
+		color: var(--gray-1000);
 		font-size: 1.4rem;
 		font-weight: 650;
 		font-variant-numeric: tabular-nums;
 	}
 }
 
-.chartScroll {
-	margin-block-start: 1.25rem;
-	overflow-x: auto;
-}
-
 .chart {
 	position: relative;
+	margin-block-start: 1.25rem;
 	height: 15rem;
 }

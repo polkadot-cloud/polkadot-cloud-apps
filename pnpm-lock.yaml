@@ -581,6 +581,9 @@ importers:
       consts:
         specifier: workspace:*
         version: link:../consts
+      data-gate:
+        specifier: workspace:*
+        version: link:../data-gate
       dedot:
         specifier: ^1.4.0
         version: 1.4.0(typescript@7.0.2)
@@ -602,9 +605,6 @@ importers:
       motion:
         specifier: 12.23.24
         version: 12.23.24(@emotion/is-prop-valid@1.4.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      plugin-staking-api:
-        specifier: workspace:*
-        version: link:../plugin-staking-api
       qrcode-generator:
         specifier: 1.5.0
         version: 1.5.0

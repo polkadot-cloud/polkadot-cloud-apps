@@ -4,6 +4,7 @@
 import { ConnectProvider } from '@polkadot-cloud/connect'
 import { LedgerAdaptor } from '@polkadot-cloud/connect-ledger'
 import { SwapDappName } from 'consts'
+import { DataGateProvider } from 'data-gate'
 import { Tooltip } from 'radix-ui'
 import { HashRouter } from 'react-router-dom'
 import { OverlayProvider } from 'ui-overlay'
@@ -22,7 +23,9 @@ export const Providers = () => (
 		<HashRouter basename="/">
 			<OverlayProvider>
 				<Tooltip.Provider>
-					<ThemedRouter />
+					<DataGateProvider>
+						<ThemedRouter />
+					</DataGateProvider>
 				</Tooltip.Provider>
 			</OverlayProvider>
 		</HashRouter>

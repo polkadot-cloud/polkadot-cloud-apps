@@ -2,8 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 
 import { gql } from '@apollo/client'
-import { useQuery } from '@apollo/client/react'
-import { client } from '../Client'
+import { type FetchQueryOptions, fetchQuery } from './generic'
 
 export interface LiquidityReserveSnapshot {
 	date: string
@@ -23,9 +22,13 @@ const QUERY = gql`
   }
 `
 
-export const useLiquidityReserves = (days: number) =>
-	useQuery<{ liquidityReserves: LiquidityReserveSnapshot[] }>(QUERY, {
-		client,
-		variables: { days },
-		fetchPolicy: 'cache-first',
-	})
+export const fetchLiquidityReserves = (
+	days: number,
+	options?: FetchQueryOptions,
+) =>
+	fetchQuery<{ liquidityReserves: LiquidityReserveSnapshot[] }>(
+		QUERY,
+		{ days },
+		{ liquidityReserves: [] },
+		options,
+	)

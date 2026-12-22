@@ -74,11 +74,6 @@
 	justify-content: space-between;
 	gap: 0.5rem 1rem;
 	padding: 0.5rem var(--data-table-cell-edge-padding) 0;
-
-	h2 {
-		margin: 0;
-		color: var(--text-primary);
-	}
 }
 
 .positionsFilter {
@@ -86,7 +81,7 @@
 	align-items: center;
 	gap: 0.5rem;
 	min-height: 2rem;
-	color: var(--text-secondary);
+	color: var(--gray-900);
 	font-weight: 600;
 	cursor: pointer;
 
@@ -97,6 +92,11 @@
 		margin: 0;
 		accent-color: var(--accent-700);
 		cursor: pointer;
+
+		&:focus-visible {
+			outline: 2px solid var(--accent-700);
+			outline-offset: 3px;
+		}
 	}
 }
 
@@ -202,6 +202,7 @@
 			margin-block-start: 0.3rem;
 			padding-block-start: 0.3rem;
 			border-block-start: 1px dashed var(--gray-500);
+			color: var(--text-tertiary);
 		}
 
 		> img,
@@ -215,10 +216,6 @@
 
 .reserveAmount {
 	display: block;
-}
-
-.reserveAsset {
-	color: var(--text-tertiary);
 }
 
 .manage {

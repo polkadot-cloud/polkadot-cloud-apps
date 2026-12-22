@@ -8,72 +8,78 @@ import { SwapPoolTokens, swapDecimals } from 'consts/swap'
 import { liquidityPosition } from 'dedot-api/assetHub/math'
 import { getThemeElement } from 'hooks/useTheme'
 import { VisuallyHidden } from 'radix-ui'
-import { lazy, Suspense } from 'react'
+import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useLocation, useNavigate } from 'react-router-dom'
-import type { AssetHubPool, ImportedAccount, SwapToken } from 'types'
+import type { AssetHubPool, SwapToken } from 'types'
 import { CardWrapper } from 'ui-app/Card'
 import { ButtonSecondary } from 'ui-buttons'
 import { DataTable, Loader, Tooltip } from 'ui-core/base'
 import { formatCompactNumber } from 'utils'
 import { formatUnits, percentage, tokenAmount } from '../../library/Swap'
 import styles from './index.module.scss'
+import { PoolIdentity, poolStaggerMs } from './PoolIdentity'
 
 const reserveDisplayDecimals = 4
 // Retain six significant digits even for one LP token out of the maximum u128 supply.
 const shareTooltipDecimals = 44
-const poolStaggerMs = 60
-const ReserveHistory = lazy(() => import('./ReserveHistory'))
 
-const groupReserveAmount = (amount: string) =>
-	amount.replace(/^\d+/, (whole) => BigInt(whole).toLocaleString('en-US'))
+const exactReserve = new Intl.NumberFormat('en-US', {
+	maximumFractionDigits: 20,
+})
 
-const formatReserve = (amount: bigint, token: SwapToken) => {
+const reserveValue = (amount: bigint, token: SwapToken) => {
+	const value = tokenAmount(amount, token)
 	const scale = 10n ** BigInt(swapDecimals(token) - reserveDisplayDecimals)
-	if (amount > 0n && amount < scale) {
-		return `<${formatUnits(1n, reserveDisplayDecimals)}`
-	}
-	return formatCompactNumber(
-		Number(tokenAmount(amount, token)),
-		'en-US',
-		reserveDisplayDecimals,
-	)
+	const compact =
+		amount > 0n && amount < scale
+			? `<${formatUnits(1n, reserveDisplayDecimals)}`
+			: formatCompactNumber(Number(value), 'en-US', reserveDisplayDecimals)
+	return { token, compact, exact: exactReserve.format(value as `${number}`) }
 }
 
-const PoolReserves = ({ pool }: { pool: AssetHubPool }) => (
-	<Tooltip
-		container={getThemeElement() ?? undefined}
-		text={
-			<>
-				<span className={styles.reserveAmount}>
-					{groupReserveAmount(tokenAmount(pool.reserveDot, 'DOT'))} DOT
-				</span>
-				<span className={styles.reserveAmount}>
-					{groupReserveAmount(tokenAmount(pool.reserveAsset, pool.asset))}{' '}
-					{pool.asset}
-				</span>
-			</>
-		}
-	>
+const ValueTooltip = ({
+	text,
+	children,
+	className,
+}: {
+	text: ReactNode
+	children: ReactNode
+	className: string
+}) => (
+	<Tooltip container={getThemeElement() ?? undefined} text={text}>
 		<button
 			type="button"
-			className={classNames(
-				styles.tableValue,
-				styles.reserveValues,
-				styles.valueTooltip,
-			)}
+			className={classNames(styles.tableValue, styles.valueTooltip, className)}
 		>
-			<span className={styles.reserveAmount}>
-				<img src={getFeeTokenIcon('DOT')} alt="DOT" />
-				<span>{formatReserve(pool.reserveDot, 'DOT')}</span>
-			</span>
-			<span className={classNames(styles.reserveAmount, styles.reserveAsset)}>
-				<img src={getFeeTokenIcon(pool.asset)} alt={pool.asset} />
-				<span>{formatReserve(pool.reserveAsset, pool.asset)}</span>
-			</span>
+			{children}
 		</button>
 	</Tooltip>
 )
+
+const PoolReserves = ({ pool }: { pool: AssetHubPool }) => {
+	const reserves = [
+		reserveValue(pool.reserveDot, 'DOT'),
+		reserveValue(pool.reserveAsset, pool.asset),
+	]
+	return (
+		<ValueTooltip
+			className={styles.reserveValues}
+			text={reserves.map(({ token, exact }) => (
+				<span key={token} className={styles.reserveAmount}>
+					{exact} {token}
+				</span>
+			))}
+		>
+			{reserves.map(({ token, compact }) => (
+				<span key={token} className={styles.reserveAmount}>
+					<img src={getFeeTokenIcon(token)} alt={token} />
+					<span>{compact}</span>
+				</span>
+			))}
+		</ValueTooltip>
+	)
+}
 
 const PoolShare = ({
 	pool: { lpBalance, lpSupply },
@@ -83,13 +89,14 @@ const PoolShare = ({
 	hasAccount: boolean
 }) => {
 	const { i18n } = useTranslation('swap')
-	const share =
-		hasAccount && lpSupply > 0n ? (lpBalance * PERMILL) / lpSupply : undefined
-	if (share !== 0n || lpBalance <= 0n) {
+	if (!hasAccount || lpSupply <= 0n) {
+		return <span className={styles.tableValue}>—</span>
+	}
+
+	const share = (lpBalance * PERMILL) / lpSupply
+	if (share > 0n || lpBalance === 0n) {
 		return (
-			<span className={styles.tableValue}>
-				{share === undefined ? '—' : percentage(Number(share))}
-			</span>
+			<span className={styles.tableValue}>{percentage(Number(share))}</span>
 		)
 	}
 
@@ -104,18 +111,9 @@ const PoolShare = ({
 	}).format(ratio as `${number}`)
 
 	return (
-		<Tooltip container={getThemeElement() ?? undefined} text={preciseShare}>
-			<button
-				type="button"
-				className={classNames(
-					styles.tableValue,
-					styles.valueTooltip,
-					styles.shareTooltip,
-				)}
-			>
-				{`<${percentage(1)}`}
-			</button>
-		</Tooltip>
+		<ValueTooltip text={preciseShare} className={styles.shareTooltip}>
+			{`<${percentage(1)}`}
+		</ValueTooltip>
 	)
 }
 
@@ -131,23 +129,19 @@ const PoolRow = ({
 	onManage: () => void
 }) => {
 	const { t } = useTranslation('swap')
-	const position = liquidityPosition(pool)
+	const position = hasAccount && liquidityPosition(pool)
 
 	return (
 		<DataTable.Row style={{ animationDelay: `${delayMs}ms` }}>
 			<DataTable.Cell scope="row">
-				<div className={styles.poolIdentity}>
-					<span className={styles.poolIcons} aria-hidden="true">
-						<img src={getFeeTokenIcon('DOT')} alt="" />
-						<img src={getFeeTokenIcon(pool.asset)} alt="" />
-					</span>
+				<PoolIdentity asset={pool.asset}>
 					<div>
 						<DataTable.Label>DOT / {pool.asset}</DataTable.Label>
 						<small className={styles.tableDetail}>
 							{t('lpToken')} #{pool.lpToken}
 						</small>
 					</div>
-				</div>
+				</PoolIdentity>
 			</DataTable.Cell>
 			<DataTable.Cell>
 				<PoolReserves pool={pool} />
@@ -216,24 +210,24 @@ const PoolPlaceholder = () => (
 export const PoolList = ({
 	pools,
 	loading,
-	account,
+	hasAccount,
 	positionsOnly,
 	onPositionsOnlyChange,
 }: {
 	pools?: AssetHubPool[]
 	loading: boolean
-	account: ImportedAccount | null
+	hasAccount: boolean
 	positionsOnly: boolean
 	onPositionsOnlyChange: (checked: boolean) => void
 }) => {
 	const { t } = useTranslation('swap')
 	const navigate = useNavigate()
 	const { search } = useLocation()
-	const needsAccount = positionsOnly && !account
+	const needsAccount = positionsOnly && !hasAccount
 	const loadingRows = loading && !needsAccount
-	const shown = needsAccount
-		? []
-		: pools?.filter((pool) => !positionsOnly || pool.lpBalance > 0n)
+	const shown = positionsOnly
+		? pools?.filter((pool) => hasAccount && pool.lpBalance > 0n)
+		: pools
 	const notice = needsAccount
 		? t('selectAccountForPositions')
 		: shown?.length === 0
@@ -299,7 +293,7 @@ export const PoolList = ({
 							<PoolRow
 								key={pool.asset}
 								pool={pool}
-								hasAccount={!!account}
+								hasAccount={hasAccount}
 								delayMs={index * poolStaggerMs}
 								onManage={() => navigate(`/liquidity/${pool.asset}${search}`)}
 							/>
@@ -308,9 +302,6 @@ export const PoolList = ({
 				</DataTable.Root>
 				{notice && <p className={styles.notice}>{notice}</p>}
 			</CardWrapper>
-			<Suspense fallback={null}>
-				<ReserveHistory assets={SwapPoolTokens} staggerMs={poolStaggerMs} />
-			</Suspense>
 		</>
 	)
 }
