@@ -4,6 +4,10 @@
 export { useEraNominatorCount } from './eraNominatorCount'
 export { useNodeEraStakers } from './eraStakers/node'
 export { useHasEraBacking } from './hasEraBacking'
+export {
+	type LiquidityReserveHistory,
+	useLiquidityReserves,
+} from './liquidityReserves'
 export { useNominationStatus } from './nominationStatus'
 export { useNomineeStatuses } from './nomineeStatuses'
 export { DataGateProvider } from './provider'

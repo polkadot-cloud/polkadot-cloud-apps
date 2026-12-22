@@ -6,6 +6,7 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { useActiveAccount, useImportedAccounts } from '@polkadot-cloud/connect'
 import { SwapPoolTokens } from 'consts/swap'
 import { useQuoteExpired } from 'hooks/useQuoteExpired'
+import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, Navigate, useLocation, useParams } from 'react-router-dom'
 import { Page } from 'ui-core/base'
@@ -15,6 +16,7 @@ import { ExchangeNotice } from '../../library/ExchangeNotice'
 import classes from './index.module.scss'
 import { LiquidityEditor } from './LiquidityEditor'
 import { PoolList } from './PoolList'
+import { ReserveHistory } from './ReserveHistory'
 
 export const Liquidity = () => {
 	const { t } = useTranslation(['swap', 'app'])
@@ -25,6 +27,9 @@ export const Liquidity = () => {
 	const expired = useQuoteExpired(market?.fetchedAt)
 	const { asset } = useParams<{ asset: string }>()
 	const { search } = useLocation()
+	const [positionsOnly, setPositionsOnly] = useState(
+		() => new URLSearchParams(search).get('tab') === 'positions',
+	)
 	const selected = SwapPoolTokens.find((token) => token === asset)
 	const home = `/liquidity${search}`
 	const loading = !market && !error
@@ -43,7 +48,16 @@ export const Liquidity = () => {
 	let content
 	if (!selected) {
 		content = (
-			<PoolList pools={market?.pools} loading={loading} account={account} />
+			<>
+				<PoolList
+					pools={market?.pools}
+					loading={loading}
+					hasAccount={!!account}
+					positionsOnly={positionsOnly}
+					onPositionsOnlyChange={setPositionsOnly}
+				/>
+				<ReserveHistory />
+			</>
 		)
 	} else if (loading) {
 		content = (

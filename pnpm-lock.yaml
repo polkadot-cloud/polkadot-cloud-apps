@@ -581,6 +581,9 @@ importers:
       consts:
         specifier: workspace:*
         version: link:../consts
+      data-gate:
+        specifier: workspace:*
+        version: link:../data-gate
       dedot:
         specifier: ^1.4.0
         version: 1.4.0(typescript@7.0.2)
@@ -650,6 +653,9 @@ importers:
       ui-core:
         specifier: workspace:*
         version: link:../ui-core
+      ui-graphs:
+        specifier: workspace:*
+        version: link:../ui-graphs
       ui-modals:
         specifier: workspace:*
         version: link:../ui-modals
