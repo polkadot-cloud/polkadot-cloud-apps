@@ -14,7 +14,7 @@
 		"./assetHub/math": "./src/assetHub/math.ts"
 	},
 	"dependencies": {
-		"@dedot/chaintypes": "^0.347.0",
+		"@dedot/chaintypes": "^0.351.0",
 		"@paraspell/sdk-dedot": "14.7.0",
 		"@polkadot-cloud/connect-core": "^2.0.0",
 		"@polkadot-cloud/connect-proxies": "^1.0.0",
