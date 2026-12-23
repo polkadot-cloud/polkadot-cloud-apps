@@ -16,7 +16,6 @@ const lazyOverlayComponents = <
 const modals = lazyOverlayComponents({
 	CloudApps: () => import('ui-modals/CloudApps'),
 	Accounts: () => import('ui-modals/Accounts'),
-	DiscordSupport: () => import('ui-modals/DiscordSupport'),
 	ExternalAccounts: () => import('ui-modals/ExternalAccounts'),
 	ImportAccounts: () => import('ui-modals/ImportAccounts'),
 	MailSupport: () => import('ui-modals/MailSupport'),
