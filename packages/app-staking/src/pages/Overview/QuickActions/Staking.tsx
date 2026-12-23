@@ -25,7 +25,7 @@ export const Staking = ({ bondFor, isValidator }: StakingProps) => {
 	const actions: ButtonQuickActionProps[] = []
 
 	if (isValidator) {
-		// Email and Discord are always available in the quick actions footer.
+		// Email is always available in the quick actions footer.
 		actions.push(
 			baseQuickActions.send,
 			getBondQuickAction('nominator'),

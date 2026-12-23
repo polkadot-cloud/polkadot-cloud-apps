@@ -5,6 +5,7 @@ import {
 	faCloud,
 	faCog,
 	faDollarSign,
+	faEnvelope,
 	faGlobe,
 	faInfo,
 	faMoon,
@@ -18,8 +19,6 @@ import {
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { useActiveAccount } from '@polkadot-cloud/connect'
 import { capitalizeFirstLetter } from '@polkadot-cloud/utils'
-import DiscordSVG from 'assets/brands/discord.svg?react'
-import EnvelopeSVG from 'assets/icons/envelope.svg?react'
 import { getRelayChainData } from 'consts/util/chains'
 import { useBalances } from 'hooks/useBalances'
 import { useCurrency } from 'hooks/useCurrency'
@@ -232,36 +231,14 @@ export const MenuPopover = ({
 					}}
 				/>
 			)}
-			<MenuItem>
-				<button
-					type="button"
-					onClick={() => {
-						setOpen(false)
-						openModal({ key: 'DiscordSupport', size: 'sm' })
-					}}
-				>
-					<div>
-						<DiscordSVG width="1em" height="1.1em" />
-					</div>
-					<div>
-						<h3>Discord</h3>
-					</div>
-				</button>
-				<button
-					type="button"
-					onClick={() => {
-						setOpen(false)
-						openModal({ key: 'MailSupport', size: 'sm' })
-					}}
-				>
-					<div>
-						<EnvelopeSVG width="1em" height="1em" />
-					</div>
-					<div>
-						<h3>{t('email', { ns: 'app' })}</h3>
-					</div>
-				</button>
-			</MenuItem>
+			<DefaultButton
+				text={t('email', { ns: 'app' })}
+				iconLeft={faEnvelope}
+				onClick={() => {
+					setOpen(false)
+					openModal({ key: 'MailSupport', size: 'sm' })
+				}}
+			/>
 			<DefaultButton
 				text={t('cloudApps.title', { ns: 'modals' })}
 				iconLeft={faCloud}
