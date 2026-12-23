@@ -893,8 +893,8 @@ importers:
         specifier: ^7.8.2
         version: 7.8.2
       smoldot:
-        specifier: ^3.10.0
-        version: 3.10.0
+        specifier: ^3.10.1
+        version: 3.10.1
       utils:
         specifier: workspace:*
         version: link:../utils
@@ -1086,8 +1086,8 @@ importers:
         specifier: ^1.4.0
         version: 1.4.0(typescript@7.0.2)
       smoldot:
-        specifier: ^3.10.0
-        version: 3.10.0
+        specifier: ^3.10.1
+        version: 3.10.1
     devDependencies:
       tsx:
         specifier: ^4.23.16
@@ -4838,8 +4838,8 @@ packages:
   smoldot@2.0.40:
     resolution: {integrity: sha512-h6XC/kKDLdZBBTI0X8y4ZxmaZ2KYVVB0+5isCQm6j26ljeNjHZUDOV+hf8VyoE23+jg00wrxNJ2IVcIAURxwtg==}
 
-  smoldot@3.10.0:
-    resolution: {integrity: sha512-dM3qiTIbnyWv+tuqpZUXCtPbEnqE3hEDdNqaxQpsWhTM7BSMZxnN5VZ+CQ54iApXkP7nBWRXGPb6EPWRiT1fdw==}
+  smoldot@3.10.1:
+    resolution: {integrity: sha512-Ul+W1O0BCHqsCgAcuaeTqD8gYdSPKPYWjKf31Lv3jRmQvhq3bIzH1bqdTZT58v90tRhtb1Y1wYkokIEBOY6TwQ==}
 
   snake-case@3.0.4:
     resolution: {integrity: sha512-LAOh4z89bGQvl9pFfNF8V146i7o7/CqFPbqzYgP+yYzDIDeS9HaNFtXABamRW+AQzEVODcvE79ljJ+8a9YSdMg==}
@@ -8344,7 +8344,7 @@ snapshots:
       - bufferutil
       - utf-8-validate
 
-  smoldot@3.10.0:
+  smoldot@3.10.1:
     dependencies:
       ws: 8.22.0
     transitivePeerDependencies:
