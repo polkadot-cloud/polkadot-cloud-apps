@@ -227,16 +227,16 @@ importers:
         version: 1.109.0
       stylelint:
         specifier: ^17.16.0
-        version: 17.16.0(supports-color@10.2.2)(typescript@7.0.2)
+        version: 17.16.0(supports-color@10.2.2)(typescript@7.1.2)
       stylelint-config-standard-scss:
         specifier: ^17.0.0
-        version: 17.0.0(postcss@8.5.35)(stylelint@17.16.0(supports-color@10.2.2)(typescript@7.0.2))
+        version: 17.0.0(postcss@8.5.35)(stylelint@17.16.0(supports-color@10.2.2)(typescript@7.1.2))
       stylelint-order:
         specifier: ^9.0.0
-        version: 9.0.0(stylelint@17.16.0(supports-color@10.2.2)(typescript@7.0.2))
+        version: 9.0.0(stylelint@17.16.0(supports-color@10.2.2)(typescript@7.1.2))
       typescript:
-        specifier: ^7.0.2
-        version: 7.0.2
+        specifier: ^7.1.2
+        version: 7.1.2
       vite:
         specifier: 8.4.4
         version: 8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(sass@1.109.0)(tsx@4.23.16)
@@ -251,19 +251,19 @@ importers:
         version: 3.5.0(@fortawesome/fontawesome-svg-core@7.3.1)(react@19.3.1)
       '@polkadot-cloud/connect':
         specifier: ^2.0.0
-        version: 2.0.0(dedot@1.4.0(typescript@7.0.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rxjs@7.8.2)
+        version: 2.0.0(dedot@1.4.0(typescript@7.1.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rxjs@7.8.2)
       '@polkadot-cloud/connect-core':
         specifier: ^2.0.0
-        version: 2.0.0(dedot@1.4.0(typescript@7.0.2))(rxjs@7.8.2)
+        version: 2.0.0(dedot@1.4.0(typescript@7.1.2))(rxjs@7.8.2)
       '@polkadot-cloud/connect-ledger':
         specifier: ^2.0.0
-        version: 2.0.0(@polkadot-cloud/connect-core@2.0.0(dedot@1.4.0(typescript@7.0.2))(rxjs@7.8.2))(@polkadot-cloud/connect@2.0.0(dedot@1.4.0(typescript@7.0.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rxjs@7.8.2))(dedot@1.4.0(typescript@7.0.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        version: 2.0.0(@polkadot-cloud/connect-core@2.0.0(dedot@1.4.0(typescript@7.1.2))(rxjs@7.8.2))(@polkadot-cloud/connect@2.0.0(dedot@1.4.0(typescript@7.1.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rxjs@7.8.2))(dedot@1.4.0(typescript@7.1.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@polkadot-cloud/connect-proxies':
         specifier: ^1.0.0
-        version: 1.0.0(@polkadot-cloud/connect@2.0.0(dedot@1.4.0(typescript@7.0.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rxjs@7.8.2))(dedot@1.4.0(typescript@7.0.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rxjs@7.8.2)
+        version: 1.0.0(@polkadot-cloud/connect@2.0.0(dedot@1.4.0(typescript@7.1.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rxjs@7.8.2))(dedot@1.4.0(typescript@7.1.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rxjs@7.8.2)
       '@polkadot-cloud/ui':
         specifier: ^1.0.0
-        version: 1.0.0(dedot@1.4.0(typescript@7.0.2))(react@19.3.1)
+        version: 1.0.0(dedot@1.4.0(typescript@7.1.2))(react@19.3.1)
       app-staking:
         specifier: workspace:*
         version: link:../app-staking
@@ -305,7 +305,7 @@ importers:
         version: 3.2.0(react@19.3.1)
       react-i18next:
         specifier: ^18.0.4
-        version: 18.0.4(@types/react@19.3.3)(i18next@27.2.12(typescript@7.0.2))(react@19.3.1)(typescript@7.0.2)
+        version: 18.0.4(@types/react@19.3.3)(i18next@27.2.12(typescript@7.1.2))(react@19.3.1)(typescript@7.1.2)
       react-router-dom:
         specifier: ^7.18.8
         version: 7.18.8(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -335,17 +335,17 @@ importers:
         specifier: workspace:*
         version: link:../types
       typescript:
-        specifier: ^7.0.2
-        version: 7.0.2
+        specifier: ^7.1.2
+        version: 7.1.2
       vite:
         specifier: 8.4.4
         version: 8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(sass@1.109.0)(tsx@4.23.16)
       vite-plugin-checker:
         specifier: ^1.1.0
-        version: 1.1.0(@biomejs/biome@2.6.11)(meow@14.1.0)(stylelint@17.16.0(supports-color@10.2.2)(typescript@7.0.2))(typescript@7.0.2)(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(sass@1.109.0)(tsx@4.23.16))
+        version: 1.1.0(@biomejs/biome@2.6.11)(meow@14.1.0)(stylelint@17.16.0(supports-color@10.2.2)(typescript@7.1.2))(typescript@7.1.2)(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(sass@1.109.0)(tsx@4.23.16))
       vite-plugin-svgr:
         specifier: ^5.2.0
-        version: 5.2.0(supports-color@10.2.2)(typescript@7.0.2)(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(sass@1.109.0)(tsx@4.23.16))
+        version: 5.2.0(supports-color@10.2.2)(typescript@7.1.2)(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(sass@1.109.0)(tsx@4.23.16))
       vite-shared:
         specifier: workspace:*
         version: link:../vite-shared
@@ -369,25 +369,25 @@ importers:
         version: 3.5.0(@fortawesome/fontawesome-svg-core@7.3.1)(react@19.3.1)
       '@polkadot-cloud/connect':
         specifier: ^2.0.0
-        version: 2.0.0(dedot@1.4.0(typescript@7.0.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rxjs@7.8.2)
+        version: 2.0.0(dedot@1.4.0(typescript@7.1.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rxjs@7.8.2)
       '@polkadot-cloud/connect-core':
         specifier: ^2.0.0
-        version: 2.0.0(dedot@1.4.0(typescript@7.0.2))(rxjs@7.8.2)
+        version: 2.0.0(dedot@1.4.0(typescript@7.1.2))(rxjs@7.8.2)
       '@polkadot-cloud/connect-ledger':
         specifier: ^2.0.0
-        version: 2.0.0(@polkadot-cloud/connect-core@2.0.0(dedot@1.4.0(typescript@7.0.2))(rxjs@7.8.2))(@polkadot-cloud/connect@2.0.0(dedot@1.4.0(typescript@7.0.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rxjs@7.8.2))(dedot@1.4.0(typescript@7.0.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        version: 2.0.0(@polkadot-cloud/connect-core@2.0.0(dedot@1.4.0(typescript@7.1.2))(rxjs@7.8.2))(@polkadot-cloud/connect@2.0.0(dedot@1.4.0(typescript@7.1.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rxjs@7.8.2))(dedot@1.4.0(typescript@7.1.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@polkadot-cloud/connect-proxies':
         specifier: ^1.0.0
-        version: 1.0.0(@polkadot-cloud/connect@2.0.0(dedot@1.4.0(typescript@7.0.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rxjs@7.8.2))(dedot@1.4.0(typescript@7.0.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rxjs@7.8.2)
+        version: 1.0.0(@polkadot-cloud/connect@2.0.0(dedot@1.4.0(typescript@7.1.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rxjs@7.8.2))(dedot@1.4.0(typescript@7.1.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rxjs@7.8.2)
       '@polkadot-cloud/hooks':
         specifier: ^1.0.0
         version: 1.0.0(react@19.3.1)
       '@polkadot-cloud/ui':
         specifier: ^1.0.0
-        version: 1.0.0(dedot@1.4.0(typescript@7.0.2))(react@19.3.1)
+        version: 1.0.0(dedot@1.4.0(typescript@7.1.2))(react@19.3.1)
       '@polkadot-cloud/util-dedot':
         specifier: ^1.0.0
-        version: 1.0.0(dedot@1.4.0(typescript@7.0.2))
+        version: 1.0.0(dedot@1.4.0(typescript@7.1.2))
       '@polkadot-cloud/utils':
         specifier: ^1.0.0
         version: 1.0.0
@@ -414,7 +414,7 @@ importers:
         version: 4.4.0
       dedot:
         specifier: ^1.4.0
-        version: 1.4.0(typescript@7.0.2)
+        version: 1.4.0(typescript@7.1.2)
       dedot-api:
         specifier: workspace:*
         version: link:../dedot-api
@@ -462,7 +462,7 @@ importers:
         version: 3.2.0(react@19.3.1)
       react-i18next:
         specifier: ^18.0.4
-        version: 18.0.4(@types/react@19.3.3)(i18next@27.2.12(typescript@7.0.2))(react@19.3.1)(typescript@7.0.2)
+        version: 18.0.4(@types/react@19.3.3)(i18next@27.2.12(typescript@7.1.2))(react@19.3.1)(typescript@7.1.2)
       react-router-dom:
         specifier: ^7.18.8
         version: 7.18.8(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -516,8 +516,8 @@ importers:
         specifier: workspace:*
         version: link:../types
       typescript:
-        specifier: ^7.0.2
-        version: 7.0.2
+        specifier: ^7.1.2
+        version: 7.1.2
       vite:
         specifier: 8.4.4
         version: 8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(sass@1.109.0)(tsx@4.23.16)
@@ -526,10 +526,10 @@ importers:
         version: 1.2.1(rolldown@1.5.1)(supports-color@10.2.2)
       vite-plugin-checker:
         specifier: ^1.1.0
-        version: 1.1.0(@biomejs/biome@2.6.11)(meow@14.1.0)(stylelint@17.16.0(supports-color@10.2.2)(typescript@7.0.2))(typescript@7.0.2)(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(sass@1.109.0)(tsx@4.23.16))
+        version: 1.1.0(@biomejs/biome@2.6.11)(meow@14.1.0)(stylelint@17.16.0(supports-color@10.2.2)(typescript@7.1.2))(typescript@7.1.2)(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(sass@1.109.0)(tsx@4.23.16))
       vite-plugin-svgr:
         specifier: ^5.2.0
-        version: 5.2.0(supports-color@10.2.2)(typescript@7.0.2)(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(sass@1.109.0)(tsx@4.23.16))
+        version: 5.2.0(supports-color@10.2.2)(typescript@7.1.2)(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(sass@1.109.0)(tsx@4.23.16))
       vite-shared:
         specifier: workspace:*
         version: link:../vite-shared
@@ -553,22 +553,22 @@ importers:
         version: 3.5.0(@fortawesome/fontawesome-svg-core@7.3.1)(react@19.3.1)
       '@polkadot-cloud/connect':
         specifier: ^2.0.0
-        version: 2.0.0(dedot@1.4.0(typescript@7.0.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rxjs@7.8.2)
+        version: 2.0.0(dedot@1.4.0(typescript@7.1.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rxjs@7.8.2)
       '@polkadot-cloud/connect-core':
         specifier: ^2.0.0
-        version: 2.0.0(dedot@1.4.0(typescript@7.0.2))(rxjs@7.8.2)
+        version: 2.0.0(dedot@1.4.0(typescript@7.1.2))(rxjs@7.8.2)
       '@polkadot-cloud/connect-ledger':
         specifier: ^2.0.0
-        version: 2.0.0(@polkadot-cloud/connect-core@2.0.0(dedot@1.4.0(typescript@7.0.2))(rxjs@7.8.2))(@polkadot-cloud/connect@2.0.0(dedot@1.4.0(typescript@7.0.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rxjs@7.8.2))(dedot@1.4.0(typescript@7.0.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        version: 2.0.0(@polkadot-cloud/connect-core@2.0.0(dedot@1.4.0(typescript@7.1.2))(rxjs@7.8.2))(@polkadot-cloud/connect@2.0.0(dedot@1.4.0(typescript@7.1.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rxjs@7.8.2))(dedot@1.4.0(typescript@7.1.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@polkadot-cloud/connect-vault':
         specifier: ^2.0.0
-        version: 2.0.0(@polkadot-cloud/connect-core@2.0.0(dedot@1.4.0(typescript@7.0.2))(rxjs@7.8.2))(@polkadot-cloud/connect@2.0.0(dedot@1.4.0(typescript@7.0.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rxjs@7.8.2))(dedot@1.4.0(typescript@7.0.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        version: 2.0.0(@polkadot-cloud/connect-core@2.0.0(dedot@1.4.0(typescript@7.1.2))(rxjs@7.8.2))(@polkadot-cloud/connect@2.0.0(dedot@1.4.0(typescript@7.1.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rxjs@7.8.2))(dedot@1.4.0(typescript@7.1.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@polkadot-cloud/ui':
         specifier: ^1.0.0
-        version: 1.0.0(dedot@1.4.0(typescript@7.0.2))(react@19.3.1)
+        version: 1.0.0(dedot@1.4.0(typescript@7.1.2))(react@19.3.1)
       '@polkadot-cloud/util-dedot':
         specifier: ^1.0.0
-        version: 1.0.0(dedot@1.4.0(typescript@7.0.2))
+        version: 1.0.0(dedot@1.4.0(typescript@7.1.2))
       '@polkadot-cloud/utils':
         specifier: ^1.0.0
         version: 1.0.0
@@ -586,7 +586,7 @@ importers:
         version: link:../data-gate
       dedot:
         specifier: ^1.4.0
-        version: 1.4.0(typescript@7.0.2)
+        version: 1.4.0(typescript@7.1.2)
       dedot-api:
         specifier: workspace:*
         version: link:../dedot-api
@@ -625,7 +625,7 @@ importers:
         version: 3.2.0(react@19.3.1)
       react-i18next:
         specifier: ^18.0.4
-        version: 18.0.4(@types/react@19.3.3)(i18next@27.2.12(typescript@7.0.2))(react@19.3.1)(typescript@7.0.2)
+        version: 18.0.4(@types/react@19.3.3)(i18next@27.2.12(typescript@7.1.2))(react@19.3.1)(typescript@7.1.2)
       react-router-dom:
         specifier: ^7.18.8
         version: 7.18.8(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -673,17 +673,17 @@ importers:
         specifier: workspace:*
         version: link:../types
       typescript:
-        specifier: ^7.0.2
-        version: 7.0.2
+        specifier: ^7.1.2
+        version: 7.1.2
       vite:
         specifier: 8.4.4
         version: 8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(sass@1.109.0)(tsx@4.23.16)
       vite-plugin-checker:
         specifier: ^1.1.0
-        version: 1.1.0(@biomejs/biome@2.6.11)(meow@14.1.0)(stylelint@17.16.0(supports-color@10.2.2)(typescript@7.0.2))(typescript@7.0.2)(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(sass@1.109.0)(tsx@4.23.16))
+        version: 1.1.0(@biomejs/biome@2.6.11)(meow@14.1.0)(stylelint@17.16.0(supports-color@10.2.2)(typescript@7.1.2))(typescript@7.1.2)(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(sass@1.109.0)(tsx@4.23.16))
       vite-plugin-svgr:
         specifier: ^5.2.0
-        version: 5.2.0(supports-color@10.2.2)(typescript@7.0.2)(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(sass@1.109.0)(tsx@4.23.16))
+        version: 5.2.0(supports-color@10.2.2)(typescript@7.1.2)(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(sass@1.109.0)(tsx@4.23.16))
       vite-shared:
         specifier: workspace:*
         version: link:../vite-shared
@@ -695,19 +695,19 @@ importers:
         version: 7.3.1
       '@polkadot-cloud/connect':
         specifier: ^2.0.0
-        version: 2.0.0(dedot@1.4.0(typescript@7.0.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rxjs@7.8.2)
+        version: 2.0.0(dedot@1.4.0(typescript@7.1.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rxjs@7.8.2)
       '@polkadot-cloud/connect-core':
         specifier: ^2.0.0
-        version: 2.0.0(dedot@1.4.0(typescript@7.0.2))(rxjs@7.8.2)
+        version: 2.0.0(dedot@1.4.0(typescript@7.1.2))(rxjs@7.8.2)
       '@polkadot-cloud/connect-ledger':
         specifier: ^2.0.0
-        version: 2.0.0(@polkadot-cloud/connect-core@2.0.0(dedot@1.4.0(typescript@7.0.2))(rxjs@7.8.2))(@polkadot-cloud/connect@2.0.0(dedot@1.4.0(typescript@7.0.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rxjs@7.8.2))(dedot@1.4.0(typescript@7.0.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        version: 2.0.0(@polkadot-cloud/connect-core@2.0.0(dedot@1.4.0(typescript@7.1.2))(rxjs@7.8.2))(@polkadot-cloud/connect@2.0.0(dedot@1.4.0(typescript@7.1.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rxjs@7.8.2))(dedot@1.4.0(typescript@7.1.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@polkadot-cloud/connect-proxies':
         specifier: ^1.0.0
-        version: 1.0.0(@polkadot-cloud/connect@2.0.0(dedot@1.4.0(typescript@7.0.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rxjs@7.8.2))(dedot@1.4.0(typescript@7.0.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rxjs@7.8.2)
+        version: 1.0.0(@polkadot-cloud/connect@2.0.0(dedot@1.4.0(typescript@7.1.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rxjs@7.8.2))(dedot@1.4.0(typescript@7.1.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rxjs@7.8.2)
       '@polkadot-cloud/ui':
         specifier: ^1.0.0
-        version: 1.0.0(dedot@1.4.0(typescript@7.0.2))(react@19.3.1)
+        version: 1.0.0(dedot@1.4.0(typescript@7.1.2))(react@19.3.1)
       app-staking:
         specifier: workspace:*
         version: link:../app-staking
@@ -746,7 +746,7 @@ importers:
         version: 3.2.0(react@19.3.1)
       react-i18next:
         specifier: ^18.0.4
-        version: 18.0.4(@types/react@19.3.3)(i18next@27.2.12(typescript@7.0.2))(react@19.3.1)(typescript@7.0.2)
+        version: 18.0.4(@types/react@19.3.3)(i18next@27.2.12(typescript@7.1.2))(react@19.3.1)(typescript@7.1.2)
       react-router-dom:
         specifier: ^7.18.8
         version: 7.18.8(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -776,17 +776,17 @@ importers:
         specifier: workspace:*
         version: link:../types
       typescript:
-        specifier: ^7.0.2
-        version: 7.0.2
+        specifier: ^7.1.2
+        version: 7.1.2
       vite:
         specifier: 8.4.4
         version: 8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(sass@1.109.0)(tsx@4.23.16)
       vite-plugin-checker:
         specifier: ^1.1.0
-        version: 1.1.0(@biomejs/biome@2.6.11)(meow@14.1.0)(stylelint@17.16.0(supports-color@10.2.2)(typescript@7.0.2))(typescript@7.0.2)(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(sass@1.109.0)(tsx@4.23.16))
+        version: 1.1.0(@biomejs/biome@2.6.11)(meow@14.1.0)(stylelint@17.16.0(supports-color@10.2.2)(typescript@7.1.2))(typescript@7.1.2)(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(sass@1.109.0)(tsx@4.23.16))
       vite-plugin-svgr:
         specifier: ^5.2.0
-        version: 5.2.0(supports-color@10.2.2)(typescript@7.0.2)(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(sass@1.109.0)(tsx@4.23.16))
+        version: 5.2.0(supports-color@10.2.2)(typescript@7.1.2)(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(sass@1.109.0)(tsx@4.23.16))
       vite-shared:
         specifier: workspace:*
         version: link:../vite-shared
@@ -805,7 +805,7 @@ importers:
         version: 8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(sass@1.109.0)(tsx@4.23.16)
       vite-plugin-svgr:
         specifier: ^5.2.0
-        version: 5.2.0(supports-color@10.2.2)(typescript@7.0.2)(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(sass@1.109.0)(tsx@4.23.16))
+        version: 5.2.0(supports-color@10.2.2)(typescript@7.1.2)(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(sass@1.109.0)(tsx@4.23.16))
 
   packages/consts:
     dependencies:
@@ -814,7 +814,7 @@ importers:
         version: 0.10.0
       '@polkadot-cloud/connect-proxies':
         specifier: ^1.0.0
-        version: 1.0.0(@polkadot-cloud/connect@2.0.0(dedot@1.4.0(typescript@7.0.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rxjs@7.8.2))(dedot@1.4.0(typescript@7.0.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rxjs@7.8.2)
+        version: 1.0.0(@polkadot-cloud/connect@2.0.0(dedot@1.4.0(typescript@7.1.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rxjs@7.8.2))(dedot@1.4.0(typescript@7.1.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rxjs@7.8.2)
       '@substrate/connect-known-chains':
         specifier: ^1.10.2
         version: 1.10.3
@@ -864,19 +864,19 @@ importers:
     dependencies:
       '@dedot/chaintypes':
         specifier: ^0.351.0
-        version: 0.351.0(dedot@1.4.0(typescript@7.0.2))
+        version: 0.351.0(dedot@1.4.0(typescript@7.1.2))
       '@paraspell/sdk-dedot':
         specifier: 14.7.0
-        version: 14.7.0(@polkadot/keyring@14.0.3(@polkadot/util-crypto@14.0.3(@polkadot/util@14.0.3))(@polkadot/util@14.0.3))(dedot@1.4.0(typescript@7.0.2))(typescript@7.0.2)
+        version: 14.7.0(@polkadot/keyring@14.0.3(@polkadot/util-crypto@14.0.3(@polkadot/util@14.0.3))(@polkadot/util@14.0.3))(dedot@1.4.0(typescript@7.1.2))(typescript@7.1.2)
       '@polkadot-cloud/connect-core':
         specifier: ^2.0.0
-        version: 2.0.0(dedot@1.4.0(typescript@7.0.2))(rxjs@7.8.2)
+        version: 2.0.0(dedot@1.4.0(typescript@7.1.2))(rxjs@7.8.2)
       '@polkadot-cloud/connect-proxies':
         specifier: ^1.0.0
-        version: 1.0.0(@polkadot-cloud/connect@2.0.0(dedot@1.4.0(typescript@7.0.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rxjs@7.8.2))(dedot@1.4.0(typescript@7.0.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rxjs@7.8.2)
+        version: 1.0.0(@polkadot-cloud/connect@2.0.0(dedot@1.4.0(typescript@7.1.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rxjs@7.8.2))(dedot@1.4.0(typescript@7.1.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rxjs@7.8.2)
       '@polkadot-cloud/util-dedot':
         specifier: ^1.0.0
-        version: 1.0.0(dedot@1.4.0(typescript@7.0.2))
+        version: 1.0.0(dedot@1.4.0(typescript@7.1.2))
       '@polkadot-cloud/utils':
         specifier: ^1.0.0
         version: 1.0.0
@@ -885,7 +885,7 @@ importers:
         version: link:../consts
       dedot:
         specifier: ^1.4.0
-        version: 1.4.0(typescript@7.0.2)
+        version: 1.4.0(typescript@7.1.2)
       global-bus:
         specifier: workspace:*
         version: link:../global-bus
@@ -913,7 +913,7 @@ importers:
     dependencies:
       '@polkadot-cloud/connect-core':
         specifier: ^2.0.0
-        version: 2.0.0(dedot@1.4.0(typescript@7.0.2))(rxjs@7.8.2)
+        version: 2.0.0(dedot@1.4.0(typescript@7.1.2))(rxjs@7.8.2)
       '@polkadot-cloud/utils':
         specifier: ^1.0.0
         version: 1.0.0
@@ -922,7 +922,7 @@ importers:
         version: link:../consts
       dedot:
         specifier: ^1.4.0
-        version: 1.4.0(typescript@7.0.2)
+        version: 1.4.0(typescript@7.1.2)
       event-tracking:
         specifier: workspace:*
         version: link:../event-tracking
@@ -944,13 +944,13 @@ importers:
     dependencies:
       '@polkadot-cloud/connect':
         specifier: ^2.0.0
-        version: 2.0.0(dedot@1.4.0(typescript@7.0.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rxjs@7.8.2)
+        version: 2.0.0(dedot@1.4.0(typescript@7.1.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rxjs@7.8.2)
       '@polkadot-cloud/connect-core':
         specifier: ^2.0.0
-        version: 2.0.0(dedot@1.4.0(typescript@7.0.2))(rxjs@7.8.2)
+        version: 2.0.0(dedot@1.4.0(typescript@7.1.2))(rxjs@7.8.2)
       '@polkadot-cloud/connect-proxies':
         specifier: ^1.0.0
-        version: 1.0.0(@polkadot-cloud/connect@2.0.0(dedot@1.4.0(typescript@7.0.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rxjs@7.8.2))(dedot@1.4.0(typescript@7.0.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rxjs@7.8.2)
+        version: 1.0.0(@polkadot-cloud/connect@2.0.0(dedot@1.4.0(typescript@7.1.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rxjs@7.8.2))(dedot@1.4.0(typescript@7.1.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rxjs@7.8.2)
       '@polkadot-cloud/utils':
         specifier: ^1.0.0
         version: 1.0.0
@@ -971,7 +971,7 @@ importers:
         version: 4.4.0
       dedot:
         specifier: ^1.4.0
-        version: 1.4.0(typescript@7.0.2)
+        version: 1.4.0(typescript@7.1.2)
       global-bus:
         specifier: workspace:*
         version: link:../global-bus
@@ -986,7 +986,7 @@ importers:
         version: 19.3.1
       react-i18next:
         specifier: ^18.0.4
-        version: 18.0.4(@types/react@19.3.3)(i18next@27.2.12(typescript@7.0.2))(react@19.3.1)(typescript@7.0.2)
+        version: 18.0.4(@types/react@19.3.3)(i18next@27.2.12(typescript@7.1.2))(react@19.3.1)(typescript@7.1.2)
       utils:
         specifier: workspace:*
         version: link:../utils
@@ -1020,8 +1020,8 @@ importers:
         specifier: ^4.23.16
         version: 4.23.16
       typescript:
-        specifier: ^7.0.2
-        version: 7.0.2
+        specifier: ^7.1.2
+        version: 7.1.2
       vite:
         specifier: 8.4.4
         version: 8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(sass@1.109.0)(tsx@4.23.16)
@@ -1042,10 +1042,10 @@ importers:
         version: link:../event-tracking
       i18next:
         specifier: ^27.2.12
-        version: 27.2.12(typescript@7.0.2)
+        version: 27.2.12(typescript@7.1.2)
       react-i18next:
         specifier: ^18.0.4
-        version: 18.0.4(@types/react@19.3.3)(i18next@27.2.12(typescript@7.0.2))(react@19.3.1)(typescript@7.0.2)
+        version: 18.0.4(@types/react@19.3.3)(i18next@27.2.12(typescript@7.1.2))(react@19.3.1)(typescript@7.1.2)
       utils:
         specifier: workspace:*
         version: link:../utils
@@ -1075,7 +1075,7 @@ importers:
         version: 0.10.0
       '@dedot/chaintypes':
         specifier: ^0.351.0
-        version: 0.351.0(dedot@1.4.0(typescript@7.0.2))
+        version: 0.351.0(dedot@1.4.0(typescript@7.1.2))
       '@polkadot/keyring':
         specifier: ^14.0.3
         version: 14.0.3(@polkadot/util-crypto@14.0.3(@polkadot/util@14.0.3))(@polkadot/util@14.0.3)
@@ -1084,7 +1084,7 @@ importers:
         version: 14.0.3(@polkadot/util@14.0.3)
       dedot:
         specifier: ^1.4.0
-        version: 1.4.0(typescript@7.0.2)
+        version: 1.4.0(typescript@7.1.2)
       smoldot:
         specifier: ^3.10.0
         version: 3.10.0
@@ -1107,7 +1107,7 @@ importers:
     devDependencies:
       '@paraspell/sdk-dedot':
         specifier: 14.7.0
-        version: 14.7.0(@polkadot/keyring@14.0.3(@polkadot/util-crypto@14.0.3(@polkadot/util@14.0.3))(@polkadot/util@14.0.3))(dedot@1.4.0(typescript@7.0.2))(typescript@7.0.2)
+        version: 14.7.0(@polkadot/keyring@14.0.3(@polkadot/util-crypto@14.0.3(@polkadot/util@14.0.3))(@polkadot/util@14.0.3))(dedot@1.4.0(typescript@7.1.2))(typescript@7.1.2)
       '@tanstack/react-query':
         specifier: ^5.108.9
         version: 5.108.9(@types/react@19.3.3)(react@19.3.1)
@@ -1116,7 +1116,7 @@ importers:
         version: 30.0.0
       dedot:
         specifier: ^1.4.0
-        version: 1.4.0(typescript@7.0.2)
+        version: 1.4.0(typescript@7.1.2)
       jsdom:
         specifier: 31.3.0
         version: 31.3.0(@noble/hashes@1.8.0)
@@ -1131,7 +1131,7 @@ importers:
         version: 19.3.1(react@19.3.1)
       react-i18next:
         specifier: ^18.0.4
-        version: 18.0.4(@types/react@19.3.3)(i18next@27.2.12(typescript@7.0.2))(react@19.3.1)(typescript@7.0.2)
+        version: 18.0.4(@types/react@19.3.3)(i18next@27.2.12(typescript@7.1.2))(react@19.3.1)(typescript@7.1.2)
       react-router-dom:
         specifier: ^7.18.8
         version: 7.18.8(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -1139,8 +1139,8 @@ importers:
         specifier: workspace:*
         version: link:../types
       typescript:
-        specifier: ^7.0.2
-        version: 7.0.2
+        specifier: ^7.1.2
+        version: 7.1.2
       vitest:
         specifier: ^5.1.2
         version: 5.1.2(@types/node@26.6.12)(jsdom@31.3.0(@noble/hashes@1.8.0))(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(sass@1.109.0)(tsx@4.23.16))
@@ -1158,22 +1158,22 @@ importers:
         version: 3.5.0(@fortawesome/fontawesome-svg-core@7.3.1)(react@19.3.1)
       '@polkadot-cloud/connect':
         specifier: ^2.0.0
-        version: 2.0.0(dedot@1.4.0(typescript@7.0.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rxjs@7.8.2)
+        version: 2.0.0(dedot@1.4.0(typescript@7.1.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rxjs@7.8.2)
       '@polkadot-cloud/connect-core':
         specifier: ^2.0.0
-        version: 2.0.0(dedot@1.4.0(typescript@7.0.2))(rxjs@7.8.2)
+        version: 2.0.0(dedot@1.4.0(typescript@7.1.2))(rxjs@7.8.2)
       '@polkadot-cloud/connect-ledger':
         specifier: ^2.0.0
-        version: 2.0.0(@polkadot-cloud/connect-core@2.0.0(dedot@1.4.0(typescript@7.0.2))(rxjs@7.8.2))(@polkadot-cloud/connect@2.0.0(dedot@1.4.0(typescript@7.0.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rxjs@7.8.2))(dedot@1.4.0(typescript@7.0.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        version: 2.0.0(@polkadot-cloud/connect-core@2.0.0(dedot@1.4.0(typescript@7.1.2))(rxjs@7.8.2))(@polkadot-cloud/connect@2.0.0(dedot@1.4.0(typescript@7.1.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rxjs@7.8.2))(dedot@1.4.0(typescript@7.1.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@polkadot-cloud/connect-vault':
         specifier: ^2.0.0
-        version: 2.0.0(@polkadot-cloud/connect-core@2.0.0(dedot@1.4.0(typescript@7.0.2))(rxjs@7.8.2))(@polkadot-cloud/connect@2.0.0(dedot@1.4.0(typescript@7.0.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rxjs@7.8.2))(dedot@1.4.0(typescript@7.0.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        version: 2.0.0(@polkadot-cloud/connect-core@2.0.0(dedot@1.4.0(typescript@7.1.2))(rxjs@7.8.2))(@polkadot-cloud/connect@2.0.0(dedot@1.4.0(typescript@7.1.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rxjs@7.8.2))(dedot@1.4.0(typescript@7.1.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       consts:
         specifier: workspace:*
         version: link:../consts
       dedot:
         specifier: ^1.4.0
-        version: 1.4.0(typescript@7.0.2)
+        version: 1.4.0(typescript@7.1.2)
       global-bus:
         specifier: workspace:*
         version: link:../global-bus
@@ -1185,7 +1185,7 @@ importers:
         version: 19.3.1
       react-i18next:
         specifier: ^18.0.4
-        version: 18.0.4(@types/react@19.3.3)(i18next@27.2.12(typescript@7.0.2))(react@19.3.1)(typescript@7.0.2)
+        version: 18.0.4(@types/react@19.3.3)(i18next@27.2.12(typescript@7.1.2))(react@19.3.1)(typescript@7.1.2)
       styled-components:
         specifier: ^6.7.0
         version: 6.7.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -1206,14 +1206,14 @@ importers:
         version: 7.3.1
       dedot:
         specifier: ^1.4.0
-        version: 1.4.0(typescript@7.0.2)
+        version: 1.4.0(typescript@7.1.2)
     devDependencies:
       '@dedot/chaintypes':
         specifier: ^0.351.0
-        version: 0.351.0(dedot@1.4.0(typescript@7.0.2))
+        version: 0.351.0(dedot@1.4.0(typescript@7.1.2))
       '@polkadot-cloud/connect-core':
         specifier: ^2.0.0
-        version: 2.0.0(dedot@1.4.0(typescript@7.0.2))(rxjs@7.8.2)
+        version: 2.0.0(dedot@1.4.0(typescript@7.1.2))(rxjs@7.8.2)
       bignumber.js:
         specifier: ^11.1.5
         version: 11.1.5
@@ -1237,25 +1237,25 @@ importers:
         version: 3.5.0(@fortawesome/fontawesome-svg-core@7.3.1)(react@19.3.1)
       '@polkadot-cloud/connect':
         specifier: ^2.0.0
-        version: 2.0.0(dedot@1.4.0(typescript@7.0.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rxjs@7.8.2)
+        version: 2.0.0(dedot@1.4.0(typescript@7.1.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rxjs@7.8.2)
       '@polkadot-cloud/connect-core':
         specifier: ^2.0.0
-        version: 2.0.0(dedot@1.4.0(typescript@7.0.2))(rxjs@7.8.2)
+        version: 2.0.0(dedot@1.4.0(typescript@7.1.2))(rxjs@7.8.2)
       '@polkadot-cloud/connect-ledger':
         specifier: ^2.0.0
-        version: 2.0.0(@polkadot-cloud/connect-core@2.0.0(dedot@1.4.0(typescript@7.0.2))(rxjs@7.8.2))(@polkadot-cloud/connect@2.0.0(dedot@1.4.0(typescript@7.0.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rxjs@7.8.2))(dedot@1.4.0(typescript@7.0.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        version: 2.0.0(@polkadot-cloud/connect-core@2.0.0(dedot@1.4.0(typescript@7.1.2))(rxjs@7.8.2))(@polkadot-cloud/connect@2.0.0(dedot@1.4.0(typescript@7.1.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rxjs@7.8.2))(dedot@1.4.0(typescript@7.1.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@polkadot-cloud/connect-proxies':
         specifier: ^1.0.0
-        version: 1.0.0(@polkadot-cloud/connect@2.0.0(dedot@1.4.0(typescript@7.0.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rxjs@7.8.2))(dedot@1.4.0(typescript@7.0.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rxjs@7.8.2)
+        version: 1.0.0(@polkadot-cloud/connect@2.0.0(dedot@1.4.0(typescript@7.1.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rxjs@7.8.2))(dedot@1.4.0(typescript@7.1.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rxjs@7.8.2)
       '@polkadot-cloud/connect-vault':
         specifier: ^2.0.0
-        version: 2.0.0(@polkadot-cloud/connect-core@2.0.0(dedot@1.4.0(typescript@7.0.2))(rxjs@7.8.2))(@polkadot-cloud/connect@2.0.0(dedot@1.4.0(typescript@7.0.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rxjs@7.8.2))(dedot@1.4.0(typescript@7.0.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        version: 2.0.0(@polkadot-cloud/connect-core@2.0.0(dedot@1.4.0(typescript@7.1.2))(rxjs@7.8.2))(@polkadot-cloud/connect@2.0.0(dedot@1.4.0(typescript@7.1.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rxjs@7.8.2))(dedot@1.4.0(typescript@7.1.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@polkadot-cloud/ui':
         specifier: ^1.0.0
-        version: 1.0.0(dedot@1.4.0(typescript@7.0.2))(react@19.3.1)
+        version: 1.0.0(dedot@1.4.0(typescript@7.1.2))(react@19.3.1)
       '@polkadot-cloud/util-dedot':
         specifier: ^1.0.0
-        version: 1.0.0(dedot@1.4.0(typescript@7.0.2))
+        version: 1.0.0(dedot@1.4.0(typescript@7.1.2))
       '@polkadot-cloud/utils':
         specifier: ^1.0.0
         version: 1.0.0
@@ -1297,7 +1297,7 @@ importers:
         version: 3.2.0(react@19.3.1)
       react-i18next:
         specifier: ^18.0.4
-        version: 18.0.4(@types/react@19.3.3)(i18next@27.2.12(typescript@7.0.2))(react@19.3.1)(typescript@7.0.2)
+        version: 18.0.4(@types/react@19.3.3)(i18next@27.2.12(typescript@7.1.2))(react@19.3.1)(typescript@7.1.2)
       react-router-dom:
         specifier: ^7.18.8
         version: 7.18.8(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -1328,7 +1328,7 @@ importers:
     devDependencies:
       vite-plugin-svgr:
         specifier: ^5.2.0
-        version: 5.2.0(supports-color@10.2.2)(typescript@7.0.2)(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(sass@1.109.0)(tsx@4.23.16))
+        version: 5.2.0(supports-color@10.2.2)(typescript@7.1.2)(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(sass@1.109.0)(tsx@4.23.16))
 
   packages/ui-buttons:
     dependencies:
@@ -1346,7 +1346,7 @@ importers:
         version: 3.5.0(@fortawesome/fontawesome-svg-core@7.3.1)(react@19.3.1)
       '@polkadot-cloud/ui':
         specifier: ^1.0.0
-        version: 1.0.0(dedot@1.4.0(typescript@7.0.2))(react@19.3.1)
+        version: 1.0.0(dedot@1.4.0(typescript@7.1.2))(react@19.3.1)
       '@polkadot-cloud/utils':
         specifier: ^1.0.0
         version: 1.0.0
@@ -1368,7 +1368,7 @@ importers:
     devDependencies:
       dedot:
         specifier: ^1.4.0
-        version: 1.4.0(typescript@7.0.2)
+        version: 1.4.0(typescript@7.1.2)
       types:
         specifier: workspace:*
         version: link:../types
@@ -1386,7 +1386,7 @@ importers:
         version: 3.5.0(@fortawesome/fontawesome-svg-core@7.3.1)(react@19.3.1)
       '@polkadot-cloud/ui':
         specifier: ^1.0.0
-        version: 1.0.0(dedot@1.4.0(typescript@7.0.2))(react@19.3.1)
+        version: 1.0.0(dedot@1.4.0(typescript@7.1.2))(react@19.3.1)
       '@polkadot-cloud/utils':
         specifier: ^1.0.0
         version: 1.0.0
@@ -1395,7 +1395,7 @@ importers:
         version: 2.5.1
       dedot:
         specifier: ^1.4.0
-        version: 1.4.0(typescript@7.0.2)
+        version: 1.4.0(typescript@7.1.2)
       motion:
         specifier: 12.23.24
         version: 12.23.24(@emotion/is-prop-valid@1.4.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -1490,28 +1490,28 @@ importers:
         version: 3.5.0(@fortawesome/fontawesome-svg-core@7.3.1)(react@19.3.1)
       '@polkadot-cloud/connect':
         specifier: ^2.0.0
-        version: 2.0.0(dedot@1.4.0(typescript@7.0.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rxjs@7.8.2)
+        version: 2.0.0(dedot@1.4.0(typescript@7.1.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rxjs@7.8.2)
       '@polkadot-cloud/connect-core':
         specifier: ^2.0.0
-        version: 2.0.0(dedot@1.4.0(typescript@7.0.2))(rxjs@7.8.2)
+        version: 2.0.0(dedot@1.4.0(typescript@7.1.2))(rxjs@7.8.2)
       '@polkadot-cloud/connect-ledger':
         specifier: ^2.0.0
-        version: 2.0.0(@polkadot-cloud/connect-core@2.0.0(dedot@1.4.0(typescript@7.0.2))(rxjs@7.8.2))(@polkadot-cloud/connect@2.0.0(dedot@1.4.0(typescript@7.0.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rxjs@7.8.2))(dedot@1.4.0(typescript@7.0.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        version: 2.0.0(@polkadot-cloud/connect-core@2.0.0(dedot@1.4.0(typescript@7.1.2))(rxjs@7.8.2))(@polkadot-cloud/connect@2.0.0(dedot@1.4.0(typescript@7.1.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rxjs@7.8.2))(dedot@1.4.0(typescript@7.1.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@polkadot-cloud/connect-proxies':
         specifier: ^1.0.0
-        version: 1.0.0(@polkadot-cloud/connect@2.0.0(dedot@1.4.0(typescript@7.0.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rxjs@7.8.2))(dedot@1.4.0(typescript@7.0.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rxjs@7.8.2)
+        version: 1.0.0(@polkadot-cloud/connect@2.0.0(dedot@1.4.0(typescript@7.1.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rxjs@7.8.2))(dedot@1.4.0(typescript@7.1.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rxjs@7.8.2)
       '@polkadot-cloud/connect-vault':
         specifier: ^2.0.0
-        version: 2.0.0(@polkadot-cloud/connect-core@2.0.0(dedot@1.4.0(typescript@7.0.2))(rxjs@7.8.2))(@polkadot-cloud/connect@2.0.0(dedot@1.4.0(typescript@7.0.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rxjs@7.8.2))(dedot@1.4.0(typescript@7.0.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        version: 2.0.0(@polkadot-cloud/connect-core@2.0.0(dedot@1.4.0(typescript@7.1.2))(rxjs@7.8.2))(@polkadot-cloud/connect@2.0.0(dedot@1.4.0(typescript@7.1.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rxjs@7.8.2))(dedot@1.4.0(typescript@7.1.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@polkadot-cloud/hooks':
         specifier: ^1.0.0
         version: 1.0.0(react@19.3.1)
       '@polkadot-cloud/ui':
         specifier: ^1.0.0
-        version: 1.0.0(dedot@1.4.0(typescript@7.0.2))(react@19.3.1)
+        version: 1.0.0(dedot@1.4.0(typescript@7.1.2))(react@19.3.1)
       '@polkadot-cloud/util-dedot':
         specifier: ^1.0.0
-        version: 1.0.0(dedot@1.4.0(typescript@7.0.2))
+        version: 1.0.0(dedot@1.4.0(typescript@7.1.2))
       '@polkadot-cloud/utils':
         specifier: ^1.0.0
         version: 1.0.0
@@ -1544,7 +1544,7 @@ importers:
         version: 19.3.1(react@19.3.1)
       react-i18next:
         specifier: ^18.0.4
-        version: 18.0.4(@types/react@19.3.3)(i18next@27.2.12(typescript@7.0.2))(react@19.3.1)(typescript@7.0.2)
+        version: 18.0.4(@types/react@19.3.3)(i18next@27.2.12(typescript@7.1.2))(react@19.3.1)(typescript@7.1.2)
       styled-components:
         specifier: ^6.7.0
         version: 6.7.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -1572,7 +1572,7 @@ importers:
     devDependencies:
       vite-plugin-svgr:
         specifier: ^5.2.0
-        version: 5.2.0(supports-color@10.2.2)(typescript@7.0.2)(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(sass@1.109.0)(tsx@4.23.16))
+        version: 5.2.0(supports-color@10.2.2)(typescript@7.1.2)(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(sass@1.109.0)(tsx@4.23.16))
 
   packages/ui-overlay:
     dependencies:
@@ -1638,7 +1638,7 @@ importers:
         version: 19.3.1
       react-i18next:
         specifier: ^18.0.4
-        version: 18.0.4(@types/react@19.3.3)(i18next@27.2.12(typescript@7.0.2))(react@19.3.1)(typescript@7.0.2)
+        version: 18.0.4(@types/react@19.3.3)(i18next@27.2.12(typescript@7.1.2))(react@19.3.1)(typescript@7.1.2)
       ui-buttons:
         specifier: workspace:*
         version: link:../ui-buttons
@@ -1672,10 +1672,10 @@ importers:
         version: 4.4.0
       dedot:
         specifier: ^1.4.0
-        version: 1.4.0(typescript@7.0.2)
+        version: 1.4.0(typescript@7.1.2)
       i18next:
         specifier: ^27.2.12
-        version: 27.2.12(typescript@7.0.2)
+        version: 27.2.12(typescript@7.1.2)
       rxjs:
         specifier: ^7.8.2
         version: 7.8.2
@@ -3524,122 +3524,128 @@ packages:
   '@types/tough-cookie@4.0.5':
     resolution: {integrity: sha512-/Ad8+nIOV7Rl++6f1BdKxFSMgmoqEoYbHRpPcx3JEfv8VRsQe9Z4mCXeJBzxs7mbHY/XOZZuXlRNfhpVPbs6ZA==}
 
-  '@typescript/typescript-aix-ppc64@7.0.2':
-    resolution: {integrity: sha512-MTKKkWB7p/0E9xi1d1tHtZ5PiLkGEMIq88pK2CubZjOsLtYTLqhgIgi6zepFa+9GHZ6h05NMCkQxGKiPXMxXtQ==}
+  '@typescript/typescript-aix-ppc64@7.1.2':
+    resolution: {integrity: sha512-YsNgZa+GznqU44qLeZgixR7cwSCJO9WHuI0bf7CtPV8Z1knfzy5kIU/I+P5b4BLtNNLyz6OAbDHLzCFN+jJLpg==}
     engines: {node: '>=16.20.0'}
     cpu: [ppc64]
     os: [aix]
 
-  '@typescript/typescript-darwin-arm64@7.0.2':
-    resolution: {integrity: sha512-gowzar9MwS/aRWp6f3a4KUqzRjAZjOsmGNCM6LcTgXum+dBfgsBVMN+AgvOCCbguXyick6LJhpBszxMebJ8syA==}
+  '@typescript/typescript-android-arm64@7.1.2':
+    resolution: {integrity: sha512-n2PyVOnlJtU4vqVxi2U3DknIcKjuGwGgXBiOjo3UOmF2isK3a14iZGTeNBjUZSGcmaU2t8OBuEXOtq3oPv5Iqw==}
+    engines: {node: '>=16.20.0'}
+    cpu: [arm64]
+    os: [android]
+
+  '@typescript/typescript-darwin-arm64@7.1.2':
+    resolution: {integrity: sha512-ROVgh8dtipoZEPF/9iT0KXjmSYYqEvJkE0lZ04hCOXuJM7aaZk/cqorkjTTxTg5flNNmgTkinIMKLso7xsqQAA==}
     engines: {node: '>=16.20.0'}
     cpu: [arm64]
     os: [darwin]
 
-  '@typescript/typescript-darwin-x64@7.0.2':
-    resolution: {integrity: sha512-SZ9xZInqApNlNGc9s0W1VSsktYSOe9cFqNOIqmN1Gs8SmkjKZYFt017G4VwPxASInODuAdbTW7sXiFUf893RgA==}
+  '@typescript/typescript-darwin-x64@7.1.2':
+    resolution: {integrity: sha512-M6lYqP/RRk/R7qhC1/1w529Ta9j+xPmPC07VVqJffPRDcSeV6gapFu3z6kpjv8pt5D3ukjjonG7OZ+6laa4A9Q==}
     engines: {node: '>=16.20.0'}
     cpu: [x64]
     os: [darwin]
 
-  '@typescript/typescript-freebsd-arm64@7.0.2':
-    resolution: {integrity: sha512-W5NH4y/J0plIIS5b2xvTEkU7JFxyqdMAOgf+Ilhl0vHQXKO5dZoxd+C/jEtq56c4F3wk71RB4BMRQ2XdI+bwYQ==}
+  '@typescript/typescript-freebsd-arm64@7.1.2':
+    resolution: {integrity: sha512-HwXqnoIqGZw5Tqkg6rErOfs2LSsvQDJ1+QwoPVVVlS5UI9mUIc0/h+yAO6guvSn4gg9RqfcvxP2kcIIV4CxGGw==}
     engines: {node: '>=16.20.0'}
     cpu: [arm64]
     os: [freebsd]
 
-  '@typescript/typescript-freebsd-x64@7.0.2':
-    resolution: {integrity: sha512-UMGDx5sTpzNw3WiPebH7l90IWfJggEd+egHt/q6p7/Cm3zqoV7VxkGXt+3DxPIw8CcmvAB0j3sVVfbhX+M4Tpw==}
+  '@typescript/typescript-freebsd-x64@7.1.2':
+    resolution: {integrity: sha512-rrb0b6dPAgqvLCu6/dz7+urwmnikpWlbo7f75GjZTL1yZzM0KTiDH3o+2uKorWW0U2+EoUHnzDxMKKWOFXB/0A==}
     engines: {node: '>=16.20.0'}
     cpu: [x64]
     os: [freebsd]
 
-  '@typescript/typescript-linux-arm64@7.0.2':
-    resolution: {integrity: sha512-Qh4eU4/y3yDjnfjjyPYihMj5/ODIlmt+Bzu17OI+fiSRDW57QmU5SiN63exPRNJPKUzcc1INa1NXdrJ+MqHjUQ==}
+  '@typescript/typescript-linux-arm64@7.1.2':
+    resolution: {integrity: sha512-zq0kYEeJC23DfgGqh8muxOJEAhNxbWpsHpjz1iSex7sO7mX5tGZsLPmIGQO7IkJPQYNLxSQRX4FHpvH094uT1w==}
     engines: {node: '>=16.20.0'}
     cpu: [arm64]
     os: [linux]
 
-  '@typescript/typescript-linux-arm@7.0.2':
-    resolution: {integrity: sha512-gffT3xPz9sR7j/YJExkyPntrI0P2EP9XbOyWzth2/Gs0RstK+90RBcO0ncXoXy/beYll1SXw846Nf2zdnEz0QQ==}
+  '@typescript/typescript-linux-arm@7.1.2':
+    resolution: {integrity: sha512-FyanH4+/SarhqHEKDgTEObfKxoIWAlyMCwU37gAoZY9S3Fz6IOttqXQzL4QWac2hGZglbLw8RWyNiDcU9gGO0Q==}
     engines: {node: '>=16.20.0'}
     cpu: [arm]
     os: [linux]
 
-  '@typescript/typescript-linux-loong64@7.0.2':
-    resolution: {integrity: sha512-uEHck9i8hoAzXPiYRib1O7miOnz23SxIeVl6F4LXox+qov1K35jHcEW6VHKvZI+pyvl7fZEP4MCU5LYvIq1GuQ==}
+  '@typescript/typescript-linux-loong64@7.1.2':
+    resolution: {integrity: sha512-0KSGwfqibTsLMvWZ7Y7jqZNeGYLpi8ckcbW9Ucm9/nuyIrbo305TcQcpDw0Cr+Mq5+LNnCLyYBjAsqtOb9q13w==}
     engines: {node: '>=16.20.0'}
     cpu: [loong64]
     os: [linux]
 
-  '@typescript/typescript-linux-mips64el@7.0.2':
-    resolution: {integrity: sha512-R4KvAMnE43W5Qeqb0Ly56O3mWMWIAgsMyz36DCaycd5nbg/9kzm0liw3JocfRqyJY0KPmzFjbswozXyW0DnIYA==}
+  '@typescript/typescript-linux-mips64el@7.1.2':
+    resolution: {integrity: sha512-XOOBsphHfdsTli6N7YE7NjkEVimdEABnlM1uebgI7nkmPJfJNjWcx9+y90UnKL/vY6w84XriVtClZySTb4VUTQ==}
     engines: {node: '>=16.20.0'}
     cpu: [mips64el]
     os: [linux]
 
-  '@typescript/typescript-linux-ppc64@7.0.2':
-    resolution: {integrity: sha512-DORx5b3sd/4S7eayxm4FQv+A7CrkUIGRaHiwI8oiHTAI1fAPWhF4J0vAlkC8biAlHSVVwxMQ3tjZ2/DVbnQiiA==}
+  '@typescript/typescript-linux-ppc64@7.1.2':
+    resolution: {integrity: sha512-39qp4v0NxL4XMmTpFks6IMSgsDmJnXKXCF7X/QQav3saRdETDIqd2CVN+z3zr/h9xywlwSt3/d+Wf7lmcn3Yow==}
     engines: {node: '>=16.20.0'}
     cpu: [ppc64]
     os: [linux]
 
-  '@typescript/typescript-linux-riscv64@7.0.2':
-    resolution: {integrity: sha512-wf0jqEDOjrPRnKwYRyyJDRo11KMbvMFrU+q4zqKyChODBzvlkbhNQfKvLxQCcwTpdDaXSHZTVuh0JoCrKCUMHQ==}
+  '@typescript/typescript-linux-riscv64@7.1.2':
+    resolution: {integrity: sha512-DLoZiLLG20x0PijSJ6dNzxrrzyTNRSzxg5tJQitP1kUp7noNuaZgVR2LGBnv0/wZQzvTNJZZ1JY5Accsu5GLXQ==}
     engines: {node: '>=16.20.0'}
     cpu: [riscv64]
     os: [linux]
 
-  '@typescript/typescript-linux-s390x@7.0.2':
-    resolution: {integrity: sha512-IkwJc3L7yhytWd/ewjyxNDfOmswCm9GWMJT/ue/dU4aZNbwZeYAetq42VyLmsmSjvoX7z74X6ZaYCtzAr0EuGw==}
+  '@typescript/typescript-linux-s390x@7.1.2':
+    resolution: {integrity: sha512-QM2qw0r6ipAknjGP+MAudLz8A6AWOy+Omy0MI7sFGRfP4XqcHOStZLS4IQa24wyfB6IilEo0jBnEcBpmIcRwyQ==}
     engines: {node: '>=16.20.0'}
     cpu: [s390x]
     os: [linux]
 
-  '@typescript/typescript-linux-x64@7.0.2':
-    resolution: {integrity: sha512-EYdf2cNg7rgCWJnxCdJ+F3V39O8ihb37eHAu1LK8oAFizgTQbPOK7zHHXbPt8rX24COqODXeI3sIf0fCXG7H/A==}
+  '@typescript/typescript-linux-x64@7.1.2':
+    resolution: {integrity: sha512-LSv/JtN5OWFCbptROBUlqgGaYF1f7oF8jDCvrZiGIUQJZZEfCWI6QPVzV3L/o8at0PavPSzrjVhfUPdpJvg0cg==}
     engines: {node: '>=16.20.0'}
     cpu: [x64]
     os: [linux]
 
-  '@typescript/typescript-netbsd-arm64@7.0.2':
-    resolution: {integrity: sha512-+polYF4MF04aPpO5FTkHran9yUQDSXqy5GiSDKpsll5jy3l3+g9QLhpf39T+ePtefhXLOGrLl0QIjkQP6VnelA==}
+  '@typescript/typescript-netbsd-arm64@7.1.2':
+    resolution: {integrity: sha512-SIdelBM3Ez7gnKRKX7E+G3amRZxOfFOXNBG1+ctQ2o1WwXu1xv9vFUJZMNtEphmAA+X/kn1qMICra3Ere6xnBw==}
     engines: {node: '>=16.20.0'}
     cpu: [arm64]
     os: [netbsd]
 
-  '@typescript/typescript-netbsd-x64@7.0.2':
-    resolution: {integrity: sha512-8YIT0EHM/3dq10ZOVF/A7pc/YSMtbcecct4rWtexrnSCHOPcpC2KTLXfTCR6vDpnSiY12heNb1GiN/wu+T/FyA==}
+  '@typescript/typescript-netbsd-x64@7.1.2':
+    resolution: {integrity: sha512-2ARc0RcV2C4ZMk5IGY2F7CwxQG109haDqKhW/ipjcqwcpirBA6Hsco80Fd1BEmEsEZZxRCNRsOTYDmry4hmvjg==}
     engines: {node: '>=16.20.0'}
     cpu: [x64]
     os: [netbsd]
 
-  '@typescript/typescript-openbsd-arm64@7.0.2':
-    resolution: {integrity: sha512-APT8+ClYnuYm1u9+kgGXoMj2VzWzcymwh2gNSQVySHfkRDGOTVkoWLjCmOQSaO+PoqQ57B0flRp9SA+7GnnkzQ==}
+  '@typescript/typescript-openbsd-arm64@7.1.2':
+    resolution: {integrity: sha512-7jGJg4ONS55EDZ1XM9NjAh8KMzs12d8Z5D9fNmXZCENUV9w9DsbTi6+tuJkZz+duv/2qwG4DN/uAjl/Hjld/mw==}
     engines: {node: '>=16.20.0'}
     cpu: [arm64]
     os: [openbsd]
 
-  '@typescript/typescript-openbsd-x64@7.0.2':
-    resolution: {integrity: sha512-yX7s+Q0Dln0Dt9tEzZsAjXXR/+ytBM7AlglaqyeMPxQszJ1JhlJdZ6jLA+IzldHtflX81em7lDao1xXu+aRRkg==}
+  '@typescript/typescript-openbsd-x64@7.1.2':
+    resolution: {integrity: sha512-9eVxgWWbFYKitj1QdWooGuGtkRi9/G0voRkavzDSofnCeKk66fGTRnpl77JoeQvrQURQu2NdbE6W+1giO6Mpnw==}
     engines: {node: '>=16.20.0'}
     cpu: [x64]
     os: [openbsd]
 
-  '@typescript/typescript-sunos-x64@7.0.2':
-    resolution: {integrity: sha512-dLJDGaLZ1D4HPQn62u1n8mBDkJREwMsAkCdkwd4Ieqw+x3TUyTsqY0YiBCtE6H6OzzgGk3iuZ3vFWRS+E8/d1g==}
+  '@typescript/typescript-sunos-x64@7.1.2':
+    resolution: {integrity: sha512-o38jupUDH8Q+JE1i8CKZU4Qo54LTmpwXec0zajQ9L/hxSR/C/9NRYWa1oTM5KOBIAiPKThx5zCWNs0UNEfIeLg==}
     engines: {node: '>=16.20.0'}
     cpu: [x64]
     os: [sunos]
 
-  '@typescript/typescript-win32-arm64@7.0.2':
-    resolution: {integrity: sha512-Gyl1Vy6OsWesLzmq+EP0Fb7b4Nid5232AvcA2SFcdYreldpNtYFFofPjnt62y9hQy7VTaZp65ICJjuAQRaVcIQ==}
+  '@typescript/typescript-win32-arm64@7.1.2':
+    resolution: {integrity: sha512-rX04yghyJ/j+MHeTZ4tF+UEGxJd5ou3vN8/MhEP1HyiGwxDx+di6AWv7jfQppBW5L31d9eIraIgkI64SDwYiFA==}
     engines: {node: '>=16.20.0'}
     cpu: [arm64]
     os: [win32]
 
-  '@typescript/typescript-win32-x64@7.0.2':
-    resolution: {integrity: sha512-0BQ3HkAHHlKLSp1qRvf3SUhGpGsDuhB/jgFw75guyqbxJqEaS0Cw/VFO8i2nHglJUzQCRtMMR/IBAKE3ETMC4g==}
+  '@typescript/typescript-win32-x64@7.1.2':
+    resolution: {integrity: sha512-SNVdGaIOq1Ju3DwgbFp6ZgO3mLjR2Glav8VZkTVcfl3yrVVnU5XXKHLHzSNuuQzh/eB72A/+ekqeJ3vr8ofvgQ==}
     engines: {node: '>=16.20.0'}
     cpu: [x64]
     os: [win32]
@@ -5016,8 +5022,8 @@ packages:
     engines: {node: '>=18.0.0'}
     hasBin: true
 
-  typescript@7.0.2:
-    resolution: {integrity: sha512-8FYau96o3NKOhbjKi/qNvG/W5jhzxkbdm5sj9AbZ/5T5sWqn3hJgLfGx27sRKZWTvyzCP8dLRBTf5tBTSRVUNA==}
+  typescript@7.1.2:
+    resolution: {integrity: sha512-cdQgy9zeZD9/O33DgeCRmRCC2Krndfwy28I/iE3smiIe94nXIxVHOHTWDa/uVFOXVjsUlc6IWAgtn7cGAVIEog==}
     engines: {node: '>=16.20.0'}
     hasBin: true
 
@@ -5553,19 +5559,19 @@ snapshots:
 
   '@dedot/chain-specs@0.10.0': {}
 
-  '@dedot/chaintypes@0.263.0(dedot@1.4.0(typescript@7.0.2))':
+  '@dedot/chaintypes@0.263.0(dedot@1.4.0(typescript@7.1.2))':
     dependencies:
-      dedot: 1.4.0(typescript@7.0.2)
+      dedot: 1.4.0(typescript@7.1.2)
 
-  '@dedot/chaintypes@0.351.0(dedot@1.4.0(typescript@7.0.2))':
+  '@dedot/chaintypes@0.351.0(dedot@1.4.0(typescript@7.1.2))':
     dependencies:
-      dedot: 1.4.0(typescript@7.0.2)
+      dedot: 1.4.0(typescript@7.1.2)
 
-  '@dedot/cli@1.4.0(typescript@7.0.2)':
+  '@dedot/cli@1.4.0(typescript@7.1.2)':
     dependencies:
       '@dedot/api': 1.4.0(patch_hash=faab74f35f2a1797a55fd313727863167e15a94698732b0b585c00053bd7bbcf)
       '@dedot/codecs': 1.4.0
-      '@dedot/codegen': 1.4.0(typescript@7.0.2)
+      '@dedot/codegen': 1.4.0(typescript@7.1.2)
       '@dedot/wasm': 0.1.0
       '@polkadot/types-support': 16.5.6
       ora: 9.4.1
@@ -5581,11 +5587,11 @@ snapshots:
       '@dedot/shape': 1.4.0
       '@dedot/utils': 1.4.0
 
-  '@dedot/codegen@1.4.0(typescript@7.0.2)':
+  '@dedot/codegen@1.4.0(typescript@7.1.2)':
     dependencies:
       '@dedot/api': 1.4.0(patch_hash=faab74f35f2a1797a55fd313727863167e15a94698732b0b585c00053bd7bbcf)
       '@dedot/codecs': 1.4.0
-      '@dedot/contracts': 1.4.0(typescript@7.0.2)
+      '@dedot/contracts': 1.4.0(typescript@7.1.2)
       '@dedot/providers': 1.4.0
       '@dedot/runtime-specs': 1.4.0
       '@dedot/shape': 1.4.0
@@ -5599,13 +5605,13 @@ snapshots:
       - utf-8-validate
       - zod
 
-  '@dedot/contracts@1.4.0(typescript@7.0.2)':
+  '@dedot/contracts@1.4.0(typescript@7.1.2)':
     dependencies:
       '@dedot/api': 1.4.0(patch_hash=faab74f35f2a1797a55fd313727863167e15a94698732b0b585c00053bd7bbcf)
       '@dedot/codecs': 1.4.0
       '@dedot/types': 1.4.0
       '@dedot/utils': 1.4.0
-      viem: 2.57.14(typescript@7.0.2)
+      viem: 2.57.14(typescript@7.1.2)
     transitivePeerDependencies:
       - bufferutil
       - typescript
@@ -5932,14 +5938,14 @@ snapshots:
 
   '@paraspell/sdk-common@14.7.0': {}
 
-  '@paraspell/sdk-core@14.7.0(typescript@7.0.2)':
+  '@paraspell/sdk-core@14.7.0(typescript@7.1.2)':
     dependencies:
       '@noble/hashes': 2.4.0
       '@paraspell/assets': 14.7.0
       '@paraspell/pallets': 14.7.0
       '@paraspell/sdk-common': 14.7.0
       '@scure/base': 2.4.0
-      viem: 2.58.8(typescript@7.0.2)
+      viem: 2.58.8(typescript@7.1.2)
     transitivePeerDependencies:
       - bufferutil
       - mppx
@@ -5947,12 +5953,12 @@ snapshots:
       - utf-8-validate
       - zod
 
-  '@paraspell/sdk-dedot@14.7.0(@polkadot/keyring@14.0.3(@polkadot/util-crypto@14.0.3(@polkadot/util@14.0.3))(@polkadot/util@14.0.3))(dedot@1.4.0(typescript@7.0.2))(typescript@7.0.2)':
+  '@paraspell/sdk-dedot@14.7.0(@polkadot/keyring@14.0.3(@polkadot/util-crypto@14.0.3(@polkadot/util@14.0.3))(@polkadot/util@14.0.3))(dedot@1.4.0(typescript@7.1.2))(typescript@7.1.2)':
     dependencies:
       '@paraspell/sdk-common': 14.7.0
-      '@paraspell/sdk-core': 14.7.0(typescript@7.0.2)
+      '@paraspell/sdk-core': 14.7.0(typescript@7.1.2)
       '@polkadot/keyring': 14.0.3(@polkadot/util-crypto@14.0.3(@polkadot/util@14.0.3))(@polkadot/util@14.0.3)
-      dedot: 1.4.0(typescript@7.0.2)
+      dedot: 1.4.0(typescript@7.1.2)
     transitivePeerDependencies:
       - bufferutil
       - mppx
@@ -6017,23 +6023,23 @@ snapshots:
       '@parcel/watcher-win32-x64': 2.6.0
     optional: true
 
-  '@polkadot-cloud/connect-core@2.0.0(dedot@1.4.0(typescript@7.0.2))(rxjs@7.8.2)':
+  '@polkadot-cloud/connect-core@2.0.0(dedot@1.4.0(typescript@7.1.2))(rxjs@7.8.2)':
     dependencies:
-      '@polkadot-cloud/util-dedot': 1.0.0(dedot@1.4.0(typescript@7.0.2))
+      '@polkadot-cloud/util-dedot': 1.0.0(dedot@1.4.0(typescript@7.1.2))
       '@polkadot-cloud/utils': 1.0.0
-      dedot: 1.4.0(typescript@7.0.2)
+      dedot: 1.4.0(typescript@7.1.2)
       rxjs: 7.8.2
 
-  '@polkadot-cloud/connect-ledger@2.0.0(@polkadot-cloud/connect-core@2.0.0(dedot@1.4.0(typescript@7.0.2))(rxjs@7.8.2))(@polkadot-cloud/connect@2.0.0(dedot@1.4.0(typescript@7.0.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rxjs@7.8.2))(dedot@1.4.0(typescript@7.0.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@polkadot-cloud/connect-ledger@2.0.0(@polkadot-cloud/connect-core@2.0.0(dedot@1.4.0(typescript@7.1.2))(rxjs@7.8.2))(@polkadot-cloud/connect@2.0.0(dedot@1.4.0(typescript@7.1.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rxjs@7.8.2))(dedot@1.4.0(typescript@7.1.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
       '@ledgerhq/device-management-kit': 1.10.0(rxjs@7.8.2)
       '@ledgerhq/device-signer-kit-polkadot': 0.2.0(@ledgerhq/device-management-kit@1.10.0(rxjs@7.8.2))
       '@ledgerhq/device-transport-kit-web-hid': 1.2.4(@ledgerhq/device-management-kit@1.10.0(rxjs@7.8.2))(rxjs@7.8.2)
-      '@polkadot-cloud/connect': 2.0.0(dedot@1.4.0(typescript@7.0.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rxjs@7.8.2)
-      '@polkadot-cloud/connect-core': 2.0.0(dedot@1.4.0(typescript@7.0.2))(rxjs@7.8.2)
+      '@polkadot-cloud/connect': 2.0.0(dedot@1.4.0(typescript@7.1.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rxjs@7.8.2)
+      '@polkadot-cloud/connect-core': 2.0.0(dedot@1.4.0(typescript@7.1.2))(rxjs@7.8.2)
       '@polkadot-cloud/hooks': 1.0.0(react@19.3.1)
       '@polkadot-cloud/utils': 1.0.0
-      dedot: 1.4.0(typescript@7.0.2)
+      dedot: 1.4.0(typescript@7.1.2)
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
       rxjs: 7.8.2
@@ -6041,35 +6047,35 @@ snapshots:
       - bufferutil
       - utf-8-validate
 
-  '@polkadot-cloud/connect-proxies@1.0.0(@polkadot-cloud/connect@2.0.0(dedot@1.4.0(typescript@7.0.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rxjs@7.8.2))(dedot@1.4.0(typescript@7.0.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rxjs@7.8.2)':
+  '@polkadot-cloud/connect-proxies@1.0.0(@polkadot-cloud/connect@2.0.0(dedot@1.4.0(typescript@7.1.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rxjs@7.8.2))(dedot@1.4.0(typescript@7.1.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rxjs@7.8.2)':
     dependencies:
-      '@dedot/chaintypes': 0.263.0(dedot@1.4.0(typescript@7.0.2))
-      '@polkadot-cloud/connect': 2.0.0(dedot@1.4.0(typescript@7.0.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rxjs@7.8.2)
-      '@polkadot-cloud/connect-core': 2.0.0(dedot@1.4.0(typescript@7.0.2))(rxjs@7.8.2)
+      '@dedot/chaintypes': 0.263.0(dedot@1.4.0(typescript@7.1.2))
+      '@polkadot-cloud/connect': 2.0.0(dedot@1.4.0(typescript@7.1.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rxjs@7.8.2)
+      '@polkadot-cloud/connect-core': 2.0.0(dedot@1.4.0(typescript@7.1.2))(rxjs@7.8.2)
       '@polkadot-cloud/hooks': 1.0.0(react@19.3.1)
       '@polkadot-cloud/utils': 1.0.0
-      dedot: 1.4.0(typescript@7.0.2)
+      dedot: 1.4.0(typescript@7.1.2)
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
       rxjs: 7.8.2
 
-  '@polkadot-cloud/connect-vault@2.0.0(@polkadot-cloud/connect-core@2.0.0(dedot@1.4.0(typescript@7.0.2))(rxjs@7.8.2))(@polkadot-cloud/connect@2.0.0(dedot@1.4.0(typescript@7.0.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rxjs@7.8.2))(dedot@1.4.0(typescript@7.0.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@polkadot-cloud/connect-vault@2.0.0(@polkadot-cloud/connect-core@2.0.0(dedot@1.4.0(typescript@7.1.2))(rxjs@7.8.2))(@polkadot-cloud/connect@2.0.0(dedot@1.4.0(typescript@7.1.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rxjs@7.8.2))(dedot@1.4.0(typescript@7.1.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
-      '@polkadot-cloud/connect': 2.0.0(dedot@1.4.0(typescript@7.0.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rxjs@7.8.2)
-      '@polkadot-cloud/connect-core': 2.0.0(dedot@1.4.0(typescript@7.0.2))(rxjs@7.8.2)
-      dedot: 1.4.0(typescript@7.0.2)
+      '@polkadot-cloud/connect': 2.0.0(dedot@1.4.0(typescript@7.1.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rxjs@7.8.2)
+      '@polkadot-cloud/connect-core': 2.0.0(dedot@1.4.0(typescript@7.1.2))(rxjs@7.8.2)
+      dedot: 1.4.0(typescript@7.1.2)
       html5-qrcode: 2.3.8
       qrcode-generator: 1.5.0
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
 
-  '@polkadot-cloud/connect@2.0.0(dedot@1.4.0(typescript@7.0.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rxjs@7.8.2)':
+  '@polkadot-cloud/connect@2.0.0(dedot@1.4.0(typescript@7.1.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rxjs@7.8.2)':
     dependencies:
-      '@polkadot-cloud/connect-core': 2.0.0(dedot@1.4.0(typescript@7.0.2))(rxjs@7.8.2)
+      '@polkadot-cloud/connect-core': 2.0.0(dedot@1.4.0(typescript@7.1.2))(rxjs@7.8.2)
       '@polkadot-cloud/hooks': 1.0.0(react@19.3.1)
-      '@polkadot-cloud/util-dedot': 1.0.0(dedot@1.4.0(typescript@7.0.2))
+      '@polkadot-cloud/util-dedot': 1.0.0(dedot@1.4.0(typescript@7.1.2))
       '@polkadot-cloud/utils': 1.0.0
-      dedot: 1.4.0(typescript@7.0.2)
+      dedot: 1.4.0(typescript@7.1.2)
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
       rxjs: 7.8.2
@@ -6078,16 +6084,16 @@ snapshots:
     dependencies:
       react: 19.3.1
 
-  '@polkadot-cloud/ui@1.0.0(dedot@1.4.0(typescript@7.0.2))(react@19.3.1)':
+  '@polkadot-cloud/ui@1.0.0(dedot@1.4.0(typescript@7.1.2))(react@19.3.1)':
     dependencies:
-      '@polkadot-cloud/util-dedot': 1.0.0(dedot@1.4.0(typescript@7.0.2))
+      '@polkadot-cloud/util-dedot': 1.0.0(dedot@1.4.0(typescript@7.1.2))
       blakejs: 1.2.1
-      dedot: 1.4.0(typescript@7.0.2)
+      dedot: 1.4.0(typescript@7.1.2)
       react: 19.3.1
 
-  '@polkadot-cloud/util-dedot@1.0.0(dedot@1.4.0(typescript@7.0.2))':
+  '@polkadot-cloud/util-dedot@1.0.0(dedot@1.4.0(typescript@7.1.2))':
     dependencies:
-      dedot: 1.4.0(typescript@7.0.2)
+      dedot: 1.4.0(typescript@7.1.2)
 
   '@polkadot-cloud/utils@1.0.0':
     dependencies:
@@ -7108,12 +7114,12 @@ snapshots:
       '@svgr/babel-plugin-transform-react-native-svg': 8.1.0(@babel/core@7.29.7(supports-color@10.2.2))
       '@svgr/babel-plugin-transform-svg-component': 8.0.0(@babel/core@7.29.7(supports-color@10.2.2))
 
-  '@svgr/core@8.1.0(supports-color@10.2.2)(typescript@7.0.2)':
+  '@svgr/core@8.1.0(supports-color@10.2.2)(typescript@7.1.2)':
     dependencies:
       '@babel/core': 7.29.7(supports-color@10.2.2)
       '@svgr/babel-preset': 8.1.0(@babel/core@7.29.7(supports-color@10.2.2))
       camelcase: 6.3.0
-      cosmiconfig: 8.3.6(typescript@7.0.2)
+      cosmiconfig: 8.3.6(typescript@7.1.2)
       snake-case: 3.0.4
     transitivePeerDependencies:
       - supports-color
@@ -7124,11 +7130,11 @@ snapshots:
       '@babel/types': 7.29.8
       entities: 4.5.0
 
-  '@svgr/plugin-jsx@8.1.0(@svgr/core@8.1.0(supports-color@10.2.2)(typescript@7.0.2))(supports-color@10.2.2)':
+  '@svgr/plugin-jsx@8.1.0(@svgr/core@8.1.0(supports-color@10.2.2)(typescript@7.1.2))(supports-color@10.2.2)':
     dependencies:
       '@babel/core': 7.29.7(supports-color@10.2.2)
       '@svgr/babel-preset': 8.1.0(@babel/core@7.29.7(supports-color@10.2.2))
-      '@svgr/core': 8.1.0(supports-color@10.2.2)(typescript@7.0.2)
+      '@svgr/core': 8.1.0(supports-color@10.2.2)(typescript@7.1.2)
       '@svgr/hast-util-to-babel-ast': 8.0.0
       svg-parser: 2.1.0
     transitivePeerDependencies:
@@ -7187,64 +7193,67 @@ snapshots:
 
   '@types/tough-cookie@4.0.5': {}
 
-  '@typescript/typescript-aix-ppc64@7.0.2':
+  '@typescript/typescript-aix-ppc64@7.1.2':
     optional: true
 
-  '@typescript/typescript-darwin-arm64@7.0.2':
+  '@typescript/typescript-android-arm64@7.1.2':
     optional: true
 
-  '@typescript/typescript-darwin-x64@7.0.2':
+  '@typescript/typescript-darwin-arm64@7.1.2':
     optional: true
 
-  '@typescript/typescript-freebsd-arm64@7.0.2':
+  '@typescript/typescript-darwin-x64@7.1.2':
     optional: true
 
-  '@typescript/typescript-freebsd-x64@7.0.2':
+  '@typescript/typescript-freebsd-arm64@7.1.2':
     optional: true
 
-  '@typescript/typescript-linux-arm64@7.0.2':
+  '@typescript/typescript-freebsd-x64@7.1.2':
     optional: true
 
-  '@typescript/typescript-linux-arm@7.0.2':
+  '@typescript/typescript-linux-arm64@7.1.2':
     optional: true
 
-  '@typescript/typescript-linux-loong64@7.0.2':
+  '@typescript/typescript-linux-arm@7.1.2':
     optional: true
 
-  '@typescript/typescript-linux-mips64el@7.0.2':
+  '@typescript/typescript-linux-loong64@7.1.2':
     optional: true
 
-  '@typescript/typescript-linux-ppc64@7.0.2':
+  '@typescript/typescript-linux-mips64el@7.1.2':
     optional: true
 
-  '@typescript/typescript-linux-riscv64@7.0.2':
+  '@typescript/typescript-linux-ppc64@7.1.2':
     optional: true
 
-  '@typescript/typescript-linux-s390x@7.0.2':
+  '@typescript/typescript-linux-riscv64@7.1.2':
     optional: true
 
-  '@typescript/typescript-linux-x64@7.0.2':
+  '@typescript/typescript-linux-s390x@7.1.2':
     optional: true
 
-  '@typescript/typescript-netbsd-arm64@7.0.2':
+  '@typescript/typescript-linux-x64@7.1.2':
     optional: true
 
-  '@typescript/typescript-netbsd-x64@7.0.2':
+  '@typescript/typescript-netbsd-arm64@7.1.2':
     optional: true
 
-  '@typescript/typescript-openbsd-arm64@7.0.2':
+  '@typescript/typescript-netbsd-x64@7.1.2':
     optional: true
 
-  '@typescript/typescript-openbsd-x64@7.0.2':
+  '@typescript/typescript-openbsd-arm64@7.1.2':
     optional: true
 
-  '@typescript/typescript-sunos-x64@7.0.2':
+  '@typescript/typescript-openbsd-x64@7.1.2':
     optional: true
 
-  '@typescript/typescript-win32-arm64@7.0.2':
+  '@typescript/typescript-sunos-x64@7.1.2':
     optional: true
 
-  '@typescript/typescript-win32-x64@7.0.2':
+  '@typescript/typescript-win32-arm64@7.1.2':
+    optional: true
+
+  '@typescript/typescript-win32-x64@7.1.2':
     optional: true
 
   '@vitejs/plugin-react@6.3.1(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(sass@1.109.0)(tsx@4.23.16))':
@@ -7279,9 +7288,9 @@ snapshots:
     dependencies:
       tslib: 2.8.1
 
-  abitype@1.2.3(typescript@7.0.2):
+  abitype@1.2.3(typescript@7.1.2):
     optionalDependencies:
-      typescript: 7.0.2
+      typescript: 7.1.2
 
   ajv@8.20.0:
     dependencies:
@@ -7404,23 +7413,23 @@ snapshots:
 
   cookie@1.1.1: {}
 
-  cosmiconfig@8.3.6(typescript@7.0.2):
+  cosmiconfig@8.3.6(typescript@7.1.2):
     dependencies:
       import-fresh: 3.3.1
       js-yaml: 4.3.2
       parse-json: 5.2.0
       path-type: 4.0.0
     optionalDependencies:
-      typescript: 7.0.2
+      typescript: 7.1.2
 
-  cosmiconfig@9.0.2(typescript@7.0.2):
+  cosmiconfig@9.0.2(typescript@7.1.2):
     dependencies:
       env-paths: 2.2.1
       import-fresh: 3.3.1
       js-yaml: 4.3.2
       parse-json: 5.2.0
     optionalDependencies:
-      typescript: 7.0.2
+      typescript: 7.1.2
 
   css-color-keywords@1.0.0: {}
 
@@ -7458,12 +7467,12 @@ snapshots:
 
   decimal.js@10.6.0: {}
 
-  dedot@1.4.0(typescript@7.0.2):
+  dedot@1.4.0(typescript@7.1.2):
     dependencies:
       '@dedot/api': 1.4.0(patch_hash=faab74f35f2a1797a55fd313727863167e15a94698732b0b585c00053bd7bbcf)
-      '@dedot/cli': 1.4.0(typescript@7.0.2)
+      '@dedot/cli': 1.4.0(typescript@7.1.2)
       '@dedot/codecs': 1.4.0
-      '@dedot/contracts': 1.4.0(typescript@7.0.2)
+      '@dedot/contracts': 1.4.0(typescript@7.1.2)
       '@dedot/merkleized-metadata': 1.4.0(patch_hash=bb034bc8f29d45fd93d827dfc9e53ac35ac83839ad763f082dbed12fd92039f9)
       '@dedot/providers': 1.4.0
       '@dedot/runtime-specs': 1.4.0
@@ -7683,9 +7692,9 @@ snapshots:
     dependencies:
       '@babel/runtime': 7.29.7
 
-  i18next@27.2.12(typescript@7.0.2):
+  i18next@27.2.12(typescript@7.1.2):
     optionalDependencies:
-      typescript: 7.0.2
+      typescript: 7.1.2
 
   ignore@7.0.10: {}
 
@@ -7975,7 +7984,7 @@ snapshots:
       stdin-discarder: 0.3.2
       string-width: 8.3.0
 
-  ox@0.14.59(typescript@7.0.2):
+  ox@0.14.59(typescript@7.1.2):
     dependencies:
       '@adraffy/ens-normalize': 1.11.1
       '@noble/ciphers': 1.3.0
@@ -7983,14 +7992,14 @@ snapshots:
       '@noble/hashes': 1.8.0
       '@scure/bip32': 1.7.0
       '@scure/bip39': 1.6.0
-      abitype: 1.2.3(typescript@7.0.2)
+      abitype: 1.2.3(typescript@7.1.2)
       eventemitter3: 5.0.1
     optionalDependencies:
-      typescript: 7.0.2
+      typescript: 7.1.2
     transitivePeerDependencies:
       - zod
 
-  ox@0.14.67(typescript@7.0.2):
+  ox@0.14.67(typescript@7.1.2):
     dependencies:
       '@adraffy/ens-normalize': 1.11.1
       '@noble/ciphers': 1.3.0
@@ -7998,10 +8007,10 @@ snapshots:
       '@noble/hashes': 1.8.0
       '@scure/bip32': 1.7.0
       '@scure/bip39': 1.6.0
-      abitype: 1.2.3(typescript@7.0.2)
+      abitype: 1.2.3(typescript@7.1.2)
       eventemitter3: 5.0.1
     optionalDependencies:
-      typescript: 7.0.2
+      typescript: 7.1.2
     transitivePeerDependencies:
       - zod
 
@@ -8182,14 +8191,14 @@ snapshots:
       react: 19.3.1
       react-fast-compare: 3.2.2
 
-  react-i18next@18.0.4(@types/react@19.3.3)(i18next@27.2.12(typescript@7.0.2))(react@19.3.1)(typescript@7.0.2):
+  react-i18next@18.0.4(@types/react@19.3.3)(i18next@27.2.12(typescript@7.1.2))(react@19.3.1)(typescript@7.1.2):
     dependencies:
       html-parse-stringify: 4.0.1
-      i18next: 27.2.12(typescript@7.0.2)
+      i18next: 27.2.12(typescript@7.1.2)
       react: 19.3.1
     optionalDependencies:
       '@types/react': 19.3.3
-      typescript: 7.0.2
+      typescript: 7.1.2
 
   react-is@18.3.1: {}
 
@@ -8400,39 +8409,39 @@ snapshots:
     optionalDependencies:
       react-dom: 19.3.1(react@19.3.1)
 
-  stylelint-config-recommended-scss@17.0.1(postcss@8.5.35)(stylelint@17.16.0(supports-color@10.2.2)(typescript@7.0.2)):
+  stylelint-config-recommended-scss@17.0.1(postcss@8.5.35)(stylelint@17.16.0(supports-color@10.2.2)(typescript@7.1.2)):
     dependencies:
       postcss-scss: 4.0.9(postcss@8.5.35)
-      stylelint: 17.16.0(supports-color@10.2.2)(typescript@7.0.2)
-      stylelint-config-recommended: 18.0.0(stylelint@17.16.0(supports-color@10.2.2)(typescript@7.0.2))
-      stylelint-scss: 7.3.0(stylelint@17.16.0(supports-color@10.2.2)(typescript@7.0.2))
+      stylelint: 17.16.0(supports-color@10.2.2)(typescript@7.1.2)
+      stylelint-config-recommended: 18.0.0(stylelint@17.16.0(supports-color@10.2.2)(typescript@7.1.2))
+      stylelint-scss: 7.3.0(stylelint@17.16.0(supports-color@10.2.2)(typescript@7.1.2))
     optionalDependencies:
       postcss: 8.5.35
 
-  stylelint-config-recommended@18.0.0(stylelint@17.16.0(supports-color@10.2.2)(typescript@7.0.2)):
+  stylelint-config-recommended@18.0.0(stylelint@17.16.0(supports-color@10.2.2)(typescript@7.1.2)):
     dependencies:
-      stylelint: 17.16.0(supports-color@10.2.2)(typescript@7.0.2)
+      stylelint: 17.16.0(supports-color@10.2.2)(typescript@7.1.2)
 
-  stylelint-config-standard-scss@17.0.0(postcss@8.5.35)(stylelint@17.16.0(supports-color@10.2.2)(typescript@7.0.2)):
+  stylelint-config-standard-scss@17.0.0(postcss@8.5.35)(stylelint@17.16.0(supports-color@10.2.2)(typescript@7.1.2)):
     dependencies:
-      stylelint: 17.16.0(supports-color@10.2.2)(typescript@7.0.2)
-      stylelint-config-recommended-scss: 17.0.1(postcss@8.5.35)(stylelint@17.16.0(supports-color@10.2.2)(typescript@7.0.2))
-      stylelint-config-standard: 40.0.0(stylelint@17.16.0(supports-color@10.2.2)(typescript@7.0.2))
+      stylelint: 17.16.0(supports-color@10.2.2)(typescript@7.1.2)
+      stylelint-config-recommended-scss: 17.0.1(postcss@8.5.35)(stylelint@17.16.0(supports-color@10.2.2)(typescript@7.1.2))
+      stylelint-config-standard: 40.0.0(stylelint@17.16.0(supports-color@10.2.2)(typescript@7.1.2))
     optionalDependencies:
       postcss: 8.5.35
 
-  stylelint-config-standard@40.0.0(stylelint@17.16.0(supports-color@10.2.2)(typescript@7.0.2)):
+  stylelint-config-standard@40.0.0(stylelint@17.16.0(supports-color@10.2.2)(typescript@7.1.2)):
     dependencies:
-      stylelint: 17.16.0(supports-color@10.2.2)(typescript@7.0.2)
-      stylelint-config-recommended: 18.0.0(stylelint@17.16.0(supports-color@10.2.2)(typescript@7.0.2))
+      stylelint: 17.16.0(supports-color@10.2.2)(typescript@7.1.2)
+      stylelint-config-recommended: 18.0.0(stylelint@17.16.0(supports-color@10.2.2)(typescript@7.1.2))
 
-  stylelint-order@9.0.0(stylelint@17.16.0(supports-color@10.2.2)(typescript@7.0.2)):
+  stylelint-order@9.0.0(stylelint@17.16.0(supports-color@10.2.2)(typescript@7.1.2)):
     dependencies:
       postcss: 8.5.35
       postcss-sorting: 11.0.0(postcss@8.5.35)
-      stylelint: 17.16.0(supports-color@10.2.2)(typescript@7.0.2)
+      stylelint: 17.16.0(supports-color@10.2.2)(typescript@7.1.2)
 
-  stylelint-scss@7.3.0(stylelint@17.16.0(supports-color@10.2.2)(typescript@7.0.2)):
+  stylelint-scss@7.3.0(stylelint@17.16.0(supports-color@10.2.2)(typescript@7.1.2)):
     dependencies:
       '@csstools/css-calc': 3.4.1(@csstools/css-parser-algorithms@4.0.1(@csstools/css-tokenizer@4.0.2))(@csstools/css-tokenizer@4.0.2)
       '@csstools/css-parser-algorithms': 4.0.1(@csstools/css-tokenizer@4.0.2)
@@ -8445,9 +8454,9 @@ snapshots:
       postcss-resolve-nested-selector: 0.1.6
       postcss-selector-parser: 7.1.6
       postcss-value-parser: 4.2.0
-      stylelint: 17.16.0(supports-color@10.2.2)(typescript@7.0.2)
+      stylelint: 17.16.0(supports-color@10.2.2)(typescript@7.1.2)
 
-  stylelint@17.16.0(supports-color@10.2.2)(typescript@7.0.2):
+  stylelint@17.16.0(supports-color@10.2.2)(typescript@7.1.2):
     dependencies:
       '@csstools/css-calc': 3.4.1(@csstools/css-parser-algorithms@4.0.1(@csstools/css-tokenizer@4.0.2))(@csstools/css-tokenizer@4.0.2)
       '@csstools/css-parser-algorithms': 4.0.1(@csstools/css-tokenizer@4.0.2)
@@ -8457,7 +8466,7 @@ snapshots:
       '@csstools/selector-resolve-nested': 4.0.2(postcss-selector-parser@7.1.6)
       '@csstools/selector-specificity': 6.0.0(postcss-selector-parser@7.1.6)
       colord: 2.10.0
-      cosmiconfig: 9.0.2(typescript@7.0.2)
+      cosmiconfig: 9.0.2(typescript@7.1.2)
       css-functions-list: 3.3.3
       css-tree: 3.2.1
       debug: 4.4.3(supports-color@10.2.2)
@@ -8548,28 +8557,29 @@ snapshots:
     optionalDependencies:
       fsevents: 2.3.3
 
-  typescript@7.0.2:
+  typescript@7.1.2:
     optionalDependencies:
-      '@typescript/typescript-aix-ppc64': 7.0.2
-      '@typescript/typescript-darwin-arm64': 7.0.2
-      '@typescript/typescript-darwin-x64': 7.0.2
-      '@typescript/typescript-freebsd-arm64': 7.0.2
-      '@typescript/typescript-freebsd-x64': 7.0.2
-      '@typescript/typescript-linux-arm': 7.0.2
-      '@typescript/typescript-linux-arm64': 7.0.2
-      '@typescript/typescript-linux-loong64': 7.0.2
-      '@typescript/typescript-linux-mips64el': 7.0.2
-      '@typescript/typescript-linux-ppc64': 7.0.2
-      '@typescript/typescript-linux-riscv64': 7.0.2
-      '@typescript/typescript-linux-s390x': 7.0.2
-      '@typescript/typescript-linux-x64': 7.0.2
-      '@typescript/typescript-netbsd-arm64': 7.0.2
-      '@typescript/typescript-netbsd-x64': 7.0.2
-      '@typescript/typescript-openbsd-arm64': 7.0.2
-      '@typescript/typescript-openbsd-x64': 7.0.2
-      '@typescript/typescript-sunos-x64': 7.0.2
-      '@typescript/typescript-win32-arm64': 7.0.2
-      '@typescript/typescript-win32-x64': 7.0.2
+      '@typescript/typescript-aix-ppc64': 7.1.2
+      '@typescript/typescript-android-arm64': 7.1.2
+      '@typescript/typescript-darwin-arm64': 7.1.2
+      '@typescript/typescript-darwin-x64': 7.1.2
+      '@typescript/typescript-freebsd-arm64': 7.1.2
+      '@typescript/typescript-freebsd-x64': 7.1.2
+      '@typescript/typescript-linux-arm': 7.1.2
+      '@typescript/typescript-linux-arm64': 7.1.2
+      '@typescript/typescript-linux-loong64': 7.1.2
+      '@typescript/typescript-linux-mips64el': 7.1.2
+      '@typescript/typescript-linux-ppc64': 7.1.2
+      '@typescript/typescript-linux-riscv64': 7.1.2
+      '@typescript/typescript-linux-s390x': 7.1.2
+      '@typescript/typescript-linux-x64': 7.1.2
+      '@typescript/typescript-netbsd-arm64': 7.1.2
+      '@typescript/typescript-netbsd-x64': 7.1.2
+      '@typescript/typescript-openbsd-arm64': 7.1.2
+      '@typescript/typescript-openbsd-x64': 7.1.2
+      '@typescript/typescript-sunos-x64': 7.1.2
+      '@typescript/typescript-win32-arm64': 7.1.2
+      '@typescript/typescript-win32-x64': 7.1.2
 
   uglify-js@3.19.3:
     optional: true
@@ -8612,35 +8622,35 @@ snapshots:
 
   uuid@11.0.3: {}
 
-  viem@2.57.14(typescript@7.0.2):
+  viem@2.57.14(typescript@7.1.2):
     dependencies:
       '@noble/curves': 1.9.1
       '@noble/hashes': 1.8.0
       '@scure/bip32': 1.7.0
       '@scure/bip39': 1.6.0
-      abitype: 1.2.3(typescript@7.0.2)
+      abitype: 1.2.3(typescript@7.1.2)
       isows: 1.0.7(ws@8.21.0)
-      ox: 0.14.59(typescript@7.0.2)
+      ox: 0.14.59(typescript@7.1.2)
       ws: 8.21.0
     optionalDependencies:
-      typescript: 7.0.2
+      typescript: 7.1.2
     transitivePeerDependencies:
       - bufferutil
       - utf-8-validate
       - zod
 
-  viem@2.58.8(typescript@7.0.2):
+  viem@2.58.8(typescript@7.1.2):
     dependencies:
       '@noble/curves': 1.9.1
       '@noble/hashes': 1.8.0
       '@scure/bip32': 1.7.0
       '@scure/bip39': 1.6.0
-      abitype: 1.2.3(typescript@7.0.2)
+      abitype: 1.2.3(typescript@7.1.2)
       isows: 1.0.7(ws@8.21.0)
-      ox: 0.14.67(typescript@7.0.2)
+      ox: 0.14.67(typescript@7.1.2)
       ws: 8.21.0
     optionalDependencies:
-      typescript: 7.0.2
+      typescript: 7.1.2
     transitivePeerDependencies:
       - bufferutil
       - utf-8-validate
@@ -8657,7 +8667,7 @@ snapshots:
       - rollup
       - supports-color
 
-  vite-plugin-checker@1.1.0(@biomejs/biome@2.6.11)(meow@14.1.0)(stylelint@17.16.0(supports-color@10.2.2)(typescript@7.0.2))(typescript@7.0.2)(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(sass@1.109.0)(tsx@4.23.16)):
+  vite-plugin-checker@1.1.0(@biomejs/biome@2.6.11)(meow@14.1.0)(stylelint@17.16.0(supports-color@10.2.2)(typescript@7.1.2))(typescript@7.1.2)(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(sass@1.109.0)(tsx@4.23.16)):
     dependencies:
       '@babel/code-frame': 8.0.6
       chokidar: 6.0.0
@@ -8668,14 +8678,14 @@ snapshots:
     optionalDependencies:
       '@biomejs/biome': 2.6.11
       meow: 14.1.0
-      stylelint: 17.16.0(supports-color@10.2.2)(typescript@7.0.2)
-      typescript: 7.0.2
+      stylelint: 17.16.0(supports-color@10.2.2)(typescript@7.1.2)
+      typescript: 7.1.2
 
-  vite-plugin-svgr@5.2.0(supports-color@10.2.2)(typescript@7.0.2)(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(sass@1.109.0)(tsx@4.23.16)):
+  vite-plugin-svgr@5.2.0(supports-color@10.2.2)(typescript@7.1.2)(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(sass@1.109.0)(tsx@4.23.16)):
     dependencies:
       '@rollup/pluginutils': 5.4.0
-      '@svgr/core': 8.1.0(supports-color@10.2.2)(typescript@7.0.2)
-      '@svgr/plugin-jsx': 8.1.0(@svgr/core@8.1.0(supports-color@10.2.2)(typescript@7.0.2))(supports-color@10.2.2)
+      '@svgr/core': 8.1.0(supports-color@10.2.2)(typescript@7.1.2)
+      '@svgr/plugin-jsx': 8.1.0(@svgr/core@8.1.0(supports-color@10.2.2)(typescript@7.1.2))(supports-color@10.2.2)
       vite: 8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(sass@1.109.0)(tsx@4.23.16)
     transitivePeerDependencies:
       - rollup
