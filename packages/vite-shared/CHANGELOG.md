@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.0](https://github.com/polkadot-cloud/polkadot-cloud-apps/compare/vite-shared-v0.3.0...vite-shared-v0.4.0) (2026-12-23)
+
+
+### Features
+
+* **refactor:** Refresh og images & meta generation ([#4008](https://github.com/polkadot-cloud/polkadot-cloud-apps/issues/4008)) ([63ad246](https://github.com/polkadot-cloud/polkadot-cloud-apps/commit/63ad246d2d5be3b376f5c127995ec38840b281d0))
+
 ## [0.3.0](https://github.com/polkadot-cloud/polkadot-cloud-apps/compare/vite-shared-v0.2.0...vite-shared-v0.3.0) (2026-10-28)
 
 ### Features
