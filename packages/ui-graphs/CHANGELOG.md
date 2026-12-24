@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.7.0](https://github.com/polkadot-cloud/polkadot-cloud-apps/compare/ui-graphs-v1.6.0...ui-graphs-v1.7.0) (2026-12-23)
+
+
+### Features
+
+* Add liquidity reserves UI ([#4009](https://github.com/polkadot-cloud/polkadot-cloud-apps/issues/4009)) ([ce4d6a6](https://github.com/polkadot-cloud/polkadot-cloud-apps/commit/ce4d6a6c891802443411eb0dbb9db1f329c8dd27))
+* validator backing history ([eb7adbb](https://github.com/polkadot-cloud/polkadot-cloud-apps/commit/eb7adbb5067aa5e751819e54dbce8dd7f88d46b6))
+
 ## [1.6.0](https://github.com/polkadot-cloud/polkadot-cloud-apps/compare/ui-graphs-v1.5.0...ui-graphs-v1.6.0) (2026-10-28)
 
 ### Features
