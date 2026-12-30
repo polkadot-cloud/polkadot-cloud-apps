@@ -1010,8 +1010,8 @@ importers:
         specifier: ^18.0.10
         version: 18.0.10
       openai:
-        specifier: ^7.80.0
-        version: 7.80.0(undici@8.14.1)(ws@8.22.0)
+        specifier: ^7.82.1
+        version: 7.82.1(undici@8.14.1)(ws@8.22.0)
     devDependencies:
       '@types/node':
         specifier: ^26.6.12
@@ -4483,8 +4483,8 @@ packages:
     resolution: {integrity: sha512-7x81NCL719oNbsq/3mh+hVrAWmFuEYUqrq/Iw3kUzH8ReypT9QQ0BLoJS7/G9k6N81XjW4qHWtjWwe/9eLy1EQ==}
     engines: {node: '>=12'}
 
-  openai@7.80.0:
-    resolution: {integrity: sha512-rC8hHxlGzmoMkXXA9W+2yGTvUev4tc4BxdFJA5y7Lv0PSP3r/4Smdok/acY2qD9W4kGMjteNaQzBIDHxLBkuUg==}
+  openai@7.82.1:
+    resolution: {integrity: sha512-wp8iUrN4FgrT591fiB1LRBJ8DA30R3cO2CfCpBoARePYtbtVz4u3jTTqY7q5FRdC2w/ZK8fpRPDBn2ZhjfOEtA==}
     engines: {node: '>=22.0.0'}
     peerDependencies:
       '@aws-sdk/credential-provider-node': '>=3.972.0 <4'
@@ -7966,7 +7966,7 @@ snapshots:
       is-docker: 2.2.1
       is-wsl: 2.2.0
 
-  openai@7.80.0(undici@8.14.1)(ws@8.22.0):
+  openai@7.82.1(undici@8.14.1)(ws@8.22.0):
     optionalDependencies:
       undici: 8.14.1
       ws: 8.22.0
