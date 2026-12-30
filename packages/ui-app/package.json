@@ -39,7 +39,7 @@
 		"rc-slider": "^11.1.6",
 		"react": "^19.3.1",
 		"react-helmet-async": "^3.2.0",
-		"react-i18next": "^18.0.4",
+		"react-i18next": "^18.0.5",
 		"react-router-dom": "^7.18.8",
 		"simplebar-react": "3.3.2",
 		"styled-components": "^6.7.0",
