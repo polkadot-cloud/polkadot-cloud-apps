@@ -1431,11 +1431,11 @@ importers:
         specifier: ^11.1.5
         version: 11.1.5
       chart.js:
-        specifier: ^4.6.3
-        version: 4.6.3
+        specifier: ^4.6.4
+        version: 4.6.4
       chartjs-plugin-annotation:
         specifier: ^3.1.0
-        version: 3.1.0(chart.js@4.6.3)
+        version: 3.1.0(chart.js@4.6.4)
       chroma-js:
         specifier: ^3.3.1
         version: 3.3.1
@@ -1456,7 +1456,7 @@ importers:
         version: 19.3.1
       react-chartjs-2:
         specifier: ^6.0.2
-        version: 6.0.2(chart.js@4.6.3)(react@19.3.1)
+        version: 6.0.2(chart.js@4.6.4)(react@19.3.1)
       styled-components:
         specifier: ^6.7.0
         version: 6.7.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -3794,8 +3794,8 @@ packages:
   character-entities@2.0.2:
     resolution: {integrity: sha512-shx7oQ0Awen/BRIdkjkvz54PnEEI/EjwXDSIZp86/KKdbafHh1Df/RYGBhn4hbe2+uKC9FnT5UCEdyPz3ai9hQ==}
 
-  chart.js@4.6.3:
-    resolution: {integrity: sha512-KbF9XJ3USE/eqhh5yNJh5fNIu/yDtVabYaNk2SueG86wpmN4XPAp+EAiOsTMQWdvnhUEDfvqd3RJuM37cWEKXg==}
+  chart.js@4.6.4:
+    resolution: {integrity: sha512-gY/VvLgTTN1lLn3CPDjkaNp3SGj8rYbE0mQy3DAGJO4Gi8wyRz3045j8srUntjZpJCwErHBJ/bww1X9OGnZdAQ==}
     engines: {pnpm: '>=12'}
 
   chartjs-plugin-annotation@3.1.0:
@@ -7365,13 +7365,13 @@ snapshots:
 
   character-entities@2.0.2: {}
 
-  chart.js@4.6.3:
+  chart.js@4.6.4:
     dependencies:
       '@kurkle/color': 0.6.6
 
-  chartjs-plugin-annotation@3.1.0(chart.js@4.6.3):
+  chartjs-plugin-annotation@3.1.0(chart.js@4.6.4):
     dependencies:
-      chart.js: 4.6.3
+      chart.js: 4.6.4
 
   chokidar@5.0.0:
     dependencies:
@@ -8168,9 +8168,9 @@ snapshots:
       react-dom: 19.3.1(react@19.3.1)
       react-is: 18.3.1
 
-  react-chartjs-2@6.0.2(chart.js@4.6.3)(react@19.3.1):
+  react-chartjs-2@6.0.2(chart.js@4.6.4)(react@19.3.1):
     dependencies:
-      chart.js: 4.6.3
+      chart.js: 4.6.4
       react: 19.3.1
 
   react-dom@19.3.1(react@19.3.1):
