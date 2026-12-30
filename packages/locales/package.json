@@ -22,7 +22,7 @@
 		"date-fns": "^4.4.0",
 		"event-tracking": "workspace:*",
 		"i18next": "^27.2.16",
-		"react-i18next": "^18.0.4",
+		"react-i18next": "^18.0.5",
 		"utils": "workspace:*"
 	},
 	"devDependencies": {
