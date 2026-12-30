@@ -22,7 +22,7 @@
 		"@types/react-dom": "^19.2.7",
 		"@types/react-helmet": "^6.1.11",
 		"@vitejs/plugin-react": "^6.4.0",
-		"globals": "^17.15.0",
+		"globals": "^17.15.1",
 		"postcss": "^8.5.35",
 		"postcss-scss": "^4.0.9",
 		"prettier": "^3.10.3",
