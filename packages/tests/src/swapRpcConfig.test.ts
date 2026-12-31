@@ -111,6 +111,25 @@ test.each([
 	},
 )
 
+test('Paseo excludes the misrouted Asset Hub RPC from saved and Auto RPC choices', async () => {
+	const { getRpcEndpointList } = await import('../../consts/src/rpc')
+	const { getInitialRpcEndpoints } = await import('../../global-bus/src/util')
+	const saved = {
+		paseo: 'StakeWorld',
+		'people-paseo': 'Amforc',
+		paseomint: 'StakeWorld',
+	}
+	localStorage.setItem('paseoRpcEndpoints', JSON.stringify(saved))
+	expect((await getInitialRpcEndpoints('paseo')).paseomint).toBe('TurboFlakes')
+	expect(getRpcEndpointList('paseomint')).not.toContain(
+		'wss://pas-rpc.stakeworld.io/assethub',
+	)
+
+	saved.paseomint = 'IBP1'
+	localStorage.setItem('paseoRpcEndpoints', JSON.stringify(saved))
+	expect(await getInitialRpcEndpoints('paseo')).toEqual(saved)
+})
+
 test.each([
 	['ws', false],
 	['ws', true],

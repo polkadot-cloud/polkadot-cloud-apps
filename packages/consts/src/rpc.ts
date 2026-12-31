@@ -23,10 +23,12 @@ const getCloudRpcEndpoint = (endpoint: string): string => {
 	return url.href
 }
 
-export const DefaultRpcProviderByChain: Partial<Record<RpcChainId, string>> =
-	cloudRpcEnabled
+export const DefaultRpcProviderByChain: Partial<Record<RpcChainId, string>> = {
+	paseomint: 'TurboFlakes',
+	...(cloudRpcEnabled
 		? { statemint: 'Polkadot Cloud', 'people-polkadot': 'Polkadot Cloud' }
-		: {}
+		: {}),
+}
 
 export const RpcEndpointsByChain: Record<RpcChainId, RpcEndpoints> = {
 	polkadot: {
@@ -102,7 +104,6 @@ export const RpcEndpointsByChain: Record<RpcChainId, RpcEndpoints> = {
 		IBP1: 'wss://sys.ibp.network/asset-hub-paseo',
 		IBP2: 'wss://asset-hub-paseo.dotters.network',
 		Dwellir: 'wss://asset-hub-paseo-rpc.dwellir.com',
-		StakeWorld: 'wss://pas-rpc.stakeworld.io/assethub',
 		TurboFlakes: 'wss://sys.turboflakes.io/asset-hub-paseo',
 	},
 	hydration: {

@@ -6,10 +6,10 @@ import { DedotClient } from 'dedot'
 import { EventEmitter } from 'dedot/utils'
 import { afterEach, beforeEach, expect, test, vi } from 'vitest'
 import { getDefaultService } from '../../dedot-api/src/start'
-import { getApiStatus } from '../../global-bus/src/apiStatus'
+import { getApiStatus, setApiStatus } from '../../global-bus/src/apiStatus'
 
 const client = vi.hoisted(() => ({
-	addChain: vi.fn(async () => ({})),
+	addChain: vi.fn(async () => ({ remove: vi.fn() })),
 	terminate: vi.fn(async () => {}),
 }))
 vi.mock('dedot/smoldot/with-worker', () => ({ startWithWorker: () => client }))
@@ -60,9 +60,28 @@ test('hub events update both statuses until the light client is stopped', async 
 	expect(terminate).toHaveBeenCalledOnce()
 })
 
+test('a pending People connection cannot delay worker cleanup or overwrite newer status', async () => {
+	type Client = Awaited<ReturnType<typeof DedotClient.new>>
+	const hub = Object.assign(new EventEmitter(), { disconnect: vi.fn() })
+	const pending = Promise.withResolvers<Client>()
+	vi.spyOn(DedotClient, 'new')
+		.mockResolvedValueOnce(hub as unknown as Client)
+		.mockReturnValueOnce(pending.promise)
+	const service = await connect()
+	const identities = service.interface.query.identityOfMulti([])
+	expect(getApiStatus('people-polkadot')).toBe('connecting')
+
+	await service.unsubscribe()
+	expect(terminate).toHaveBeenCalledOnce()
+	setApiStatus('people-polkadot', 'ready')
+	pending.reject(new Error('disconnected'))
+	await expect(identities).rejects.toThrow('disconnected')
+	expect(getApiStatus('people-polkadot')).toBe('ready')
+})
+
 test('a partial light client setup releases the shared client and worker', async () => {
 	client.addChain
-		.mockResolvedValueOnce({})
+		.mockResolvedValueOnce({ remove: vi.fn() })
 		.mockRejectedValueOnce(new Error('offline'))
 	await expect(connect()).rejects.toThrow('offline')
 	expect(client.terminate).toHaveBeenCalledOnce()

@@ -84,7 +84,7 @@ export class BaseService<
 		this.apiStatus = {
 			hub: new ApiStatus(this.apiHub, ids[0]),
 		}
-		this.identityManager = new IdentityManager(this.providerPeople, this.ids[0])
+		this.identityManager = new IdentityManager(this.providerPeople, this.ids[1])
 	}
 
 	// Standard getLiveApi implementation used by all services. Currently only supporting hub api.
