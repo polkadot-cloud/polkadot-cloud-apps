@@ -9,9 +9,6 @@ import type { PaseoPeopleApi } from '@dedot/chaintypes/paseo-people'
 import type { PolkadotAssetHubApi } from '@dedot/chaintypes/polkadot-asset-hub'
 import type { PolkadotPeopleApi } from '@dedot/chaintypes/polkadot-people'
 import type { DefaultServiceNetworkId, ServiceInterface } from 'types'
-import type { KusamaService } from '../services/kusama'
-import type { PaseoService } from '../services/paseo'
-import type { PolkadotService } from '../services/polkadot'
 import type { ActivePoolQuery } from '../subscribe/activePool'
 import type { BondedQuery } from '../subscribe/bonded'
 import type { PoolMembershipQuery } from '../subscribe/poolMembership'
@@ -65,18 +62,10 @@ export type AssetHubChain =
 export type StakingChain =
 	PolkadotAssetHubApi | KusamaAssetHubApi | PaseoAssetHubApi
 
-// Mapping of service types for each network
-export interface ServiceType {
-	polkadot: typeof PolkadotService
-	kusama: typeof KusamaService
-	paseo: typeof PaseoService
-}
-
-// Mapping of the required chains for each service
-export type Service = {
-	polkadot: [PolkadotApi, PolkadotPeopleApi, PolkadotAssetHubApi, PolkadotApi]
-	kusama: [KusamaApi, KusamaPeopleApi, KusamaAssetHubApi, KusamaApi]
-	paseo: [PaseoApi, PaseoPeopleApi, PaseoAssetHubApi, PaseoAssetHubApi]
+export type HubApiByNetwork = {
+	polkadot: PolkadotAssetHubApi
+	kusama: KusamaAssetHubApi
+	paseo: PaseoAssetHubApi
 }
 
 // Generic service class that all services must implement

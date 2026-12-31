@@ -60,15 +60,16 @@ export class BaseService<
 	identityManager: IdentityManager<PeopleApi>
 
 	features: DedotServiceFeatures
+	private stopped = false
 
 	constructor(
 		public networkConfig: NetworkConfig,
 		public ids: [NetworkId, SystemChainId, SystemChainId],
 		public apiHub: DedotClient<HubApi>,
 		private stakingApi: DedotClient<StakingApi>,
-		public providerRelay: WsProvider | SmoldotProvider,
 		public providerPeople: WsProvider | SmoldotProvider,
 		features: DedotServiceConfig = {},
+		private stopSmoldot?: () => Promise<void>,
 	) {
 		this.features = {
 			nominationPools: features.nominationPools ?? true,
@@ -81,7 +82,7 @@ export class BaseService<
 			},
 		}
 		this.apiStatus = {
-			hub: new ApiStatus(this.apiHub, ids[2], networkConfig),
+			hub: new ApiStatus(this.apiHub, ids[0]),
 		}
 		this.identityManager = new IdentityManager(this.providerPeople, this.ids[0])
 	}
@@ -104,6 +105,7 @@ export class BaseService<
 
 		// Fetch chain specs and constants
 		await Promise.all([this.hubChainSpec.fetch(), this.stakingConsts.fetch()])
+		if (this.stopped) return
 
 		// Set chain specs and constants
 		setMultiChainSpecs({
@@ -139,19 +141,19 @@ export class BaseService<
 
 	// Common unsubscribe logic
 	async unsubscribe() {
-		await this.subscriptionManager.unsubscribe()
-
-		this.blockNumber?.unsubscribe()
-		this.poolsConfig?.unsubscribe()
-		this.activeEra?.unsubscribe()
-
+		this.stopped = true
+		this.apiStatus.hub.unsubscribe()
 		try {
-			await Promise.all([
+			await this.subscriptionManager?.unsubscribe()
+			this.blockNumber?.unsubscribe()
+			this.poolsConfig?.unsubscribe()
+			this.activeEra?.unsubscribe()
+		} finally {
+			await Promise.allSettled([
 				this.identityManager.disconnect(),
 				this.apiHub.disconnect(),
 			])
-		} catch {
-			// Silent disconnect error. Move on to network reset and rely on garbage collection
+			await this.stopSmoldot?.()
 		}
 	}
 

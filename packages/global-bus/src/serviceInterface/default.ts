@@ -82,7 +82,6 @@ export const defaultServiceInterface: ServiceInterface = {
 	},
 	signer: {
 		extraSignedExtension: () => undefined,
-		metadata: async () => undefined,
 	},
 	spec: {
 		ss58: () => 0,

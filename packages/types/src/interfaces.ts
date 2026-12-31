@@ -223,7 +223,6 @@ export interface ServiceInterface {
 			signerAddress: string,
 			payloadOptions?: PayloadOptions,
 		) => ExtraSignedExtension | undefined
-		metadata: (specName: string) => Promise<HexString | undefined>
 	}
 	spec: {
 		ss58: (specName: string) => number

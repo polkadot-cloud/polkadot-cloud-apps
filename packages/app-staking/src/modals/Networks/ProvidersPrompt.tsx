@@ -3,7 +3,7 @@
 
 import { capitalizeFirstLetter } from '@polkadot-cloud/utils'
 import { SystemChainList } from 'consts/networks'
-import { getStakingChainData } from 'consts/util/chains'
+import { getHubChainId } from 'consts/util/chains'
 import { getRpcEndpoints, setRpcEndpoints } from 'global-bus'
 import { useApi } from 'hooks/useApi'
 import { useNetwork } from 'hooks/useNetwork'
@@ -18,7 +18,7 @@ export const ProvidersPrompt = () => {
 	const { closePrompt } = usePrompt()
 	const { getRpcEndpoint } = useApi()
 
-	const { name } = getStakingChainData(network)
+	const name = getHubChainId(network)
 	const rpcProviders = SystemChainList[name].endpoints.rpc
 
 	return (
@@ -35,7 +35,7 @@ export const ProvidersPrompt = () => {
 					})}
 				</h4>
 				{Object.entries(rpcProviders)?.map(([key, url]) => {
-					const isDisabled = getRpcEndpoint(network) === key
+					const isDisabled = getRpcEndpoint(name) === key
 
 					return (
 						<PromptSelectItem
@@ -43,7 +43,6 @@ export const ProvidersPrompt = () => {
 							className={isDisabled ? 'inactive' : undefined}
 							onClick={() => {
 								closePrompt()
-								// NOTE: Currently, we can only update the relay chain RPC endpoint
 								setRpcEndpoints(network, {
 									...getRpcEndpoints(),
 									[name]: key,

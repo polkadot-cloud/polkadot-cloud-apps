@@ -8,100 +8,65 @@ import {
 	getSystemChainData,
 } from 'consts/util'
 import { DedotClient, WsProvider } from 'dedot'
-import { setMultiApiStatus } from 'global-bus'
-import type {
-	DefaultServiceNetworkId,
-	NetworkConfig,
-	NetworkId,
-	SystemChainId,
-} from 'types'
-import type { DefaultService } from './defaultService/types'
+import type { NetworkConfig, NetworkId, SystemChainId } from 'types'
 import { Services } from './services'
-import {
-	newRelayChainSmProvider,
-	newSystemChainSmProvider,
-} from './smoldot/providers'
-import type { Service } from './types'
+import { smoldotProviders } from './smoldot/providers'
+import type { DedotServiceConfig, HubApiByNetwork } from './types'
 
-// Determines service class and apis for a network
-export const getDefaultService = async <T extends DefaultServiceNetworkId>(
-	network: T,
-	{ rpcEndpoints, providerType, autoRpc }: Omit<NetworkConfig, 'network'>,
-): Promise<DefaultService<T>> => {
-	const peopleChainId = getPeopleChainId(network) as SystemChainId
-	const hubChainId = getHubChainId(network) as SystemChainId
+export const getDefaultService = async <T extends NetworkId>(
+	config: NetworkConfig & { network: T },
+	features: DedotServiceConfig,
+	signal: AbortSignal,
+) => {
+	const { network, rpcEndpoints, providerType, autoRpc } = config
+	const peopleId = getPeopleChainId(network) as SystemChainId
+	const hubId = getHubChainId(network) as SystemChainId
+	const people = getSystemChainData(peopleId)
+	const hub = getSystemChainData(hubId)
 
-	const relayData = getRelayChainData(network)
-	const peopleData = getSystemChainData(peopleChainId)
-	const hubData = getSystemChainData(hubChainId)
-
-	const ids = [network, peopleChainId, hubChainId] as [
-		NetworkId,
-		SystemChainId,
-		SystemChainId,
-	]
-
-	let providerRelay
-	let providerPeople
-	let hubProvider
-
-	if (providerType === 'ws') {
-		// When autoRpc is enabled, use all RPC endpoints for automatic failover. Otherwise, use the
-		// specific selected endpoint
-		if (autoRpc) {
-			providerRelay = new WsProvider(Object.values(relayData.endpoints.rpc))
-			providerPeople = new WsProvider(Object.values(peopleData.endpoints.rpc))
-			hubProvider = new WsProvider(Object.values(hubData.endpoints.rpc))
-		} else {
-			providerRelay = new WsProvider(
-				relayData.endpoints.rpc[rpcEndpoints[network]],
-			)
-			providerPeople = new WsProvider(
-				peopleData.endpoints.rpc[rpcEndpoints[peopleChainId]],
-			)
-			hubProvider = new WsProvider(
-				hubData.endpoints.rpc[rpcEndpoints[hubChainId]],
-			)
-		}
-	} else {
-		// Initialize relay chain first and reuse it for system chains
-		const relaySetup = await newRelayChainSmProvider(relayData)
-		providerRelay = relaySetup.provider
-
-		// Reuse the relay chain client and chain instance for system chains
-		providerPeople = await newSystemChainSmProvider(
-			relaySetup.client,
-			relaySetup.relayChain,
-			peopleData,
+	// Auto RPC lets Dedot try every endpoint. Manual mode uses only the selected one.
+	const ws = (id: SystemChainId, endpoints: Record<string, string>) =>
+		new WsProvider(
+			autoRpc ? Object.values(endpoints) : endpoints[rpcEndpoints[id]],
 		)
-		hubProvider = await newSystemChainSmProvider(
-			relaySetup.client,
-			relaySetup.relayChain,
-			hubData,
+
+	// Both chains use WebSockets or share a single Smoldot client.
+	const { providerPeople, hubProvider, stopSmoldot } =
+		providerType === 'ws'
+			? {
+					providerPeople: ws(peopleId, people.endpoints.rpc),
+					hubProvider: ws(hubId, hub.endpoints.rpc),
+					stopSmoldot: undefined,
+				}
+			: await smoldotProviders(getRelayChainData(network), people, hub, signal)
+
+	// Stop a superseded provider even if Dedot is still waiting for the first block.
+	const cancel = () =>
+		void hubProvider.disconnect().finally(stopSmoldot).catch(console.warn)
+	signal.addEventListener('abort', cancel)
+
+	try {
+		signal.throwIfAborted()
+
+		// Connect to Asset Hub now. The service creates the People client on demand.
+		const apiHub = await DedotClient.new<HubApiByNetwork[T]>({
+			provider: hubProvider,
+			cacheMetadata: true,
+		})
+
+		return new Services[network](
+			config,
+			[network, peopleId, hubId],
+			apiHub,
+			providerPeople,
+			features,
+			stopSmoldot,
 		)
-	}
-
-	setMultiApiStatus({
-		[network]: 'connecting',
-		[peopleChainId]: 'disconnected',
-		[hubChainId]: 'connecting',
-	})
-
-	const apiHub = await DedotClient.new<Service[T][2]>({
-		provider: hubProvider,
-		cacheMetadata: true,
-	})
-
-	setMultiApiStatus({
-		[network]: 'ready',
-		[hubChainId]: 'ready',
-	})
-
-	return {
-		Service: Services[network],
-		apis: [apiHub],
-		ids,
-		providerRelay,
-		providerPeople,
+	} catch (error) {
+		// Clean up Smoldot if startup fails before the service takes over.
+		await stopSmoldot?.()
+		throw error
+	} finally {
+		signal.removeEventListener('abort', cancel)
 	}
 }

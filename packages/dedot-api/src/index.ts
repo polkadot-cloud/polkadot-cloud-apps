@@ -9,19 +9,15 @@ import {
 	setServiceInterface,
 } from 'global-bus'
 import { getInitialNetworkConfig } from 'global-bus/util'
-import { distinctUntilChanged, map, pairwise, startWith } from 'rxjs'
+import { distinctUntilChanged, map } from 'rxjs'
+import type { NetworkConfig } from 'types'
 import { runMigrations } from 'utils'
 import { resolveServiceNetworkConfig } from './networkConfig'
 import { onNetworkReset } from './reset'
+import { setHubStatus } from './spec/apiStatus'
 import { getDefaultService } from './start'
 import type { DedotServiceConfig, ServiceClass } from './types'
 import { hasApiHub } from './util'
-
-// The active service
-let service: ServiceClass
-
-// Handles proxies discovery subscriptions for the active asset hub api and network.
-const proxiesLifecycle = createProxiesLifecycle()
 
 // Start service for the current network
 export const initDedotService = async (features: DedotServiceConfig = {}) => {
@@ -52,6 +48,67 @@ export const initDedotService = async (features: DedotServiceConfig = {}) => {
 		config.autoRpc,
 	)
 
+	const proxiesLifecycle = createProxiesLifecycle()
+	let service: ServiceClass | undefined
+	let closing: Promise<void> | undefined
+	let pending: AbortController | undefined
+	let retry: ReturnType<typeof setTimeout>
+
+	const stop = () => {
+		if (service) {
+			proxiesLifecycle.dispose()
+			closing = service.unsubscribe().catch(console.warn)
+			service = undefined
+		}
+		return closing
+	}
+
+	const connect = async (config: NetworkConfig) => {
+		// Give each attempt its own signal so newer attempts can cancel it.
+		const previous = pending
+		previous?.abort()
+		pending = new AbortController()
+		const { signal } = pending
+
+		// Cancel any scheduled retry and wait for the old service to close.
+		clearTimeout(retry)
+		await stop()
+		if (signal.aborted) return
+
+		if (previous) onNetworkReset()
+		const { network } = config
+		setHubStatus(network, 'connecting')
+
+		try {
+			// Release the new service if the configuration changed during setup.
+			const next = await getDefaultService(config, serviceFeatures, signal)
+			if (signal.aborted) return await next.unsubscribe()
+
+			// Track the service before startup so stop() can interrupt it.
+			service = next
+			await next.start()
+			if (signal.aborted) return
+
+			// Publish the interface and proxies only after startup succeeds.
+			setServiceInterface(next.interface)
+			if (hasApiHub(next)) proxiesLifecycle.update(next.apiHub, network)
+			setHubStatus(network, 'ready')
+		} catch (error) {
+			if (signal.aborted) return
+			console.warn('Failed to start Dedot service', error)
+
+			// A newer attempt may take over while cleanup is in progress.
+			await stop()
+			if (signal.aborted) return
+
+			onNetworkReset()
+			setHubStatus(network, 'disconnected')
+
+			// Retry with the same RPC selection.
+			retry = setTimeout(() => connect(config), 10_000)
+		}
+	}
+
 	// Subscribe to network config changes
 	networkConfig$
 		.pipe(
@@ -67,70 +124,8 @@ export const initDedotService = async (features: DedotServiceConfig = {}) => {
 						([chain, provider]) => cur.rpcEndpoints[chain] === provider,
 					),
 			),
-			startWith(config),
-			pairwise(),
 		)
-		.subscribe(async ([prev, cur]) => {
-			// Unsubscribe from previous service if on new network config, and clear stale global state
-			if (
-				prev.network !== cur.network ||
-				prev.providerType !== cur.providerType ||
-				prev.autoRpc !== cur.autoRpc
-			) {
-				proxiesLifecycle.dispose()
-				await service?.unsubscribe()
-				onNetworkReset()
-			}
-
-			const { network, ...rest } = cur
-			// Type narrow services and apis
-			if (network === 'kusama') {
-				const { Service, apis, ids, providerRelay, providerPeople } =
-					await getDefaultService(network, rest)
-				service = new Service(
-					cur,
-					ids,
-					...apis,
-					providerRelay,
-					providerPeople,
-					serviceFeatures,
-				)
-			}
-			if (network === 'polkadot') {
-				const { Service, apis, ids, providerRelay, providerPeople } =
-					await getDefaultService(network, rest)
-				service = new Service(
-					cur,
-					ids,
-					...apis,
-					providerRelay,
-					providerPeople,
-					serviceFeatures,
-				)
-			}
-			if (network === 'paseo') {
-				const { Service, apis, ids, providerRelay, providerPeople } =
-					await getDefaultService(network, rest)
-				service = new Service(
-					cur,
-					ids,
-					...apis,
-					providerRelay,
-					providerPeople,
-					serviceFeatures,
-				)
-			}
-
-			// Expose service interface
-			setServiceInterface(service.interface)
-
-			if (hasApiHub(service)) {
-				proxiesLifecycle.update(service.apiHub, network)
-			}
-
-			// Start the service
-			await service.start()
-		})
+		.subscribe(connect)
 }
 
 export type { DedotServiceConfig } from './types'

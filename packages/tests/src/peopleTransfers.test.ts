@@ -138,12 +138,11 @@ const createService = (people = true, assetHub = false, hydration = false) => {
 		['polkadot', 'people-polkadot', 'statemint'],
 		hub,
 		provider,
-		provider,
 		{ stablecoins: { assetHub, hydration, people } },
 	)
 }
 
-test('simultaneous identity and transfer requests await the same People client and signing uses its metadata', async () => {
+test('simultaneous identity and transfer requests await the same People client and signing uses its registry', async () => {
 	let resolve!: (api: PeopleApi) => void
 	const connect = vi.spyOn(DedotClient, 'new').mockImplementation(
 		() =>
@@ -160,7 +159,6 @@ test('simultaneous identity and transfer requests await the same People client a
 		'DOT',
 	)
 	const anotherConnection = service.getPeopleApi()
-	const metadataAtVersion = vi.fn().mockResolvedValue('people-metadata')
 	const findCodec = vi.fn().mockReturnValue('people-signature')
 	const people = {
 		runtimeVersion: { specName: 'people-polkadot' },
@@ -176,7 +174,6 @@ test('simultaneous identity and transfer requests await the same People client a
 				superOf: { multi: vi.fn().mockResolvedValue([]) },
 			},
 		},
-		call: { metadata: { metadataAtVersion } },
 		registry: { findCodec, metadata: { extrinsic: { signatureTypeId: 7 } } },
 	} as unknown as PeopleApi
 	expect(connect).toHaveBeenCalledOnce()
@@ -193,9 +190,6 @@ test('simultaneous identity and transfer requests await the same People client a
 	})
 	expect(await anotherConnection).toBe(people)
 	expect(service.getSigningApi('people-polkadot')).toBe(people)
-	expect(await service.interface.signer.metadata('people-polkadot')).toBe(
-		'people-metadata',
-	)
 	expect(service.interface.codec.$Signature('people-polkadot')).toBe(
 		'people-signature',
 	)
