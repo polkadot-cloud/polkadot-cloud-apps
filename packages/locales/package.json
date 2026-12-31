@@ -21,11 +21,11 @@
 		"consts": "workspace:*",
 		"date-fns": "^4.4.0",
 		"event-tracking": "workspace:*",
-		"i18next": "^27.2.12",
-		"react-i18next": "^18.0.3",
+		"i18next": "^27.2.17",
+		"react-i18next": "^18.0.5",
 		"utils": "workspace:*"
 	},
 	"devDependencies": {
-		"vite": "8.4.2"
+		"vite": "8.4.6"
 	}
 }

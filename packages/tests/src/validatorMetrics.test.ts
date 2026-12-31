@@ -210,6 +210,7 @@ beforeEach(() => {
 	vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true)
 	vi.stubGlobal('window', dom.window)
 	vi.stubGlobal('document', dom.window.document)
+	vi.stubGlobal('Node', dom.window.Node)
 	vi.stubGlobal('open', dom.window.open)
 	container = document.createElement('div')
 	document.body.append(container)
@@ -290,7 +291,6 @@ test('shows the full address when the subtitle address receives focus', async ()
 	vi.stubGlobal('CustomEvent', dom.window.CustomEvent)
 	vi.stubGlobal('Element', dom.window.Element)
 	vi.stubGlobal('HTMLElement', dom.window.HTMLElement)
-	vi.stubGlobal('Node', dom.window.Node)
 	vi.stubGlobal('getComputedStyle', dom.window.getComputedStyle)
 	vi.stubGlobal(
 		'ResizeObserver',

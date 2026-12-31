@@ -12,10 +12,6 @@ const OperatorValidators = lazyNamed(
 	() => import('canvas/OperatorValidators'),
 	'OperatorValidators',
 )
-const DiscordSupport = lazyNamed(
-	() => import('ui-modals/DiscordSupport'),
-	'DiscordSupport',
-)
 const MailSupport = lazyNamed(
 	() => import('ui-modals/MailSupport'),
 	'MailSupport',
@@ -41,7 +37,6 @@ export const Overlays = () => (
 		canvas={{ OperatorValidators, ValidatorMetrics }}
 		modals={{
 			CloudApps,
-			DiscordSupport,
 			MailSupport,
 			RetainmentHistory,
 			SelectCurrency,

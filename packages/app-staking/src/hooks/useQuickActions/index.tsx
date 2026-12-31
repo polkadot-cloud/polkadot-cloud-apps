@@ -1,7 +1,6 @@
 // Copyright 2026 @polkadot-cloud/polkadot-cloud-apps authors & contributors
 // SPDX-License-Identifier: GPL-3.0-only
 
-import { faDiscord } from '@fortawesome/free-brands-svg-icons'
 import {
 	faAdd,
 	faArrowDown,
@@ -20,7 +19,7 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { useActiveAccount } from '@polkadot-cloud/connect'
 import PolkadotVaultSVG from 'assets/brands/vault.svg?react'
 import LedgerSquareSVG from 'assets/extensions/LedgerSquare.svg?react'
-import { DiscordSupportURL, PlatformSupportEmail } from 'consts'
+import { PlatformSupportEmail } from 'consts'
 import { useNominatorSetups } from 'contexts/NominatorSetups'
 import { useValidators } from 'contexts/Validators/ValidatorEntries'
 import { useAccountBalances } from 'hooks/useAccountBalances'
@@ -43,9 +42,6 @@ const VaultIcon = () => (
 	/>
 )
 const EmailIcon = () => <FontAwesomeIcon transform="grow-2" icon={faEnvelope} />
-const DiscordIcon = () => (
-	<FontAwesomeIcon transform="grow-2" icon={faDiscord} />
-)
 const SendIcon = () => (
 	<FontAwesomeIcon transform="grow-1" icon={faPaperPlane} />
 )
@@ -133,14 +129,6 @@ export const useQuickActions = () => {
 			disabled: false,
 			Icon: EmailIcon,
 			label: t('email', { ns: 'app' }),
-		},
-		discord: {
-			onClick: () => {
-				window.open(DiscordSupportURL, '_blank')
-			},
-			disabled: false,
-			Icon: DiscordIcon,
-			label: 'Discord',
 		},
 		send: {
 			onClick: () => {

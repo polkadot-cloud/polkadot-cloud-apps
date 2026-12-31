@@ -1,7 +1,6 @@
 // Copyright 2026 @polkadot-cloud/polkadot-cloud-apps authors & contributors
 // SPDX-License-Identifier: GPL-3.0-only
 
-import { faDiscord } from '@fortawesome/free-brands-svg-icons'
 import { faEnvelope } from '@fortawesome/free-solid-svg-icons'
 import { useActiveAccount } from '@polkadot-cloud/connect'
 import { useActivePool } from 'hooks/useActivePool'
@@ -71,11 +70,6 @@ export const QuickActions = ({ height }: QuickActionsProps) => {
 			<QuickAction.Footer>
 				<h4>{t('supportChannels', { ns: 'app' })}</h4>
 				<section>
-					<QuickAction.FooterButton
-						icon={faDiscord}
-						label="Discord"
-						onClick={() => openModal({ key: 'DiscordSupport', size: 'sm' })}
-					/>
 					<QuickAction.FooterButton
 						icon={faEnvelope}
 						label={t('email', { ns: 'app' })}
