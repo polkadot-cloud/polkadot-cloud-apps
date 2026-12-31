@@ -14,7 +14,7 @@
 		"bignumber.js": "^11.1.5",
 		"consts": "workspace:*",
 		"date-fns": "^4.4.0",
-		"dedot": "^1.4.0",
+		"dedot": "^1.4.1",
 		"i18next": "^27.2.17",
 		"rxjs": "^7.8.2"
 	},

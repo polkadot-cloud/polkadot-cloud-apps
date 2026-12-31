@@ -11,6 +11,7 @@ import {
 } from '../../dedot-api/node_modules/dedot/index.js'
 import {
 	deferred,
+	EventEmitter,
 	u8aToHex,
 } from '../../dedot-api/node_modules/dedot/utils/index.js'
 
@@ -84,7 +85,7 @@ const createFixture = (ChainHeadClass: typeof ChainHead) => {
 			>(),
 	}
 	const head = new ChainHeadClass(
-		{ rpc, provider: {} } as unknown as ConstructorParameters<
+		{ rpc, provider: new EventEmitter() } as unknown as ConstructorParameters<
 			typeof ChainHead
 		>[0],
 		{ fixedVersion: 'v1' },

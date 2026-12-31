@@ -8,7 +8,7 @@ import { afterEach, beforeEach, expect, test, vi } from 'vitest'
 const mocked = vi.hoisted(() => ({
 	getDefaultService: vi.fn(),
 	start: vi.fn(),
-	unsubscribe: vi.fn(),
+	unsubscribe: vi.fn(async () => {}),
 }))
 // Keep startup, storage and configuration notifications real; replace chain I/O.
 vi.mock('../../dedot-api/src/start', () => ({
@@ -26,6 +26,25 @@ const cloudEndpoints = {
 	statemint: 'Polkadot Cloud',
 }
 
+const cloudConfig: NetworkConfig = {
+	network: 'polkadot',
+	rpcEndpoints: cloudEndpoints,
+	providerType: 'ws',
+	autoRpc: false,
+}
+const savedConfig: NetworkConfig = {
+	network: 'polkadot',
+	rpcEndpoints: savedEndpoints,
+	providerType: 'sc',
+	autoRpc: true,
+}
+const expectStartup = (config: NetworkConfig) =>
+	expect(mocked.getDefaultService).toHaveBeenCalledExactlyOnceWith(
+		config,
+		{},
+		expect.any(AbortSignal),
+	)
+
 beforeEach(() => {
 	vi.resetModules()
 	vi.clearAllMocks()
@@ -35,20 +54,15 @@ beforeEach(() => {
 	localStorage.setItem('migrationVersion', '2')
 	localStorage.setItem('polkadotRpcEndpoints', JSON.stringify(savedEndpoints))
 	window.history.replaceState({}, '', '/')
-	mocked.getDefaultService.mockResolvedValue({
-		Service: class {
-			interface = {}
-			start = mocked.start
-			unsubscribe = mocked.unsubscribe
-		},
-		apis: [{}],
-		ids: ['polkadot', 'people-polkadot', 'statemint'],
-		providerRelay: {},
-		providerPeople: {},
-	})
+	mocked.getDefaultService.mockImplementation(async () => ({
+		interface: {},
+		start: mocked.start,
+		unsubscribe: mocked.unsubscribe,
+	}))
 })
 
 afterEach(() => {
+	vi.useRealTimers()
 	vi.restoreAllMocks()
 	vi.unstubAllEnvs()
 	localStorage.clear()
@@ -89,20 +103,32 @@ test.each([
 		const { getDefaultRpcEndpoints } = await import('../../consts/src/util/rpc')
 		const defaults = getDefaultRpcEndpoints('polkadot')
 		const { getNetworkConfig } = await startService()
-		expect(mocked.getDefaultService).toHaveBeenCalledExactlyOnceWith(
-			'polkadot',
-			{
-				rpcEndpoints: defaults,
-				providerType: 'ws',
-				autoRpc: false,
-			},
-		)
+		expectStartup({ ...cloudConfig, rpcEndpoints: defaults })
 		expect(getNetworkConfig().rpcEndpoints).toEqual(defaults)
 		expect(JSON.parse(localStorage.getItem('polkadotRpcEndpoints')!)).toEqual(
 			defaults,
 		)
 	},
 )
+
+test('Paseo excludes the misrouted Asset Hub RPC from saved and Auto RPC choices', async () => {
+	const { getRpcEndpointList } = await import('../../consts/src/rpc')
+	const { getInitialRpcEndpoints } = await import('../../global-bus/src/util')
+	const saved = {
+		paseo: 'StakeWorld',
+		'people-paseo': 'Amforc',
+		paseomint: 'StakeWorld',
+	}
+	localStorage.setItem('paseoRpcEndpoints', JSON.stringify(saved))
+	expect((await getInitialRpcEndpoints('paseo')).paseomint).toBe('TurboFlakes')
+	expect(getRpcEndpointList('paseomint')).not.toContain(
+		'wss://pas-rpc.stakeworld.io/assethub',
+	)
+
+	saved.paseomint = 'IBP1'
+	localStorage.setItem('paseoRpcEndpoints', JSON.stringify(saved))
+	expect(await getInitialRpcEndpoints('paseo')).toEqual(saved)
+})
 
 test.each([
 	['ws', false],
@@ -115,16 +141,8 @@ test.each([
 		localStorage.setItem('providerType', providerType)
 		localStorage.setItem('autoRpc', String(autoRpc))
 		const { getNetworkConfig } = await startService()
-		expect(mocked.getDefaultService).toHaveBeenCalledExactlyOnceWith(
-			'polkadot',
-			{ rpcEndpoints: cloudEndpoints, providerType: 'ws', autoRpc: false },
-		)
-		expect(getNetworkConfig()).toEqual({
-			network: 'polkadot',
-			rpcEndpoints: cloudEndpoints,
-			providerType: 'ws',
-			autoRpc: false,
-		})
+		expectStartup(cloudConfig)
+		expect(getNetworkConfig()).toEqual(cloudConfig)
 		expect(JSON.parse(localStorage.getItem('polkadotRpcEndpoints')!)).toEqual(
 			cloudEndpoints,
 		)
@@ -145,11 +163,66 @@ test('later configuration changes cannot switch Cloud connections to saved alter
 		true,
 	)
 	await vi.waitFor(() => expect(mocked.start).toHaveBeenCalledTimes(2))
-	expect(mocked.getDefaultService).toHaveBeenLastCalledWith('polkadot', {
-		rpcEndpoints: { ...cloudEndpoints, polkadot: 'OnFinality' },
-		providerType: 'ws',
-		autoRpc: false,
+	expect(mocked.unsubscribe).toHaveBeenCalledOnce()
+	expect(mocked.getDefaultService).toHaveBeenLastCalledWith(
+		{
+			...cloudConfig,
+			rpcEndpoints: { ...cloudEndpoints, polkadot: 'OnFinality' },
+		},
+		{},
+		expect.any(AbortSignal),
+	)
+})
+
+test('an older connection cannot replace the latest RPC selection', async () => {
+	const { setRpcEndpoints } = await startService(false)
+	const { getServiceInterface } = await import(
+		'../../global-bus/src/serviceInterface'
+	)
+	const pending = Promise.withResolvers<unknown>()
+	mocked.getDefaultService.mockReturnValueOnce(pending.promise)
+	setRpcEndpoints('polkadot', { ...savedEndpoints, statemint: 'StakeWorld' })
+	await vi.waitFor(() =>
+		expect(mocked.getDefaultService).toHaveBeenCalledTimes(2),
+	)
+	setRpcEndpoints('polkadot', savedEndpoints)
+	await vi.waitFor(() => expect(mocked.start).toHaveBeenCalledTimes(2))
+	const current = getServiceInterface()
+	expect(mocked.getDefaultService.mock.calls[1][2].aborted).toBe(true)
+	pending.resolve({
+		interface: {},
+		start: mocked.start,
+		unsubscribe: mocked.unsubscribe,
 	})
+	await vi.waitFor(() => expect(mocked.unsubscribe).toHaveBeenCalledTimes(2))
+	expect(getServiceInterface()).toBe(current)
+	expect(mocked.start).toHaveBeenCalledTimes(2)
+})
+
+test('failed startup retries, and switching RPC cancels pending retries', async () => {
+	const { initDedotService } = await import('../../dedot-api/src')
+	const { getApiStatus } = await import('../../global-bus/src/apiStatus')
+	const { setRpcEndpoints } = await import('../../global-bus/src/networkConfig')
+	vi.useFakeTimers()
+	vi.spyOn(console, 'warn').mockImplementation(() => {})
+	mocked.getDefaultService.mockRejectedValueOnce(new Error('RPC offline'))
+	await initDedotService({ network: 'polkadot' })
+	await vi.advanceTimersByTimeAsync(0)
+	expect(getApiStatus('polkadot')).toBe('disconnected')
+	expect(getApiStatus('statemint')).toBe('disconnected')
+	await vi.advanceTimersByTimeAsync(10_000)
+	expect(getApiStatus('polkadot')).toBe('ready')
+	expect(getApiStatus('statemint')).toBe('ready')
+
+	mocked.start.mockRejectedValueOnce(new Error('Failed to fetch constants'))
+	setRpcEndpoints('polkadot', { ...savedEndpoints, statemint: 'StakeWorld' })
+	await vi.advanceTimersByTimeAsync(0)
+	expect(mocked.unsubscribe).toHaveBeenCalledTimes(2)
+	expect(getApiStatus('polkadot')).toBe('disconnected')
+	setRpcEndpoints('polkadot', savedEndpoints)
+	await vi.advanceTimersByTimeAsync(10_000)
+	expect(getApiStatus('polkadot')).toBe('ready')
+	expect(mocked.getDefaultService).toHaveBeenCalledTimes(4)
 })
 
 test('other apps retain their saved RPC, transport and Auto RPC choices', async () => {
@@ -158,11 +231,7 @@ test('other apps retain their saved RPC, transport and Auto RPC choices', async 
 	const { initDedotService } = await import('../../dedot-api/src')
 	await initDedotService({ network: 'polkadot' })
 	await vi.waitFor(() => expect(mocked.start).toHaveBeenCalledOnce())
-	expect(mocked.getDefaultService).toHaveBeenCalledExactlyOnceWith('polkadot', {
-		rpcEndpoints: savedEndpoints,
-		providerType: 'sc',
-		autoRpc: true,
-	})
+	expectStartup(savedConfig)
 })
 
 test('development without Cloud enabled retains the saved configuration', async () => {
@@ -170,11 +239,7 @@ test('development without Cloud enabled retains the saved configuration', async 
 	localStorage.setItem('providerType', 'sc')
 	localStorage.setItem('autoRpc', 'true')
 	await startService()
-	expect(mocked.getDefaultService).toHaveBeenCalledExactlyOnceWith('polkadot', {
-		rpcEndpoints: savedEndpoints,
-		providerType: 'sc',
-		autoRpc: true,
-	})
+	expectStartup(savedConfig)
 })
 
 test('development with the authenticated proxy pins both Cloud RPCs', async () => {
@@ -182,11 +247,7 @@ test('development with the authenticated proxy pins both Cloud RPCs', async () =
 	vi.stubEnv('CLOUD_RPC_PROXY_PATH', '/__cloud_rpc')
 	await startService()
 	const { RpcEndpointsByChain } = await import('../../consts/src/rpc')
-	expect(mocked.getDefaultService).toHaveBeenCalledExactlyOnceWith('polkadot', {
-		rpcEndpoints: cloudEndpoints,
-		providerType: 'ws',
-		autoRpc: false,
-	})
+	expectStartup(cloudConfig)
 	expect(RpcEndpointsByChain['people-polkadot']['Polkadot Cloud']).toBe(
 		`${window.location.origin.replace(/^http/, 'ws')}/__cloud_rpc/people`,
 	)

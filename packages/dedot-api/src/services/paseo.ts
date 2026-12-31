@@ -44,18 +44,18 @@ export class PaseoService
 		public networkConfig: NetworkConfig,
 		public ids: [NetworkId, SystemChainId, SystemChainId],
 		public apiHub: DedotClient<PaseoAssetHubApi>,
-		public providerRelay: WsProvider | SmoldotProvider,
 		public providerPeople: WsProvider | SmoldotProvider,
 		features: DedotServiceConfig = {},
+		stopSmoldot?: () => Promise<void>,
 	) {
 		super(
 			networkConfig,
 			ids,
 			apiHub,
 			apiHub,
-			providerRelay,
 			providerPeople,
 			features,
+			stopSmoldot,
 		)
 
 		// Initialize service interface with network-specific routing
@@ -183,8 +183,6 @@ export class PaseoService
 						signerAddress,
 						payloadOptions,
 					}),
-				metadata: async (specName) =>
-					await this.getLiveApi(specName).call.metadata.metadataAtVersion(15),
 			},
 			spec: {
 				ss58: (specName) => this.getLiveApi(specName).consts.system.ss58Prefix,

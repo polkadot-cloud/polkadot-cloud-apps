@@ -5,43 +5,60 @@ import { SmoldotProvider } from 'dedot'
 import type { Client } from 'dedot/smoldot'
 import { startWithWorker } from 'dedot/smoldot/with-worker'
 import type { Network, SystemChain } from 'types'
-import type { RelayChainSetup } from './types'
 
-// Instantiate smoldot from worker
-const initSmWorker = () => {
-	const client = startWithWorker(
-		new Worker(new URL('dedot/smoldot/worker', import.meta.url), {
-			type: 'module',
-		}),
-	)
-	return client
-}
-
-// Instantiate a new relay chain smoldot provider and return the setup for reuse
-export const newRelayChainSmProvider = async (
-	networkData: Network,
-): Promise<RelayChainSetup> => {
-	const client = initSmWorker()
-	const { chainSpec } = await networkData.endpoints.getLightClient()
-	const relayChain = await client.addChain({ chainSpec })
-	return {
-		provider: new SmoldotProvider(relayChain),
-		client,
-		relayChain,
-	}
-}
-
-// Instantiate a new system chain smoldot provider using an existing relay chain
-export const newSystemChainSmProvider = async (
-	client: Client,
-	relayChain: Awaited<ReturnType<Client['addChain']>>,
-	systemChainData: SystemChain,
+export const smoldotProviders = async (
+	relay: Network,
+	people: SystemChain,
+	hub: SystemChain,
+	signal: AbortSignal,
 ) => {
-	const { chainSpec } = await systemChainData.endpoints.getLightClient()
-
-	const chain = await client.addChain({
-		chainSpec,
-		potentialRelayChains: [relayChain],
+	const worker = new Worker(new URL('dedot/smoldot/worker', import.meta.url), {
+		type: 'module',
 	})
-	return new SmoldotProvider(chain)
+
+	let client: Client | undefined
+	let stopping: Promise<void> | undefined
+
+	// Shut down the client and all its chains once, even if cleanup overlaps.
+	const stopSmoldot = () =>
+		(stopping ??= Promise.resolve(client?.terminate()).finally(() =>
+			worker.terminate(),
+		))
+
+	// Cancel setup if the network or provider changes.
+	const cancel = () => void stopSmoldot().catch(console.warn)
+	signal.addEventListener('abort', cancel)
+
+	try {
+		// Start the relay chain before adding either parachain.
+		client = startWithWorker(worker)
+		const { chainSpec } = await relay.endpoints.getLightClient()
+		const relayChain = await client.addChain({ chainSpec })
+
+		// People and Asset Hub share the same client and relay chain.
+		const shared = client
+		const provider = async (chain: SystemChain) => {
+			const { chainSpec } = await chain.endpoints.getLightClient()
+
+			return new SmoldotProvider(
+				await shared.addChain({
+					chainSpec,
+					potentialRelayChains: [relayChain],
+				}),
+			)
+		}
+
+		// Hand cleanup over to the service once both providers are ready.
+		return {
+			providerPeople: await provider(people),
+			hubProvider: await provider(hub),
+			stopSmoldot,
+		}
+	} catch (error) {
+		// Release any chains added before setup failed.
+		await stopSmoldot()
+		throw error
+	} finally {
+		signal.removeEventListener('abort', cancel)
+	}
 }

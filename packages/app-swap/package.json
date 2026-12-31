@@ -29,7 +29,7 @@
 		"classnames": "^2.5.1",
 		"consts": "workspace:*",
 		"data-gate": "workspace:*",
-		"dedot": "^1.4.0",
+		"dedot": "^1.4.1",
 		"dedot-api": "workspace:*",
 		"event-tracking": "workspace:*",
 		"global-bus": "workspace:*",

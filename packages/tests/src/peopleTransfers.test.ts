@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 // @vitest-environment jsdom
 
-import { DedotClient, type SubmittableExtrinsic } from 'dedot'
+import { DedotClient, type SubmittableExtrinsic, WsProvider } from 'dedot'
 import { act, createElement } from 'react'
 import { createRoot } from 'react-dom/client'
 import { afterEach, expect, test, vi } from 'vitest'
@@ -123,9 +123,10 @@ test('People exposes only DOT and builds native keep-alive sends with native fee
 })
 
 const createService = (people = true, assetHub = false, hydration = false) => {
-	const provider = {} as ConstructorParameters<typeof PolkadotService>[3]
+	const provider = new WsProvider('ws://localhost')
 	const hub = {
-		on: vi.fn(),
+		on: () => () => {},
+		disconnect: vi.fn(),
 		runtimeVersion: { specName: 'statemint' },
 	} as unknown as ConstructorParameters<typeof PolkadotService>[2]
 	return new PolkadotService(
@@ -138,12 +139,11 @@ const createService = (people = true, assetHub = false, hydration = false) => {
 		['polkadot', 'people-polkadot', 'statemint'],
 		hub,
 		provider,
-		provider,
 		{ stablecoins: { assetHub, hydration, people } },
 	)
 }
 
-test('simultaneous identity and transfer requests await the same People client and signing uses its metadata', async () => {
+test('simultaneous identity and transfer requests await the same People client and signing uses its registry', async () => {
 	let resolve!: (api: PeopleApi) => void
 	const connect = vi.spyOn(DedotClient, 'new').mockImplementation(
 		() =>
@@ -160,7 +160,6 @@ test('simultaneous identity and transfer requests await the same People client a
 		'DOT',
 	)
 	const anotherConnection = service.getPeopleApi()
-	const metadataAtVersion = vi.fn().mockResolvedValue('people-metadata')
 	const findCodec = vi.fn().mockReturnValue('people-signature')
 	const people = {
 		runtimeVersion: { specName: 'people-polkadot' },
@@ -176,7 +175,6 @@ test('simultaneous identity and transfer requests await the same People client a
 				superOf: { multi: vi.fn().mockResolvedValue([]) },
 			},
 		},
-		call: { metadata: { metadataAtVersion } },
 		registry: { findCodec, metadata: { extrinsic: { signatureTypeId: 7 } } },
 	} as unknown as PeopleApi
 	expect(connect).toHaveBeenCalledOnce()
@@ -193,9 +191,6 @@ test('simultaneous identity and transfer requests await the same People client a
 	})
 	expect(await anotherConnection).toBe(people)
 	expect(service.getSigningApi('people-polkadot')).toBe(people)
-	expect(await service.interface.signer.metadata('people-polkadot')).toBe(
-		'people-metadata',
-	)
 	expect(service.interface.codec.$Signature('people-polkadot')).toBe(
 		'people-signature',
 	)
@@ -360,19 +355,26 @@ test.each([
 	)
 })
 
-test('disconnecting during People initialization releases the client when it becomes ready', async () => {
-	let resolve!: (api: PeopleApi) => void
-	vi.spyOn(DedotClient, 'new').mockImplementation(
-		() =>
-			new Promise<PeopleApi>((done) => {
-				resolve = done
-			}) as ReturnType<typeof DedotClient.new>,
-	)
-	const disconnect = vi.fn()
-	const service = createService()
-	const connection = service.getPeopleApi()
-	const closing = service.identityManager.disconnect()
-	resolve({ disconnect } as unknown as PeopleApi)
-	await Promise.all([connection, closing])
-	expect(disconnect).toHaveBeenCalledOnce()
-})
+test.each(['getPeopleApi', 'getHydrationApi'] as const)(
+	'%s does not block a network switch or publish a late client',
+	async (connect) => {
+		type Client = Awaited<ReturnType<typeof DedotClient.new>>
+		const pending = Promise.withResolvers<Client>()
+		const open = vi
+			.spyOn(DedotClient, 'new')
+			.mockReturnValueOnce(pending.promise)
+		const stop = vi.spyOn(WsProvider.prototype, 'disconnect')
+		const service = createService(true, true, true)
+		const connection = service[connect]()
+
+		await service.unsubscribe()
+		expect(stop).toHaveBeenCalledOnce()
+
+		const disconnect = vi.fn()
+		pending.resolve({ disconnect } as unknown as Client)
+		await expect(connection).rejects.toThrow('Service stopped')
+		expect(disconnect).toHaveBeenCalledOnce()
+		await expect(service[connect]()).rejects.toThrow('Service stopped')
+		expect(open).toHaveBeenCalledOnce()
+	},
+)

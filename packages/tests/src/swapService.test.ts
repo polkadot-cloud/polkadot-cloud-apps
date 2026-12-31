@@ -34,7 +34,6 @@ test.each([
 						[network, people, hub],
 						api,
 						provider,
-						provider,
 						{ swap, stablecoins: { assetHub, hydration } },
 					)
 

@@ -6,7 +6,7 @@ import type { HydrationApi } from '@dedot/chaintypes/hydration'
 import type { PolkadotPeopleApi } from '@dedot/chaintypes/polkadot-people'
 import { getRpcEndpointList } from 'consts/rpc'
 import {
-	DedotClient,
+	type DedotClient,
 	ExtraSignedExtension,
 	type SmoldotProvider,
 	WsProvider,
@@ -19,6 +19,7 @@ import type {
 } from 'types'
 import { createAssetHubExchange } from '../assetHub'
 import { BaseService } from '../defaultService/baseService'
+import { LazyClient } from '../defaultService/lazyClient'
 import type { DefaultServiceClass } from '../defaultService/types'
 import { query } from '../query'
 import { runtimeApi } from '../runtimeApi'
@@ -44,25 +45,26 @@ export class PolkadotService
 {
 	// Service interface
 	interface: ServiceInterface
-	private apiHydration?: DedotClient<HydrationApi>
-	private apiHydrationPromise?: Promise<DedotClient<HydrationApi>>
+	private hydration = new LazyClient<HydrationApi>(
+		new WsProvider(getRpcEndpointList('hydration')),
+	)
 
 	constructor(
 		public networkConfig: NetworkConfig,
 		public ids: [NetworkId, SystemChainId, SystemChainId],
 		public apiHub: DedotClient<PolkadotAssetHubApi>,
-		public providerRelay: WsProvider | SmoldotProvider,
 		public providerPeople: WsProvider | SmoldotProvider,
 		features: DedotServiceConfig = {},
+		stopSmoldot?: () => Promise<void>,
 	) {
 		super(
 			networkConfig,
 			ids,
 			apiHub,
 			apiHub,
-			providerRelay,
 			providerPeople,
 			features,
+			stopSmoldot,
 		)
 
 		// Initialize service interface with network-specific routing
@@ -203,10 +205,6 @@ export class PolkadotService
 						signerAddress,
 						payloadOptions,
 					}),
-				metadata: async (specName) =>
-					await this.getSigningApi(specName).call.metadata.metadataAtVersion(
-						15,
-					),
 			},
 			spec: {
 				ss58: (specName) =>
@@ -222,24 +220,7 @@ export class PolkadotService
 		}
 	}
 
-	getHydrationApi = () => {
-		if (!this.apiHydrationPromise) {
-			this.apiHydrationPromise = DedotClient.new<HydrationApi>({
-				provider: new WsProvider(getRpcEndpointList('hydration')),
-				cacheMetadata: true,
-			})
-				.then((api) => {
-					this.apiHydration = api
-					return api
-				})
-				.catch((error) => {
-					this.apiHydrationPromise = undefined
-					throw error
-				})
-		}
-
-		return this.apiHydrationPromise
-	}
+	getHydrationApi = () => this.hydration.lazyConnect()
 
 	getPeopleApi = () => this.identityManager.lazyConnect()
 
@@ -247,8 +228,8 @@ export class PolkadotService
 		if (this.identityManager.api?.runtimeVersion.specName === specName) {
 			return this.identityManager.api
 		}
-		if (this.apiHydration?.runtimeVersion.specName === specName) {
-			return this.apiHydration
+		if (this.hydration.api?.runtimeVersion.specName === specName) {
+			return this.hydration.api
 		}
 		return this.apiHub
 	}
@@ -260,11 +241,7 @@ export class PolkadotService
 	async unsubscribe() {
 		await Promise.all([
 			super.unsubscribe(),
-			this.apiHydrationPromise
-				?.then((api) => api.disconnect())
-				.catch(() => undefined),
+			this.hydration.disconnect().catch(console.warn),
 		])
-		this.apiHydration = undefined
-		this.apiHydrationPromise = undefined
 	}
 }

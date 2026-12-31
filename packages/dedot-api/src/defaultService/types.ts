@@ -1,7 +1,7 @@
 // Copyright 2026 @polkadot-cloud/polkadot-cloud-apps authors & contributors
 // SPDX-License-Identifier: GPL-3.0-only
 
-import type { DedotClient, SmoldotProvider, WsProvider } from 'dedot'
+import type { DedotClient } from 'dedot'
 import type { Subscription } from 'rxjs'
 import type {
 	NetworkConfig,
@@ -24,8 +24,6 @@ import type {
 	BondedAccounts,
 	PeopleChain,
 	PoolMemberships,
-	Service,
-	ServiceType,
 	StakingChain,
 	StakingLedgers,
 } from '../types'
@@ -70,15 +68,6 @@ export abstract class DefaultServiceClass<
 	subActiveProxies: Subscription
 
 	abstract interface: ServiceInterface
-}
-
-// Default interface a default service factory returns
-export type DefaultService<T extends keyof ServiceType> = {
-	Service: ServiceType[T]
-	apis: [DedotClient<Service[T][2]>]
-	ids: [NetworkId, SystemChainId, SystemChainId]
-	providerRelay: WsProvider | SmoldotProvider
-	providerPeople: WsProvider | SmoldotProvider
 }
 
 // Account balances record
