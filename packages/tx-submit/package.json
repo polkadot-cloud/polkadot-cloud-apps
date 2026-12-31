@@ -23,7 +23,7 @@
 		"@polkadot-cloud/connect-ledger": "^2.0.0",
 		"@polkadot-cloud/connect-vault": "^2.0.0",
 		"consts": "workspace:*",
-		"dedot": "^1.4.0",
+		"dedot": "^1.4.1",
 		"global-bus": "workspace:*",
 		"hooks": "workspace:*",
 		"react": "^19.3.1",

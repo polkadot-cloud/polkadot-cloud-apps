@@ -23,7 +23,7 @@
 		"consts": "workspace:*",
 		"data-gate": "workspace:*",
 		"date-fns": "^4.4.0",
-		"dedot": "^1.4.0",
+		"dedot": "^1.4.1",
 		"global-bus": "workspace:*",
 		"locales": "workspace:*",
 		"plugin-staking-api": "workspace:*",

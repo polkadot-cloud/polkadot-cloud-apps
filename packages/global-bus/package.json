@@ -16,7 +16,7 @@
 		"@polkadot-cloud/connect-core": "^2.0.0",
 		"@polkadot-cloud/utils": "^1.0.0",
 		"consts": "workspace:*",
-		"dedot": "^1.4.0",
+		"dedot": "^1.4.1",
 		"event-tracking": "workspace:*",
 		"plugin-staking-api": "workspace:*",
 		"rxjs": "^7.8.2"

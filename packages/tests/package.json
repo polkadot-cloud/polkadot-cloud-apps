@@ -18,7 +18,7 @@
 		"@paraspell/sdk-dedot": "14.7.0",
 		"@tanstack/react-query": "^5.108.7",
 		"@types/jsdom": "^30.0.0",
-		"dedot": "^1.4.0",
+		"dedot": "^1.4.1",
 		"jsdom": "31.3.0",
 		"radix-ui": "^1.8.4",
 		"react": "^19.3.1",

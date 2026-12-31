@@ -34,7 +34,7 @@
 		"consts": "workspace:*",
 		"date-fns": "^4.4.0",
 		"data-gate": "workspace:*",
-		"dedot": "^1.4.0",
+		"dedot": "^1.4.1",
 		"dedot-api": "workspace:*",
 		"event-tracking": "workspace:*",
 		"global-bus": "workspace:*",
