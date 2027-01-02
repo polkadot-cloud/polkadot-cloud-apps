@@ -4,6 +4,13 @@
 
 - Upgrade to Connect Ledger 2.0.0, using Ledger's Device Management Kit for hardware wallet support.
 
+## [0.4.0](https://github.com/polkadot-cloud/polkadot-cloud-apps/compare/tx-submit-v0.3.0...tx-submit-v0.4.0) (2027-01-02)
+
+
+### Features
+
+* bump dedot to `1.4.1`, remove patches ([#4038](https://github.com/polkadot-cloud/polkadot-cloud-apps/issues/4038)) ([c5d725e](https://github.com/polkadot-cloud/polkadot-cloud-apps/commit/c5d725e6979776627a3ef95d1dc3897f0e01f48d))
+
 ## [0.3.0](https://github.com/polkadot-cloud/polkadot-cloud-apps/compare/tx-submit-v0.2.0...tx-submit-v0.3.0) (2026-10-28)
 
 ### Features
