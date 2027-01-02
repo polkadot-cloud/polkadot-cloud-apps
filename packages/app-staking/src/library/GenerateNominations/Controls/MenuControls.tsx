@@ -50,9 +50,9 @@ export const MenuControls = ({
 				{method && (
 					<RegenerateAction
 						disabled={disabled || fetching}
-						onRegenerate={() => {
+						onRegenerate={(nextMethod) => {
 							resetSelected()
-							setMethod('Optimal Selection')
+							setMethod(nextMethod)
 							setNominations([])
 							setFetching(true)
 						}}

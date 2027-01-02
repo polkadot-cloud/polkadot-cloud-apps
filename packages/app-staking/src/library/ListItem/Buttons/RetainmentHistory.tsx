@@ -42,7 +42,7 @@ export const RetainmentHistory = ({
 				icon={faClockRotateLeft}
 				transform="shrink-3"
 			/>
-			{!iconOnly && t('retainment')}
+			{!iconOnly && <span>{t('retainment')}</span>}
 		</button>
 	)
 

@@ -3,6 +3,7 @@
 
 import { beforeEach, expect, test, vi } from 'vitest'
 import { useFetchMethods } from '../../app-staking/src/hooks/useFetchMethods'
+import { PolkadotKnownValidators } from '../../consts/src/validators'
 
 const { state, entries, basic, optimal, specialized, sanitize, demand } =
 	vi.hoisted(() => ({
@@ -26,7 +27,12 @@ vi.mock('../../hooks/src/useFavoriteValidators', () => ({
 vi.mock('contexts/Validators/ValidatorEntries', () => ({
 	useValidators: (...args: unknown[]) => {
 		demand(...args)
-		return { getValidators: entries, isValidatorHighPerformance: () => true }
+		return {
+			formatWithPrefs: (addresses: string[]) =>
+				addresses.map((address) => ({ address, prefs: null })),
+			getValidators: entries,
+			isValidatorHighPerformance: () => true,
+		}
 	},
 }))
 vi.mock('hooks/useValidatorFilters', () => ({
@@ -95,6 +101,21 @@ test('Polkadot retains its existing optimal selection and sanitization', async (
 	expect(optimal).toHaveBeenCalledWith({ network: 'polkadot' })
 	expect(sanitize).toHaveBeenCalledWith('polkadot', [candidate])
 	expect(entries).not.toHaveBeenCalled()
+})
+
+test('Cloud generation selects the full known set without sampling candidates', async () => {
+	state.network = 'polkadot'
+	const validators = await useFetchMethods().fetch('Cloud Validators')
+	expect(validators.map(({ address }) => address)).toEqual(
+		PolkadotKnownValidators,
+	)
+	expect(specialized).not.toHaveBeenCalled()
+	expect(optimal).not.toHaveBeenCalled()
+	expect(entries).not.toHaveBeenCalled()
+})
+
+test('Cloud generation cannot select Polkadot validators on Kusama', async () => {
+	expect(await useFetchMethods().fetch('Cloud Validators')).toEqual([])
 })
 
 test('API candidate errors cannot fall back to the local validator set', async () => {

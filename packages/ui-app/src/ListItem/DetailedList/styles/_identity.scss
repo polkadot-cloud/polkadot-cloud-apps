@@ -7,7 +7,7 @@
 	flex: 1 1 auto;
 	gap: 0.6rem;
 	height: auto !important;
-	min-width: 9rem;
+	min-width: 0;
 
 	> div {
 		flex: 1 1 auto;
@@ -69,8 +69,6 @@
 	min-width: 0;
 
 	> .identity {
-		min-width: 0;
-
 		> div > div:first-child {
 			height: 2.25rem;
 			max-width: 2.25rem !important;

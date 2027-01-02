@@ -1,6 +1,8 @@
 // Copyright 2026 @polkadot-cloud/polkadot-cloud-apps authors & contributors
 // SPDX-License-Identifier: GPL-3.0-only
 
+import { faChartLine } from '@fortawesome/free-solid-svg-icons'
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { usePlugins } from 'hooks/usePlugins'
 import { useTranslation } from 'react-i18next'
 import { ListItem } from 'ui-app/ListItem'
@@ -16,13 +18,23 @@ export const Metrics = ({ display, address, outline, wide }: MetricsProps) => {
 
 	if (!pluginEnabled('staking_api')) return null
 
+	const label = t('metrics', { ns: 'app' })
 	const button = (
 		<HeaderButton outline={outline} withText>
 			<button
+				aria-label={label}
+				title={label}
 				type="button"
 				onClick={() => openCanvas(validatorMetricsConfig(address, display))}
 			>
-				{t('metrics', { ns: 'app' })}
+				{wide && (
+					<FontAwesomeIcon
+						aria-hidden="true"
+						data-compact-icon
+						icon={faChartLine}
+					/>
+				)}
+				<span>{label}</span>
 			</button>
 		</HeaderButton>
 	)
