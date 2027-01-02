@@ -66,10 +66,24 @@
 }
 
 @container list-item-card (max-width: 31rem) {
-	.cardHeader {
-		align-content: center;
-		flex-wrap: wrap;
-		padding-bottom: 1rem;
+	// Keep the action buttons next to the name when the badge needs its own line.
+	.cardHeader:has(.blocked) {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) auto;
+
+		&:has(> button) {
+			grid-template-columns: auto minmax(0, 1fr) auto;
+		}
+
+		> .identity {
+			display: contents;
+		}
+
+		.blocked {
+			grid-column: 1 / -1;
+			grid-row: 2;
+			justify-self: start;
+		}
 	}
 
 	.activity {
@@ -81,8 +95,21 @@
 	}
 }
 
+@container list-item-card (width <= 25rem) {
+	.cardHeader {
+		padding-inline: 0.6rem;
+
+		> button {
+			margin-inline: 0;
+		}
+
+		> .actions {
+			gap: 0.2rem;
+		}
+	}
+}
+
 @container list-item-card (max-width: 21rem) {
-	.cardHeader,
 	.activity,
 	.retainment {
 		padding-inline: 0.9rem;

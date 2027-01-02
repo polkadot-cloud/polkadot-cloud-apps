@@ -137,13 +137,19 @@
 	}
 
 	.cardHeader {
-		align-content: center;
-		flex-wrap: wrap;
+		gap: 0.45rem;
+		padding: 0.55rem 1rem 0.6rem;
 
-		> .actions {
-			flex-basis: 100%;
-			justify-content: flex-end;
+		> .avatar {
+			flex-basis: 2.5rem;
+			height: 2.5rem;
 		}
+	}
+
+	.action,
+	.actionWide {
+		flex-basis: 2.25rem;
+		height: 2.25rem;
 	}
 }
 

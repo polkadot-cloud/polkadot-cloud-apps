@@ -72,10 +72,12 @@
 	width: auto;
 
 	button {
+		flex-wrap: nowrap;
 		font-family: var(--font-family-semibold);
 		font-size: 0.95rem;
 		letter-spacing: normal;
 		padding: 0 0.85rem !important;
+		white-space: nowrap;
 		width: auto !important;
 	}
 }
@@ -100,9 +102,22 @@
 	}
 }
 
-@container list-item-card (max-width: 31rem) {
-	.actions {
-		flex-basis: 100%;
-		justify-content: flex-end;
+.metricsAction [data-compact-icon] {
+	display: none;
+}
+
+@container list-item-card (width <= 44rem) {
+	// Keep text-only actions such as the operator's Validators button intact.
+	.actions.actions > .metricsAction button:has(> svg) {
+		padding: 0 !important;
+		width: 2.25rem !important;
+
+		> [data-compact-icon] {
+			display: block;
+		}
+
+		> span {
+			display: none;
+		}
 	}
 }
