@@ -325,7 +325,7 @@
 		"operatorValidatorCoverage": "운영자 검증자 커버리지",
 		"operators": "운영자",
 		"optimalSelection": "자동 선택",
-		"optimalSelectionRegenerateSubtitle": "현재 목록을 활동과 성과를 기준으로 선정한 검증인 5명으로 교체합니다.",
+		"optimalSelectionRegenerateSubtitle": "현재 목록을 활동과 성과를 기준으로 선정한 최대 5명의 검증인으로 교체합니다.",
 		"optimalSelectionSubtitle": "활동과 성과를 기준으로 검증인을 선택합니다.",
 		"order": "순서",
 		"orderValidators": "검증자 정렬",

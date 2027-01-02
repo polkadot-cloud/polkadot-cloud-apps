@@ -325,7 +325,7 @@
 		"operatorValidatorCoverage": "Operator validator coverage",
 		"operators": "Operators",
 		"optimalSelection": "Automatic Selection",
-		"optimalSelectionRegenerateSubtitle": "Replace your list with 5 validators chosen for their activity and performance.",
+		"optimalSelectionRegenerateSubtitle": "Replace your list with a maximum of 5 validators chosen for their activity and performance.",
 		"optimalSelectionSubtitle": "Select validators based on their activity and performance.",
 		"order": "Order",
 		"orderValidators": "Order Validators",
