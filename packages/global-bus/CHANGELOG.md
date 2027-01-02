@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.12.0](https://github.com/polkadot-cloud/polkadot-cloud-apps/compare/global-bus-v0.11.0...global-bus-v0.12.0) (2027-01-02)
+
+
+### Features
+
+* bump dedot to `1.4.1`, remove patches ([#4038](https://github.com/polkadot-cloud/polkadot-cloud-apps/issues/4038)) ([c5d725e](https://github.com/polkadot-cloud/polkadot-cloud-apps/commit/c5d725e6979776627a3ef95d1dc3897f0e01f48d))
+* Validator metrics enhancements ([#3957](https://github.com/polkadot-cloud/polkadot-cloud-apps/issues/3957)) ([6671fdd](https://github.com/polkadot-cloud/polkadot-cloud-apps/commit/6671fdd2f645a4a05ef3e9cb342ecd6e803b75f0))
+
+
+### Bug Fixes
+
+* recover from malformed saved RPC endpoints ([3f45382](https://github.com/polkadot-cloud/polkadot-cloud-apps/commit/3f45382bd7333a34d1bc63a2448ade7d6f172952))
+
 ## [0.11.0](https://github.com/polkadot-cloud/polkadot-cloud-apps/compare/global-bus-v0.10.0...global-bus-v0.11.0) (2026-10-28)
 
 ### Features

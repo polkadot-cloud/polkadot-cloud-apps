@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.8.0](https://github.com/polkadot-cloud/polkadot-cloud-apps/compare/ui-buttons-v1.7.0...ui-buttons-v1.8.0) (2027-01-02)
+
+
+### Features
+
+* bump dedot to `1.4.1`, remove patches ([#4038](https://github.com/polkadot-cloud/polkadot-cloud-apps/issues/4038)) ([c5d725e](https://github.com/polkadot-cloud/polkadot-cloud-apps/commit/c5d725e6979776627a3ef95d1dc3897f0e01f48d))
+* Validator metrics enhancements ([#3957](https://github.com/polkadot-cloud/polkadot-cloud-apps/issues/3957)) ([6671fdd](https://github.com/polkadot-cloud/polkadot-cloud-apps/commit/6671fdd2f645a4a05ef3e9cb342ecd6e803b75f0))
+
 ## [1.7.0](https://github.com/polkadot-cloud/polkadot-cloud-apps/compare/ui-buttons-v1.6.0...ui-buttons-v1.7.0) (2026-10-28)
 
 ### Features
