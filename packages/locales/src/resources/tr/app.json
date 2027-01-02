@@ -325,7 +325,7 @@
 		"operatorValidatorCoverage": "Operatör validatör kapsamı",
 		"operators": "Operatörler",
 		"optimalSelection": "Otomatik Seçim",
-		"optimalSelectionRegenerateSubtitle": "Mevcut listenizi etkinlik ve performanslarına göre seçilen 5 validatörle değiştirin.",
+		"optimalSelectionRegenerateSubtitle": "Mevcut listenizi etkinlik ve performanslarına göre seçilen en fazla 5 validatörle değiştirin.",
 		"optimalSelectionSubtitle": "Validatörleri etkinlik ve performanslarına göre seçer.",
 		"order": "Sırala",
 		"orderValidators": "Validatörleri Sırala",

@@ -325,7 +325,7 @@
 		"operatorValidatorCoverage": "オペレーター配下のバリデーター比率",
 		"operators": "オペレーター",
 		"optimalSelection": "自動選択",
-		"optimalSelectionRegenerateSubtitle": "現在のリストを、活動状況とパフォーマンスに基づいて選んだ5つのバリデータに置き換えます。",
+		"optimalSelectionRegenerateSubtitle": "現在のリストを、活動状況とパフォーマンスに基づいて選んだ最大5つのバリデータに置き換えます。",
 		"optimalSelectionSubtitle": "活動状況とパフォーマンスに基づいてバリデータを選択します。",
 		"order": "並び替え",
 		"orderValidators": "バリデータを並び替え",

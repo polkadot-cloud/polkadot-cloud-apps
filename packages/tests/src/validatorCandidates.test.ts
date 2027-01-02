@@ -103,6 +103,41 @@ test('Polkadot retains its existing optimal selection and sanitization', async (
 	expect(entries).not.toHaveBeenCalled()
 })
 
+test('Polkadot automatic selection caps the sanitized batch without changing priority order', async () => {
+	state.network = 'polkadot'
+	const cloud = PolkadotKnownValidators.map((address) => ({
+		...candidate,
+		address,
+	}))
+	const others = ['first', 'second', 'third'].map((address) => ({
+		...candidate,
+		address,
+	}))
+	const upstream = [...cloud.slice(0, 2), ...others]
+	const sanitized = [...cloud, ...others]
+	optimal.mockResolvedValue({ fetchOptimalValidatorBatch: upstream })
+	sanitize.mockResolvedValue({ sanitizeNomineeCandidates: sanitized })
+
+	expect(await useFetchMethods().fetch('Optimal Selection')).toEqual(
+		sanitized.slice(0, 5),
+	)
+	expect(sanitize).toHaveBeenCalledWith(
+		'polkadot',
+		expect.arrayContaining(upstream),
+	)
+})
+
+test('Polkadot automatic selection keeps a shorter sanitized batch intact', async () => {
+	state.network = 'polkadot'
+	const sanitized = [
+		...PolkadotKnownValidators.map((address) => ({ ...candidate, address })),
+		candidate,
+	]
+	sanitize.mockResolvedValue({ sanitizeNomineeCandidates: sanitized })
+
+	expect(await useFetchMethods().fetch('Optimal Selection')).toEqual(sanitized)
+})
+
 test('Cloud generation selects the full known set without sampling candidates', async () => {
 	state.network = 'polkadot'
 	const validators = await useFetchMethods().fetch('Cloud Validators')

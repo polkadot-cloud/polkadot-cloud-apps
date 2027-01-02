@@ -21,7 +21,8 @@ import type { Validator } from 'types'
 
 // Helper function to get a random item from an array
 const getRandomItem = <T,>(items: T[]): T | null => shuffle(items)[0] || null
-const MAX_OPTIMAL_VALIDATORS = 16
+const MAX_SANITIZER_CANDIDATES = 16
+const MAX_OPTIMAL_VALIDATORS = 5
 
 export const useFetchMethods = () => {
 	const { network } = useNetwork()
@@ -88,9 +89,9 @@ export const useFetchMethods = () => {
 
 		const { sanitizeNomineeCandidates } = await fetchSanitizeNomineeCandidates(
 			network,
-			shuffle([...candidates]).slice(0, MAX_OPTIMAL_VALIDATORS),
+			shuffle([...candidates]).slice(0, MAX_SANITIZER_CANDIDATES),
 		)
-		return sanitizeNomineeCandidates
+		return sanitizeNomineeCandidates.slice(0, MAX_OPTIMAL_VALIDATORS)
 	}
 
 	const fetchOptimal = async () => {

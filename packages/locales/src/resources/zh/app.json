@@ -321,7 +321,7 @@
 		"operatorValidatorCoverage": "多验证人实体覆盖率",
 		"operators": "验证人实体",
 		"optimalSelection": "自动选择",
-		"optimalSelectionRegenerateSubtitle": "将当前列表替换为根据活跃度和表现选出的 5 名验证人。",
+		"optimalSelectionRegenerateSubtitle": "将当前列表替换为最多 5 名根据活跃度和表现选出的验证人。",
 		"optimalSelectionSubtitle": "根据活跃度和表现选择验证人。",
 		"order": "顺序",
 		"orderValidators": "验证人排序",

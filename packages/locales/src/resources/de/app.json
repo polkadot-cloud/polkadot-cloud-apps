@@ -325,7 +325,7 @@
 		"operatorValidatorCoverage": "Validator-Abdeckung durch Betreiber",
 		"operators": "Betreiber",
 		"optimalSelection": "Automatische Auswahl",
-		"optimalSelectionRegenerateSubtitle": "Ersetze deine Liste durch 5 Validatoren, die anhand ihrer Aktivität und Leistung ausgewählt werden.",
+		"optimalSelectionRegenerateSubtitle": "Ersetze deine Liste durch maximal 5 Validatoren, die anhand ihrer Aktivität und Leistung ausgewählt werden.",
 		"optimalSelectionSubtitle": "Wählt Validatoren anhand ihrer Aktivität und Leistung aus.",
 		"order": "Reihenfolge",
 		"orderValidators": "Validatoren sortieren",
