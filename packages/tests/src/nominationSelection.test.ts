@@ -1,9 +1,12 @@
 // Copyright 2026 @polkadot-cloud/polkadot-cloud-apps authors & contributors
 // SPDX-License-Identifier: GPL-3.0-only
 
+import { JSDOM } from 'jsdom'
+import { createRoot } from 'react-dom/client'
 import type { Validator } from 'types'
-import { beforeEach, expect, test, vi } from 'vitest'
+import { beforeEach, expect, onTestFinished, test, vi } from 'vitest'
 import {
+	act,
 	createElement,
 	type ReactNode,
 } from '../../app-staking/node_modules/react/index.js'
@@ -24,7 +27,8 @@ const { state, effects, resetSelected, removeFromSelected, updateSetters } =
 			revert: undefined as
 				| { disabled: boolean; onClick: () => void }
 				| undefined,
-			regenerate: undefined as (() => void) | undefined,
+			method: 'manual',
+			retainmentStatsEnabled: true,
 		},
 		effects: [] as (() => void)[],
 		resetSelected: vi.fn(),
@@ -49,8 +53,9 @@ vi.mock('contexts/List', () => ({
 vi.mock('contexts/ManageNominations', () => ({
 	useManageNominations: () => ({
 		...state,
-		method: 'manual',
-		setMethod: vi.fn(),
+		setMethod: (method: string) => {
+			state.method = method
+		},
 		setFetching: (value: boolean) => {
 			state.fetching = value
 		},
@@ -61,8 +66,19 @@ vi.mock('contexts/ManageNominations', () => ({
 	}),
 }))
 vi.mock('hooks/useNominationHealth', () => ({
-	useNominationHealth: () => ({ active: false, isLoading: false }),
+	useNominationHealth: () => ({
+		active: false,
+		isLoading: false,
+		retainmentStatsEnabled: state.retainmentStatsEnabled,
+	}),
 }))
+vi.mock('../../assets/src/icons/cloud.svg?react', () => ({ default: 'svg' }))
+vi.mock(
+	'../../app-staking/src/library/GenerateNominations/Controls/MenuPopover',
+	() => ({
+		MenuPopover: ({ content }: { content: ReactNode }) => content,
+	}),
+)
 vi.mock(
 	'../../app-staking/node_modules/react-i18next/dist/es/index.js',
 	() => ({
@@ -88,15 +104,6 @@ vi.mock('../../app-staking/src/library/GenerateNominations/Revert', () => ({
 		return null
 	},
 }))
-vi.mock(
-	'../../app-staking/src/library/GenerateNominations/RegenerateAction',
-	() => ({
-		RegenerateAction: ({ onRegenerate }: { onRegenerate: () => void }) => {
-			state.regenerate = onRegenerate
-			return null
-		},
-	}),
-)
 
 const validator = (address: string): Validator => ({ address, prefs: null })
 const a = validator('a')
@@ -130,7 +137,8 @@ beforeEach(() => {
 	state.fetching = false
 	state.confirm = undefined
 	state.revert = undefined
-	state.regenerate = undefined
+	state.method = 'manual'
+	state.retainmentStatsEnabled = true
 	resetSelected.mockImplementation(() => {
 		state.selected = []
 	})
@@ -184,16 +192,49 @@ test('Revert clears checkbox selections as it restores default nominations', () 
 	expect(renderSelection()).not.toContain('Remove Selected')
 })
 
-test('generation clears checkbox selections before its new candidates arrive', () => {
-	renderControls()
-	state.regenerate?.()
-	expect(state.fetching).toBe(true)
-	expect(state.nominations).toEqual([])
-	expect(state.selected).toEqual([])
-	state.nominations = [a, validator('c')]
-	state.fetching = false
-	expect(renderSelection()).not.toContain('Remove Selected')
-})
+test.each([
+	['optimalSelection', 'Optimal Selection', false],
+	['cloudValidators', 'Cloud Validators', true],
+] as const)(
+	'%s clears checkbox selections before its candidates arrive',
+	async (title, method, cloudEnabled) => {
+		state.retainmentStatsEnabled = cloudEnabled
+		const { window } = new JSDOM()
+		vi.stubGlobal('window', window)
+		vi.stubGlobal('document', window.document)
+		vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true)
+		const root = createRoot(document.body)
+		onTestFinished(async () => {
+			await act(() => root.unmount())
+			window.close()
+			vi.unstubAllGlobals()
+		})
+		await act(() =>
+			root.render(
+				createElement(MenuControls, { setters: [], allowRevert: true }),
+			),
+		)
+		const cards = Array.from(document.querySelectorAll('button'))
+		const titles = cards.map(
+			(card) =>
+				document.getElementById(card.getAttribute('aria-labelledby')!)
+					?.textContent,
+		)
+		expect(titles).toEqual(
+			cloudEnabled
+				? ['cloudValidators', 'optimalSelection']
+				: ['optimalSelection'],
+		)
+		await act(() => cards[titles.indexOf(title)].click())
+		expect(state.method).toBe(method)
+		expect(state.fetching).toBe(true)
+		expect(state.nominations).toEqual([])
+		expect(state.selected).toEqual([])
+		state.nominations = [a, validator('c')]
+		state.fetching = false
+		expect(renderSelection()).not.toContain('Remove Selected')
+	},
+)
 
 test('Revert ignores nominee ordering and refreshed metadata, as Submit does', () => {
 	state.defaultNominations = [

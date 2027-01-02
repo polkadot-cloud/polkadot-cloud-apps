@@ -4,11 +4,13 @@ SPDX-License-Identifier: GPL-3.0-only */
 @use "ui-styles/theme/pastel";
 
 .container {
+	display: flex;
+	flex-direction: column;
+	gap: 0.75rem;
 	padding: 0.85rem;
 }
 
 .heading {
-	margin-bottom: 0.75rem;
 	padding-bottom: 0.6rem;
 	border-bottom: 1px solid color-mix(in srgb, var(--gray-1000) 9%, transparent);
 	color: var(--gray-700);
@@ -114,10 +116,31 @@ SPDX-License-Identifier: GPL-3.0-only */
 	}
 }
 
+.cloud,
 .candidateList {
 	position: absolute;
 	top: 50%;
 	right: -0.25rem;
+	color: var(--gray-900);
+	opacity: 0.09;
+	pointer-events: none;
+	transform: translateY(-50%) rotate(-8deg);
+	mask-image: linear-gradient(90deg, transparent, #000 65%);
+}
+
+svg.cloud {
+	width: 8rem;
+	height: 8rem;
+
+	path {
+		fill: none;
+		stroke: currentcolor;
+		stroke-width: 0.75;
+		stroke-linejoin: round;
+	}
+}
+
+.candidateList {
 	display: flex;
 	flex-direction: column;
 	gap: 0.5rem;
@@ -126,11 +149,6 @@ SPDX-License-Identifier: GPL-3.0-only */
 	border: 2px solid currentcolor;
 	border-radius: 0.6rem;
 	background: var(--pastel-surface);
-	color: var(--gray-900);
-	opacity: 0.09;
-	pointer-events: none;
-	transform: translateY(-50%) rotate(-8deg);
-	mask-image: linear-gradient(90deg, transparent, #000 65%);
 
 	&::before {
 		content: "";

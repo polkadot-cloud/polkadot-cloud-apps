@@ -3,6 +3,7 @@
 
 import { shuffle } from '@polkadot-cloud/utils'
 import { StakingApiRetainmentSupportedNetworks } from 'consts/plugins'
+import { PolkadotKnownValidators } from 'consts/validators'
 import { useValidators } from 'contexts/Validators/ValidatorEntries'
 import { pluginEnabled } from 'global-bus'
 import { useFavoriteValidators } from 'hooks/useFavoriteValidators'
@@ -26,11 +27,9 @@ export const useFetchMethods = () => {
 	const { network } = useNetwork()
 	const { applyFilter } = useValidatorFilters()
 	const { favoritesList } = useFavoriteValidators()
-	const { getValidators, isValidatorHighPerformance } = useValidators(
-		[],
-		!pluginEnabled('staking_api'),
-	)
 	const stakingApiEnabled = pluginEnabled('staking_api')
+	const { formatWithPrefs, getValidators, isValidatorHighPerformance } =
+		useValidators([], !stakingApiEnabled)
 	const stakingApiCandidatesEnabled =
 		stakingApiEnabled && StakingApiRetainmentSupportedNetworks.includes(network)
 
@@ -38,6 +37,10 @@ export const useFetchMethods = () => {
 		switch (method) {
 			case 'Optimal Selection':
 				return fetchOptimal()
+			case 'Cloud Validators':
+				return stakingApiCandidatesEnabled
+					? formatWithPrefs(PolkadotKnownValidators)
+					: []
 			case 'From Favorites':
 				return fetchFavorites()
 			default:
